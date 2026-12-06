@@ -215,8 +215,11 @@ export const DR_DIMPLE = {
    * Optional. Her photo, e.g. '/images/img-xxxxxxxxxx.webp' (800 x 600). Empty shows the letter D.
    * v2.10.0: the photo Christine sent on 21 Nov 2026, 9:11 PM (email "Dr Dimple"),
    * cropped and resized only to match Dr Rav's portrait.
+   * v2.11.0: the same photograph, re-sent by Christine on 2 Dec 2026 (image0.png),
+   * framed like the other dentists' portraits (face size and eye line). Cropped
+   * and resized only; nothing in the photo is edited.
    */
-  photo: '/images/dr-dimple.webp',
+  photo: '/images/dr-dimple-2.webp',
   /**
    * Optional. One or two sentences under her name on her card and her slide.
    * Empty shows nothing. From Nish's clinician bios (Christine, 21 Nov 2026),
@@ -375,13 +378,14 @@ function dimpleTokens(t: Record<string, string>): Record<string, string> {
   const name = esc(checkText('dimple.name', d.showFullName || !d.shortName ? d.name : d.shortName))
   const bio = DR_DIMPLE.bio ? esc(checkText('DR_DIMPLE.bio', DR_DIMPLE.bio)) : ''
   const role = specialist ? 'Specialist Orthodontist' : 'Dentist'
+  // the cards name the role, as the other dentists' cards do; the homepage slides give the name only
   const alt = `${name}, ${role.toLowerCase()} at Tooth n Care`
   const ahpra = t.dimpleAhpra ?? ''
   const img = `<img src="${esc(photo || PLACEHOLDER)}" alt="${alt}" width="800" height="600" loading="lazy">`
   out.dimpleCard = `<div class="tcard rv"><div class="tcard-photo tcard-ph${photo ? ' no-tint' : ''}">`
     + (photo ? '' : '<span class="tcard-fallback" aria-hidden="true">D</span>')
     + `${img}</div><div class="tcard-body"><span class="tcard-role">${role}</span><h3>${name}</h3>${ahpra}${bio ? `<p>${bio}</p>` : ''}</div></div>`
-  out.dimpleSlide = `<div class="tm-slide"><div class="tm-photo"><img src="${esc(photo || PLACEHOLDER)}" alt="${alt}" loading="lazy">`
+  out.dimpleSlide = `<div class="tm-slide"><div class="tm-photo"><img src="${esc(photo || PLACEHOLDER)}" alt="${name}" loading="lazy">`
     + (photo ? '' : '<span class="tm-fallback"><b>D</b></span>')
     + `</div><div class="tm-copy"><span class="tm-num">04/</span><span class="tm-role">Say hello to</span><h3 class="tm-name">${name}</h3>${ahpra}${bio ? `<p class="tm-bio">${bio}</p>` : ''}`
     + '<div class="tm-btns"><a class="btn btn-primary" href="/our-team">Meet the team <span class="btn-arrow">&rarr;</span></a></div></div></div>'

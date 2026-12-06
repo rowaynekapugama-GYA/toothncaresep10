@@ -814,5 +814,21 @@
   "from": "Christine's email \"Dr Dimple\", 21 Nov 2026 9:11 PM (1448 x 1086), crop and resize only to match Dr Rav's portrait",
   "h": 900,
   "w": 1200
+ },
+ "dr-rav-2": {
+  "alpha": false,
+  "bytes": 34878,
+  "file": "/images/dr-rav-2.webp",
+  "from": "Christine's email of 2 Dec 2026, image1.png: the same photograph as dr-rav.webp, 1240 x 930 crop from (14, 30) and resize only, framed like Dr Nish, Dr Nav and Zoe",
+  "h": 900,
+  "w": 1200
+ },
+ "dr-dimple-2": {
+  "alpha": false,
+  "bytes": 39194,
+  "file": "/images/dr-dimple-2.webp",
+  "from": "Christine's email of 2 Dec 2026, image0.png: the same photograph as dr-dimple.webp, the full 1280 x 960 frame resized only, framed like Dr Nish, Dr Nav and Zoe",
+  "h": 900,
+  "w": 1200
  }
 }

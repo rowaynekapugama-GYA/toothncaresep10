@@ -407,6 +407,38 @@ wording), and "for free" (written "at no extra cost").
 The Offers page's other cards (seniors 5%, whitening) are unchanged and stay
 off until their periods are set.
 
+## 7e. Nish's feedback of 2 Dec 2026 (v2.11.0): offers status
+
+Nish noticed the new patient offer is not on the homepage and that Current
+Offers shows only the Children's Dental Benefits Schedule. That is the
+go-live switch at work: both offers are built and stay off until the
+practice answers 7d. As of 6 Dec 2026 none of the 14 questions in 7d has
+been answered, so `OFFERS.newPatient` and `OFFERS.whitening` stay off and
+no price for them is published.
+
+The smallest set of answers that switches each one on:
+
+| Offer | Needed | 7d |
+| --- | --- | --- |
+| New patient first visit | The offer period (dates, or "ongoing") | 1 |
+| | Gap waived for every health fund or only some, and only when the fund pays $199 or more? | 3, 4 |
+| | Still a flat $199 without cover? | 5 |
+| | Inclusions as listed (full exam, treatment plan, X-rays, scale and clean, fluoride), and which X-rays | 6 |
+| | The $50 deposit: every new patient booking, and comes off the visit? | 8 |
+| Teeth whitening ($750) | The offer period (dates, or "ongoing") | 9 |
+| | The usual price behind "discounted rate", or we take those words out | 10 |
+| | The take-home kit is $350 when bought on its own | 11 |
+
+Then set `ongoing: true` (or `start` and `end`) on the offer in
+`src/golive.config.ts`, update the period line under the Offers cards
+("Offers current as of ..."), and push. The homepage section, the menu
+link and both Offers cards appear by themselves. Screenshots of how they
+will look are in the v2.11.0 previews.
+
+With the offers off, the homepage goes straight from "We're here to care"
+to the services, the menu's New Patients & Offers shows Current Offers and
+New Patients Welcome, and Current Offers shows the CDBS card at full width.
+
 ## 8. After the switch
 
 - [ ] `NEXT_PUBLIC_SERVER_URL` is `https://www.toothncare.com.au` in Vercel

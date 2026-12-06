@@ -235,7 +235,7 @@
      "id": "image-4",
      "label": "Image",
      "type": "image",
-     "value": "/images/dr-rav.webp",
+     "value": "/images/dr-rav-2.webp",
      "width": "800",
      "height": "600"
     },
@@ -243,7 +243,7 @@
      "id": "image-description-alt-text-4",
      "label": "Image description (alt text)",
      "type": "alt",
-     "value": "{{site:ravName}}, Dentist"
+     "value": "{{site:ravName}}, dentist at Tooth n Care"
     },
     {
      "id": "text-4",

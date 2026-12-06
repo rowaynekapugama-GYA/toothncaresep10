@@ -2,6 +2,62 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.11.0] - 2026-12-06
+
+Nish's feedback of 2 Dec 2026 (Christine's email, forwarded by Rowayne on
+3 Dec with his checklist). Update to the existing repository, on top of
+v2.10.0 (`a507b80`). For the practice to review on the preview before it is
+published.
+
+### Changed
+
+- **Dr Rav and Dr Dimple's photos** now match the other dentists' portraits.
+  The photos Christine sent (image0.png and image1.png) are the same
+  photographs already on the site, matched pixel for pixel, not by face:
+  image0 is Dr Dimple's, image1 is Dr Rav's. They are now framed like
+  Dr Nish, Dr Nav and Zoe (face size and eye line), 1200 x 900 WebP,
+  cropped and resized only: `dr-rav-2.webp` and `dr-dimple-2.webp`. On the
+  Our Team cards, the homepage team slider, Dr Rav's profile page (still
+  switched off) and its structured data. Photo descriptions follow the
+  other dentists' pattern ("Dr Rav, dentist at Tooth n Care" on the card,
+  the name alone on the slide).
+- **Homepage banner:** the heading is a step larger ("Smile" 173 to 194 px
+  and "With Confidence" 26 to 31 px at 1440 wide; about 12 to 20% larger at
+  every width) and the search line at the top is larger (14 to 16 px). The
+  Book Online button is filled and glowing like Book Online in the header
+  (contrast 8.9:1). The phone button beside it is unchanged.
+- **Orthodontics tile** on the homepage shows braces (the photo already on
+  the Metal Braces page) instead of a check-up.
+- **Desktop menus:** every dropdown shows all its items without scrolling,
+  down to a 1280 x 720 laptop with browser bars. Get to Know Us is two
+  columns of four; the Services lists are tighter. The menu no longer
+  closes when the pointer slips a little past its edge (an invisible margin
+  of about 26 px), and the gap under the menu item is bridged. Click, Tab
+  and Escape work as before.
+- **Phone menu:** one section opens at a time and scrolls to the top of the
+  menu; sections show at full height in the one scrolling menu (no small
+  scroll boxes); the last item clears the Call and Book Online bar; the
+  header is solid while the menu is open.
+
+### Fixed
+
+- Tablets and small laptops (761 to 1023 wide) use the menu button since
+  v2.10.0, but that menu was missing Get to Know Us, Services and
+  New Patients & Offers. They now show there too.
+
+### Not changed
+
+- **Offers:** the New Patient and Teeth Whitening offers stay switched off.
+  The practice has not yet confirmed the offer periods and conditions asked
+  on 25 Nov (`docs/GO-LIVE.md` 7d and 7e). Current Offers shows the
+  Children's Dental Benefits Schedule only until then.
+
+### Database
+
+- Migration `20261206_100000_feedback_2dec` changes Dr Rav's photo and photo
+  descriptions and the Orthodontics tile in the dashboard database, only
+  where they are still as v2.10.0 left them. Undo puts v2.10.0 back.
+
 ## [2.10.0] - 2026-11-25
 
 Nish's review of the preview on a laptop (Christine's emails of 21 Nov 2026,

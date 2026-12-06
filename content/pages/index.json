@@ -463,7 +463,7 @@
      "id": "image-6",
      "label": "Image",
      "type": "image",
-     "value": "/images/img-12677198d2.webp"
+     "value": "/images/img-3633b2da4e.webp"
     },
     {
      "id": "image-description-alt-text-6",
@@ -1207,13 +1207,13 @@
      "id": "image-4",
      "label": "Image",
      "type": "image",
-     "value": "/images/dr-rav.webp"
+     "value": "/images/dr-rav-2.webp"
     },
     {
      "id": "image-description-alt-text-4",
      "label": "Image description (alt text)",
      "type": "alt",
-     "value": "{{site:ravName}}, Dentist"
+     "value": "{{site:ravName}}"
     },
     {
      "id": "text-11",

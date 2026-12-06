@@ -275,3 +275,64 @@ header.scrolled .nav .logo img{height:46px !important}
   border:1px solid var(--pill-border);background:rgba(5,11,12,.42);color:#eafffd;
   font-family:var(--font-head);font-size:13px;letter-spacing:.04em}
 .os-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:var(--glow-sm);flex:none}
+
+/* ============ v2.11.0: Nish's feedback of 2 Dec 2026 ============ */
+/* homepage: the heading and the search line at the top a step larger */
+.hero-smile{font-size:clamp(6.25rem,13.5vw,13.5rem)}
+.hero-confidence{font-size:clamp(1.15rem,2.2vw,1.95rem)}
+.hs-label{font-size:16px}
+#hsInput{font-size:16px}
+@media(max-width:760px){
+  .hero-smile{font-size:clamp(4.5rem,26vw,8rem)}
+  .hero-confidence{font-size:clamp(.8rem,3.6vw,1.1rem)}
+  .hs-label{font-size:15px}
+}
+/* homepage banner: Book Online filled and glowing, like Book Online in the header
+   (the phone button beside it is unchanged) */
+.hero-ctas .hero-book:not(.hero-call){
+  background:var(--aqua);color:var(--btn-ink);font-weight:600;
+  border:1px solid rgba(160,255,250,.6);
+  box-shadow:inset 0 0 10px rgba(180,255,250,.35),0 0 12px rgba(79,216,210,.65),0 0 26px rgba(79,216,210,.5),0 0 48px rgba(79,216,210,.28);
+  animation:navBookGlow 3.4s ease-in-out infinite;
+}
+.hero-ctas .hero-book:not(.hero-call):hover{
+  background:var(--aqua-2);border-color:rgba(200,255,252,.85);
+  box-shadow:inset 0 0 12px rgba(200,255,252,.5),0 0 18px rgba(127,246,240,.8),0 0 38px rgba(127,246,240,.6),0 0 64px rgba(127,246,240,.35);
+}
+@media(prefers-reduced-motion:reduce){.hero-ctas .hero-book:not(.hero-call){animation:none}}
+
+/* desktop menus: every item shows without scrolling inside the menu, down to a
+   1280 x 720 laptop screen, and the menu no longer closes when the pointer
+   slips a little past its edge */
+.vm{max-height:none;overflow:visible;overscroll-behavior:auto}
+.vm::before{top:-14px;height:14px}
+.vm::after{content:"";position:absolute;top:0;left:-26px;right:-26px;bottom:-26px;z-index:-1}
+/* Get to Know Us: eight items in two columns of four */
+#knowPanel{width:min(700px,calc(100vw - 48px));display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;padding:10px}
+#knowPanel .vm-item{padding:9px 10px;min-height:66px}
+#knowPanel .vm-thumb{flex-basis:48px;width:48px;height:48px}
+/* Services: tighter rows so the longest list fits */
+.vm-panes{min-height:0}
+.vm-cats .vm-item{padding:8px 9px}
+.vm-cats .vm-thumb{flex-basis:50px;width:50px;height:50px}
+.vm-fly .vm-srow{padding:5px 9px;min-height:44px}
+.vm-fly .vm-srow .vm-thumb{flex-basis:36px;width:36px;height:36px}
+/* a little further into the page on narrower laptops so the wider panel stays on screen */
+@media(max-width:1240px){#knowPanel{left:-8px}}
+
+/* phone menu: one section open at a time (see MenuAssist), each section shown at
+   full height in the one scrolling menu, and nothing hidden behind the Call and
+   Book Online bar */
+.mobile-menu > *{flex-shrink:0}
+.mm-list,.mm-svc,.mm-grid{max-height:none;overflow:visible}
+.mobile-menu{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+/* while the phone menu is open the header is solid, so menu items scrolling up under it don't show through */
+html:has(#mobileMenu.open) header{background:var(--menu-bg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border)}
+/* tablets and small laptops (761 to 1023 wide) use the menu button since v2.10.0:
+   give that menu its Get to Know Us, Services and New Patients & Offers sections too
+   (they were only switched on up to 760 wide) */
+@media(min-width:761px) and (max-width:1023px){
+  .mm-services{display:inline-flex !important}
+  .mm-list.open,.mm-svc.open{display:block !important}
+  .mm-grid.open{display:grid !important}
+}

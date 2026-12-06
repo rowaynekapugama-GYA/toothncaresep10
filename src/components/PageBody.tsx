@@ -3,6 +3,7 @@ import RawPart from '@/components/RawPart'
 import EnquiryScript from '@/components/EnquiryScript'
 import { LOOK, TOOTH_GLOW_PAGES } from '@/look.config'
 import StickyBar from '@/components/StickyBar'
+import MenuAssist from '@/components/MenuAssist'
 import { getChrome, isEmptySlot, type Page } from '@/lib/content'
 import { rewriteJsonLd } from '@/lib/jsonld'
 import { siteTokens } from '@/lib/site'
@@ -67,6 +68,7 @@ export default function PageBody({ page }: { page: Page }): ReactElement {
     <>
       <PageStyles slug={page.slug} />
       {out}
+      <MenuAssist />
       {hasForm ? <EnquiryScript tokens={tokens} /> : null}
       {offerReport().some((o) => o.state.active && o.state.end) ? <script dangerouslySetInnerHTML={{ __html: OFFER_EXPIRY_SCRIPT }} /> : null}
       {page.jsonLd.map((block, i) => (

@@ -18,6 +18,7 @@ import * as migration_20261120_130000_dr_rav_photo from './20261120_130000_dr_ra
 import * as migration_20261121_100000_staff_photos_on from './20261121_100000_staff_photos_on';
 import * as migration_20261121_110000_client_copy_21nov from './20261121_110000_client_copy_21nov';
 import * as migration_20261125_100000_review_21nov from './20261125_100000_review_21nov';
+import * as migration_20261206_100000_feedback_2dec from './20261206_100000_feedback_2dec';
 
 export const migrations = [
   {
@@ -119,5 +120,10 @@ export const migrations = [
     up: migration_20261125_100000_review_21nov.up,
     down: migration_20261125_100000_review_21nov.down,
     name: '20261125_100000_review_21nov',
+  },
+  {
+    up: migration_20261206_100000_feedback_2dec.up,
+    down: migration_20261206_100000_feedback_2dec.down,
+    name: '20261206_100000_feedback_2dec',
   },
 ];
