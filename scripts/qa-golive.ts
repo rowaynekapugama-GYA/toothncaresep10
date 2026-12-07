@@ -5,10 +5,13 @@
  * touched. npm run qa:golive
  */
 import { OFFERS } from '../src/golive.config'
-import { applyGoLive, applyGoLiveText, applyGoLiveScript, sectionHidden, goLiveTokens } from '../src/lib/golive'
+import { applyGoLive, applyGoLiveText, applyGoLiveScript, sectionHidden, goLiveTokens, offerState } from '../src/lib/golive'
 import fs from 'node:fs'
 let failed = 0
 const ok = (name: string, v: boolean) => { if (!v) failed++; console.log(`${v ? 'PASS' : 'FAIL'}  ${name}`) }
+// the checks below test the switches themselves, whichever address this runs for
+Object.assign(OFFERS.newPatient, { previewOnly: false })
+Object.assign(OFFERS.whitening, { previewOnly: false })
 const offers = JSON.parse(fs.readFileSync('content/pages/offers.json', 'utf8'))
 const tpl = offers.sections.find((s: any) => s.key === 'offers-03-current').template as string
 const idx = JSON.parse(fs.readFileSync('content/pages/index.json', 'utf8')).bodyScripts[0].inline as string
@@ -17,6 +20,12 @@ ok('off: card markers removed', !/<!--offer:newPatient/.test(applyGoLive(tpl, '2
 ok('off: inline span removed', applyGoLive(span, '2026-11-23') === 'What the first visit actually involves.')
 ok('off: section hidden', sectionHidden({ 'data-offer': 'newPatient' }, '2026-11-23'))
 ok('off: search entry neutral', !applyGoLiveScript(idx, '2026-11-23').includes('$199'))
+// v2.11.1: previewOnly shows an offer on the staging preview, never on the real domain
+Object.assign(OFFERS.newPatient, { previewOnly: true })
+ok('previewOnly: on for the staging preview', offerState('newPatient', '2026-12-07', false).active)
+ok('previewOnly: off for www.toothncare.com.au', !offerState('newPatient', '2026-12-07', true).active)
+Object.assign(OFFERS.newPatient, { previewOnly: false })
+ok('without previewOnly: off on the staging preview too', !offerState('newPatient', '2026-12-07', false).active)
 Object.assign(OFFERS.newPatient, { start: '2026-11-23', end: '2026-12-31' })
 ok('dated, before start: still off', sectionHidden({ 'data-offer': 'newPatient' }, '2026-11-22'))
 ok('dated, first day: on', !sectionHidden({ 'data-offer': 'newPatient' }, '2026-11-23'))

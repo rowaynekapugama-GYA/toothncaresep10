@@ -429,6 +429,14 @@ The smallest set of answers that switches each one on:
 | | The usual price behind "discounted rate", or we take those words out | 10 |
 | | The take-home kit is $350 when bought on its own | 11 |
 
+**v2.11.1 (7 Dec 2026):** both offers now show on the staging preview with
+their full wording (`previewOnly: true`), at Rowayne's request, so Christine
+and Nish can review them in place. They still do **not** show on
+www.toothncare.com.au: a build for the real domain leaves them out until the
+answers below are in. If the domain is switched before then, the homepage
+offer section, the menu link and both cards drop off the live site by
+themselves.
+
 Then set `ongoing: true` (or `start` and `end`) on the offer in
 `src/golive.config.ts`, update the period line under the Offers cards
 ("Offers current as of ..."), and push. The homepage section, the menu

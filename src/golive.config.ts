@@ -23,6 +23,10 @@
  *   inclusive and then drops off by itself: at the next build, and in the
  *   visitor's browser on the day it ends. The whitening offer also needs
  *   priceConfirmed: true, after its price has been typed into the Offers page.
+ *
+ *   previewOnly: true shows an offer on the staging preview before its period is
+ *   known, so the practice can review it in place. A build for
+ *   www.toothncare.com.au still leaves it out until its period is set.
  */
 
 export type Offer = {
@@ -36,6 +40,12 @@ export type Offer = {
   end: string
   /** Only for offers whose price is not yet on the page. */
   priceConfirmed?: boolean
+  /**
+   * true: shown on the staging preview (toothncaresep10.vercel.app) with its full
+   * wording before its period is confirmed, so the practice can review it. It
+   * still stays off www.toothncare.com.au until ongoing or start and end are set.
+   */
+  previewOnly?: boolean
 }
 
 export const GO_LIVE = {
@@ -51,7 +61,9 @@ export const GO_LIVE = {
 
 export const OFFERS = {
   /** $199 or no-gap new patient first visit (homepage, Offers, New Patients, suburb pages, costs, FAQ). */
-  newPatient: { label: 'New patient first visit ($199 or no-gap)', ongoing: false, start: '', end: '' },
+  // v2.11.1: on the staging preview for the practice to review (Rowayne, 7 Dec 2026). Not on
+  // www.toothncare.com.au until the period and conditions are confirmed (docs/GO-LIVE.md 7e).
+  newPatient: { label: 'New patient first visit ($199 or no-gap)', ongoing: false, start: '', end: '', previewOnly: true },
   /** 5% off treatment for patients 60 and over (Offers, Payment Options). */
   seniors: { label: 'Seniors discount (5%, 60 and over)', ongoing: false, start: '', end: '' },
   /**
@@ -60,7 +72,8 @@ export const OFFERS = {
    * whitening kit valued at $350 at no extra cost. Still needed before it can
    * show: the offer period, and the usual price behind "discounted rate".
    */
-  whitening: { label: 'Philips ZOOM in-chair whitening ($750)', ongoing: false, start: '', end: '', priceConfirmed: true },
+  // v2.11.1: on the staging preview for review (Rowayne, 7 Dec 2026); off on www until confirmed
+  whitening: { label: 'Philips ZOOM in-chair whitening ($750)', ongoing: false, start: '', end: '', priceConfirmed: true, previewOnly: true },
 } satisfies Record<string, Offer>
 
 export type OfferKey = keyof typeof OFFERS

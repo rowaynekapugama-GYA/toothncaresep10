@@ -14,6 +14,7 @@
  * (so an edit never loses the hidden words) and outlines it instead.
  */
 import { GO_LIVE, OFFERS, type Offer, type OfferKey } from '@/golive.config'
+import { siteUrl } from '@/lib/urls'
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 
@@ -24,12 +25,26 @@ export function todayInSydney(now = new Date()): string {
 
 export type OfferState = { active: boolean; end: string; reason: string }
 
-export function offerState(key: string, today = todayInSydney()): OfferState {
+/**
+ * True when this build is for the real domain (www.toothncare.com.au), the same test as
+ * scripts/check-after-build.mjs. The staging preview on vercel.app, and any Vercel
+ * preview deployment, is not.
+ */
+export function buildIsForLiveDomain(): boolean {
+  if (process.env.VERCEL_ENV === 'preview') return false
+  try { return /(^|\.)toothncare\.com\.au$/i.test(new URL(siteUrl()).hostname) } catch { return true }
+}
+
+export function offerState(key: string, today = todayInSydney(), live = buildIsForLiveDomain()): OfferState {
   const o = (OFFERS as Record<string, Offer>)[key]
   if (!o) return { active: false, end: '', reason: `unknown offer "${key}"` }
   if (o.priceConfirmed === false) return { active: false, end: '', reason: 'price not confirmed' }
   if (o.ongoing) return { active: true, end: '', reason: 'ongoing' }
-  if (!DAY.test(o.start) || !DAY.test(o.end)) return { active: false, end: '', reason: 'no offer period' }
+  if (!DAY.test(o.start) || !DAY.test(o.end)) {
+    // v2.11.1: shown on the staging preview for the practice to review, never on the real domain
+    if (o.previewOnly && !live) return { active: true, end: '', reason: 'staging preview only' }
+    return { active: false, end: '', reason: 'no offer period' }
+  }
   if (today < o.start) return { active: false, end: '', reason: `starts ${o.start}` }
   if (today > o.end) return { active: false, end: '', reason: `ended ${o.end}` }
   return { active: true, end: o.end, reason: `until ${o.end}` }

@@ -42,6 +42,15 @@ try {
   if (!by) console.log('\n> NOTE: the Privacy Policy and Terms are not marked as approved by the practice yet (GO_LIVE.legalApproved in src/golive.config.ts). Do not switch the domain until they are.\n')
 } catch { /* no config, nothing to say */ }
 
+// The address the site was built for (the same order as siteUrl() in src/lib/urls.ts). Before the
+// domain switch that is the preview address on Vercel: canonicals point there, and the pages are kept
+// out of Google on purpose. On the real domain every page must be indexable (v2.9.2).
+const LIVE = 'https://www.toothncare.com.au'
+const site = (process.env.NEXT_PUBLIC_SERVER_URL
+  || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
+  || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '')
+  || LIVE).replace(/\/+$/, '')
+const live = site === LIVE && process.env.VERCEL_ENV !== 'preview'
 // Offers switched off in src/golive.config.ts: their tell-tale words must not reach a public page.
 // (Read with a pattern so this check needs no TypeScript; the dates are Sydney dates.)
 const OFFER_WORDS = { newPatient: ['$199'], seniors: ['5% seniors', 'seniors discount'], whitening: ['discounted rate', '$750', 'valued at $350'] }
@@ -55,7 +64,9 @@ try {
     const start = /start:\s*'(\d{4}-\d{2}-\d{2})'/.exec(body)?.[1] ?? ''
     const end = /end:\s*'(\d{4}-\d{2}-\d{2})'/.exec(body)?.[1] ?? ''
     const priced = !/priceConfirmed:\s*false/.test(body)
-    const active = priced && (ongoing || (start && end && start <= today && today <= end))
+    // v2.11.1: previewOnly offers show on the staging preview only, never on the real domain
+    const previewOnly = /previewOnly:\s*true/.test(body) && !live && !(start && end)
+    const active = priced && (ongoing || previewOnly || (start && end && start <= today && today <= end))
     if (!active) absent.push(...words)
   }
 } catch { /* no config, nothing to hide */ }
@@ -95,15 +106,6 @@ try {
   }
 } catch { /* no settings file or no page: nothing to compare */ }
 
-// The address the site was built for (the same order as siteUrl() in src/lib/urls.ts). Before the
-// domain switch that is the preview address on Vercel: canonicals point there, and the pages are kept
-// out of Google on purpose. On the real domain every page must be indexable (v2.9.2).
-const LIVE = 'https://www.toothncare.com.au'
-const site = (process.env.NEXT_PUBLIC_SERVER_URL
-  || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
-  || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '')
-  || LIVE).replace(/\/+$/, '')
-const live = site === LIVE && process.env.VERCEL_ENV !== 'preview'
 console.log(`> the site's address for this build: ${live ? site : 'the preview address (not the live domain yet)'}`)
 const res = spawnSync(process.execPath, ['scripts/seo/check-url-parity.mjs', '--base', base, '--site', site, '--pages', '--no-out', ...(live ? [] : ['--allow-noindex']), ...absent.flatMap((w) => ['--absent', w])], { stdio: 'inherit' })
 stop()

@@ -2,6 +2,25 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.11.1] - 2026-12-07
+
+Update to the existing repository, on top of v2.11.0 (`efe4cb4`).
+
+### Changed
+
+- **New patient and Teeth Whitening offers on the staging preview** (Rowayne,
+  7 Dec 2026), so the practice can see them in place while it confirms the
+  details: the homepage New Patient Offer section, the New Patient Offer
+  link in the menu, and both cards on Current Offers next to the CDBS, all
+  with their approved wording, prices and inclusions. A new switch,
+  `previewOnly` in `src/golive.config.ts`, shows an offer on
+  toothncaresep10.vercel.app (and any Vercel preview) before its period is
+  set. A build for www.toothncare.com.au still leaves both out until the
+  practice confirms the offer period and conditions (`docs/GO-LIVE.md` 7e),
+  as AHPRA requires. The check after the build applies the same rule.
+- The dashboard's note on those pages says the offers show on the staging
+  preview only.
+
 ## [2.11.0] - 2026-12-06
 
 Nish's feedback of 2 Dec 2026 (Christine's email, forwarded by Rowayne on
