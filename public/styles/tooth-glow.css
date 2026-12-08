@@ -1,0 +1,52 @@
+/* v2.12.1: the tooth glow, an option for the practice to see on the preview
+   (Christine, 21 Nov 2026). Everything here hangs off ONE class, tooth-glow, which
+   the site adds to four sections while LOOK.toothGlow in src/look.config.ts allows:
+   FAQ "Your Visits & Our Practice", the Laser Dentistry banner and its "What we use
+   the laser for", and Our Team "Related pages". Without the class nothing here applies.
+
+   The shape is the practice's own tooth outline (public/images/tooth-glow.svg, from
+   the logo, the same as the illuminated sign in the clinic), faint and behind the
+   text, never over it. No animation. The site's light mode shows no glow. */
+
+.tooth-glow{--tooth-glow:.09}
+
+/* the three dark sections: the tooth sits to the right, behind the content */
+section.tooth-glow:not(.p-hero){position:relative;isolation:isolate;overflow-x:clip}
+section.tooth-glow:not(.p-hero)::before,
+.p-hero.tooth-glow .hero-fx::after{
+  content:"";position:absolute;pointer-events:none;
+  aspect-ratio:858/928;
+  background:url("/images/tooth-glow.svg") center/contain no-repeat;
+  opacity:var(--tooth-glow);
+  filter:drop-shadow(0 0 7px rgba(127,246,240,.95)) drop-shadow(0 0 24px rgba(127,246,240,.6));
+}
+section.tooth-glow:not(.p-hero)::before{
+  z-index:-1;top:50%;right:max(4vw,calc(50% - 600px));
+  width:clamp(200px,24vw,330px);transform:translateY(-50%);
+}
+/* FAQ: a long list of questions, so the tooth sits beside the heading */
+#faq-visits.tooth-glow::before{top:clamp(40px,6vw,90px);transform:none}
+
+/* Laser Dentistry banner: in the banner's effects layer, above the photo and its
+   shading, below the words */
+.p-hero.tooth-glow .hero-fx::after{
+  top:50%;left:max(2vw,calc(50% - 660px));
+  width:clamp(240px,30vw,420px);transform:translate(12%,-46%);
+  --tooth-glow:.08;opacity:var(--tooth-glow);
+}
+
+/* tablets: a little smaller */
+@media(max-width:1100px){
+  section.tooth-glow:not(.p-hero)::before{width:clamp(180px,26vw,260px);right:3vw}
+}
+/* phones: smaller and fainter, mostly off to the right so it never sits behind a
+   whole line of text */
+@media(max-width:600px){
+  .tooth-glow{--tooth-glow:.07}
+  section.tooth-glow:not(.p-hero)::before{width:46vw;right:-14vw}
+  #faq-visits.tooth-glow::before{top:20px}
+  .p-hero.tooth-glow .hero-fx::after{width:56vw;left:auto;right:-16vw;transform:translateY(-50%);--tooth-glow:.06}
+}
+
+[data-theme="light"] section.tooth-glow::before,
+[data-theme="light"] .p-hero.tooth-glow .hero-fx::after{display:none}

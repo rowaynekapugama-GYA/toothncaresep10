@@ -20,6 +20,7 @@ import * as migration_20261121_110000_client_copy_21nov from './20261121_110000_
 import * as migration_20261125_100000_review_21nov from './20261125_100000_review_21nov';
 import * as migration_20261206_100000_feedback_2dec from './20261206_100000_feedback_2dec';
 import * as migration_20261208_100000_offers_box_8dec from './20261208_100000_offers_box_8dec';
+import * as migration_20261208_110000_whitening_kit_on from './20261208_110000_whitening_kit_on';
 
 export const migrations = [
   {
@@ -131,5 +132,10 @@ export const migrations = [
     up: migration_20261208_100000_offers_box_8dec.up,
     down: migration_20261208_100000_offers_box_8dec.down,
     name: '20261208_100000_offers_box_8dec',
+  },
+  {
+    up: migration_20261208_110000_whitening_kit_on.up,
+    down: migration_20261208_110000_whitening_kit_on.down,
+    name: '20261208_110000_whitening_kit_on',
   },
 ];

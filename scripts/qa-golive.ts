@@ -16,6 +16,23 @@ for (const [key, o] of Object.entries(OFFERS) as [string, { ongoing: boolean; st
   const period = o.ongoing || (/^\d{4}-\d{2}-\d{2}$/.test(o.start) && /^\d{4}-\d{2}-\d{2}$/.test(o.end))
   ok(`settings: ${key} ${period ? 'has its offer period' : 'stays off until it has an offer period'}`, period || !o.previewOnly)
 }
+// v2.12.1: the whitening card and the Teeth Whitening price sentence, with the real settings. The kit
+// shows exactly when whiteningKit is on, in the same words on both pages; "discounted rate" and
+// "half price" show only when whiteningDiscount is on (it needs the usual price beside it).
+{
+  const field = (file: string, has: string) => {
+    for (const s of JSON.parse(fs.readFileSync(file, 'utf8')).sections) for (const f of s.fields) if (String(f.value).includes(has)) return String(f.value)
+    return ''
+  }
+  const KIT = 'take-home whitening kit valued at $350 at no extra cost'
+  const card = applyGoLive(field('content/pages/offers.json', 'Professional whitening completed'))
+  const page = applyGoLive(field('content/pages/teeth-whitening.json', 'Philips ZOOM in-chair whitening is $750'))
+  const kitOn = (OFFERS as Record<string, { ongoing: boolean }>).whiteningKit.ongoing
+  const discountOn = (OFFERS as Record<string, { ongoing: boolean }>).whiteningDiscount.ongoing
+  ok(`settings: whitening card ${kitOn ? 'shows' : 'leaves out'} the $350 kit`, card.includes(KIT) === kitOn)
+  ok(`settings: Teeth Whitening ${kitOn ? 'shows' : 'leaves out'} the $350 kit, in the same words`, page.includes(KIT) === kitOn && page.includes('$750'))
+  ok(`settings: no "discounted rate" or "half price" ${discountOn ? '(switched on)' : 'on either page'}`, discountOn || !/discounted rate|half price/i.test(card + page))
+}
 // the checks below test the switches themselves, from a known starting point
 for (const o of Object.values(OFFERS) as { ongoing: boolean; start: string; end: string; previewOnly?: boolean }[]) Object.assign(o, { previewOnly: false, ongoing: false, start: '', end: '' })
 const offers = JSON.parse(fs.readFileSync('content/pages/offers.json', 'utf8'))

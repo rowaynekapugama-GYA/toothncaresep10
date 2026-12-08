@@ -2,6 +2,63 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.12.1] - 2026-12-08
+
+Closes Rowayne's "Tooth n Care website: photo editing handover" email thread (18
+messages, 20 Nov to 7 Dec 2026): every request checked against the build, the
+checklist in `docs/GO-LIVE.md` section 7g. Update to the existing repository, on top
+of v2.12.0 (`50ce06c`), which this release includes if it was not pushed.
+
+### Changed
+
+- **Whitening take-home kit on** (`OFFERS.whiteningKit` in `src/golive.config.ts`).
+  Nish supplied the words himself (21 Nov 2026, 4:11 AM: "$750, including a
+  take-home whitening kit valued at $350 at no extra cost") and Christine confirmed
+  on 7 Dec 2026 that the whitening offer is current and ongoing. The Current Offers
+  card and the Teeth Whitening price sentence now show it, in the same words. The
+  FAQ and the structured data never mention the kit or the price, so nothing changes
+  there. "At a discounted rate" and "half price" stay off (`whiteningDiscount`): the
+  usual price is still not confirmed.
+- The hidden reviewer note under the whitening card no longer asks for the value of
+  the kit. Migration `20261208_110000_whitening_kit_on` makes the same change in the
+  dashboard, only where the note is still as v2.12.0 left it. Undo puts it back.
+- **Tooth glow** (Christine, 21 Nov 2026, 7:38 PM), built in v2.10.0 but switched
+  off, is now on the staging preview for the practice to see, and still left out of
+  a build for www.toothncare.com.au (`LOOK.toothGlow: 'preview'` in
+  `src/look.config.ts`). It now:
+  - uses the practice's own tooth outline (the logo shape, as on the illuminated
+    sign in the clinic: `public/images/tooth-glow.svg`) instead of a generic icon;
+  - is also on the Laser Dentistry banner, behind the words and above the photo's
+    shading, as well as FAQ "Your Visits & Our Practice", "What we use the laser
+    for" and Our Team "Related pages";
+  - hangs off one class, `tooth-glow`, with all its styling in
+    `public/styles/tooth-glow.css` (replacing the three files in
+    `public/styles/glow/`);
+  - is fainter (9% opacity, 8% on the banner, 6 to 7% on phones, where it sits
+    mostly off the right edge). Every text box in the four sections still passes
+    WCAG AA at 1440, 1024 and 390 px; the lowest is 4.68 to 1 (the banner's small
+    label on a phone, the same as without the glow).
+- **Client guide** (`docs/CLIENT-GUIDE.md` and `Tooth-n-Care-Website-Guide.pdf`,
+  version 2.12.1): a short "Offers" part (what the practice can change, what the
+  outlined words are, and what to ask GYA for), and offer wording in the "Where to
+  change what" table.
+
+### Added
+
+- `npm run qa:golive` checks the whitening card and the Teeth Whitening price with
+  the real settings: the kit shows exactly when `whiteningKit` is on, in the same
+  words on both, and "discounted rate" or "half price" never shows while
+  `whiteningDiscount` is off.
+- The check after each build also looks for the wording of every offer that is
+  switched on (homepage, Offers, New Patients, Teeth Whitening) and notes any that
+  is missing. A note only, as the practice may have reworded a page on purpose.
+
+### Docs
+
+- `docs/GO-LIVE.md`: section 7g, the thread checklist and one list of what is still
+  needed from the practice. The launch date line and section 7a's table are brought
+  up to date (all four offers have been on since v2.12.0).
+
 ## [2.12.0] - 2026-12-08
 
 Christine's email of 7 Dec 2026 (lighter photos, all offers up, an Offers box on

@@ -1,6 +1,6 @@
 # Your website dashboard: the guide
 
-For the Tooth n Care team. Version 2.9.3, November 2026. The printable copy is
+For the Tooth n Care team. Version 2.12.1, December 2026. The printable copy is
 `Tooth-n-Care-Website-Guide.pdf`. The longer version, with every screen, is
 `docs/HOW-TO-UPDATE.md`.
 
@@ -13,6 +13,7 @@ website**, so you can try things and look before anyone else sees them.
 | To change | Go to | Then |
 | --- | --- | --- |
 | Words on any page | **Pages**, **Edit** next to the page | Click the words and type, **Save changes** |
+| Offer wording | **Pages**, **Offers** (and **Home**, **New Patients**) | As for any words. New offers or prices: ask GYA |
 | A photo on a page | **Pages**, open the page, click the photo | **Choose from library** or **Upload**, **Save changes** |
 | All your photos in one place | **Media Library** | Upload, describe, replace or delete |
 | A dentist's photo or bio | **Pages**, **Our Team** (and **Home** for the slider) | Click their photo or words |
@@ -142,6 +143,21 @@ picture shown when the page is shared. The page's address can't be changed
 here: changing a page's address can affect Google rankings, so please ask GYA.
 
 ![The SEO tab](screenshots/client-guide/10-seo-tab.jpg)
+
+### Offers
+
+The four offers are on the **Offers** page (and the new patient offer on the
+**Home** page and **New Patients**). You can change their wording like any
+other words, then **Publish website**.
+
+- **Words with a dashed outline** (the note at the top of the page names them)
+  are terms waiting for the practice to confirm, for example the $50 deposit.
+  They are kept in the dashboard but left off the website. Please don't delete
+  them: tell GYA when they are confirmed, or that they should go, and GYA
+  switches them on or takes them out.
+- **New offers, prices and offer dates:** please ask GYA. Every offer must show
+  its price, what is included and how long it runs, and GYA checks that before
+  it goes on.
 
 ### Undo
 

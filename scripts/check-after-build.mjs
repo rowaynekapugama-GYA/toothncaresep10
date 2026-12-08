@@ -55,6 +55,9 @@ const live = site === LIVE && process.env.VERCEL_ENV !== 'preview'
 // (Read with a pattern so this check needs no TypeScript; the dates are Sydney dates.)
 const OFFER_WORDS = { newPatient: ['$199'], seniors: ['5% seniors', 'seniors discount'], whitening: ['$750'], deposit: ['$50 deposit', '$50 booking deposit'], combining: ['Can I combine offers', 'treatment fees at this practice'], whiteningDiscount: ['discounted rate', 'half price'], whiteningKit: ['valued at $350'] }
 const absent = []
+// v2.12.1: and the other way round, an offer that is switched on should really be on its pages
+const OFFER_PAGES = { newPatient: { '/offers': ['$199'], '/': ['$199'], '/new-patients': ['$199'] }, seniors: { '/offers': ['5% seniors'] }, whitening: { '/offers': ['$750'], '/teeth-whitening': ['$750'] }, whiteningKit: { '/offers': ['take-home whitening kit valued at $350 at no extra cost'], '/teeth-whitening': ['take-home whitening kit valued at $350 at no extra cost'] } }
+const present = []
 try {
   const cfg = readFileSync('src/golive.config.ts', 'utf8')
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
@@ -68,6 +71,7 @@ try {
     const previewOnly = /previewOnly:\s*true/.test(body) && !live && !(start && end)
     const active = priced && (ongoing || previewOnly || (start && end && start <= today && today <= end))
     if (!active) absent.push(...words)
+    else for (const [path, need] of Object.entries(OFFER_PAGES[key] ?? {})) present.push(...need.map((w) => [path, w]))
   }
 } catch { /* no config, nothing to hide */ }
 
@@ -107,9 +111,16 @@ try {
 } catch { /* no settings file or no page: nothing to compare */ }
 
 console.log(`> the site's address for this build: ${live ? site : 'the preview address (not the live domain yet)'}`)
+const missing = []
+for (const [path, w] of present) {
+  try { if (!(await (await fetch(`${base}${path}`)).text()).includes(w)) missing.push(`"${w}" is not on ${path}`) } catch { missing.push(`${path} did not load`) }
+}
+if (present.length) console.log(`> offers switched on: ${missing.length ? missing.length + ' missing' : 'all ' + present.length + ' expected wordings found'}`)
 const res = spawnSync(process.execPath, ['scripts/seo/check-url-parity.mjs', '--base', base, '--site', site, '--pages', '--no-out', ...(live ? [] : ['--allow-noindex']), ...absent.flatMap((w) => ['--absent', w])], { stdio: 'inherit' })
 stop()
 if (privacyProblem) console.error(`\n> PRIVACY: ${privacyProblem}`)
+// a warning, not a stop: the practice may have reworded the page in the dashboard on purpose
+for (const m of missing) console.log(`> NOTE: an offer is switched on but its wording was not found: ${m}`)
 if (res.status !== 0 || privacyProblem) {
   console.error('\n> STOPPED: the check after the build found problems (above). Fix them, or set POSTBUILD_CHECK=0 to publish anyway.')
   process.exit(1)

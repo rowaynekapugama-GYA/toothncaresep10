@@ -70,16 +70,22 @@ export const OFFERS = {
   /** Philips ZOOM in-chair whitening, $750 (Offers, Teeth Whitening). */
   whitening: { label: 'Philips ZOOM in-chair whitening ($750)', ongoing: true, start: '', end: '', priceConfirmed: true },
 
-  // Terms the practice has not confirmed yet (docs/GO-LIVE.md 7f). Their words stay in the
+  // Terms the practice has not confirmed yet (docs/GO-LIVE.md 7f and 7g). Their words stay in the
   // pages and the dashboard, outlined, and show on the website once switched on here.
+  // whiteningKit is the exception: confirmed, and on since v2.12.1.
   /** "A $50 booking deposit applies ..." wherever the new patient offer appears, and the FAQ about it. */
   deposit: { label: '$50 booking deposit for new patients', ongoing: false, start: '', end: '' },
   /** What the seniors discount applies to, and the FAQ "Can I combine offers?". */
   combining: { label: 'Seniors discount scope and combining offers', ongoing: false, start: '', end: '' },
   /** "at a discounted rate" on whitening: needs the usual price shown beside it ("half price" too). */
   whiteningDiscount: { label: 'Whitening "discounted rate" (needs the usual price)', ongoing: false, start: '', end: '' },
-  /** "Includes a take-home whitening kit valued at $350 at no extra cost." */
-  whiteningKit: { label: 'Whitening take-home kit valued at $350', ongoing: false, start: '', end: '' },
+  /**
+   * "Includes a take-home whitening kit valued at $350 at no extra cost." v2.12.1: on. Nish supplied
+   * these words himself (Rowayne's email of 21 Nov 2026, 4:11 AM: "$750, including a take-home
+   * whitening kit valued at $350 at no extra cost") and Christine confirmed on 7 Dec 2026 that the
+   * whitening offer is current and ongoing.
+   */
+  whiteningKit: { label: 'Whitening take-home kit valued at $350', ongoing: true, start: '', end: '' },
 } satisfies Record<string, Offer>
 
 export type OfferKey = keyof typeof OFFERS

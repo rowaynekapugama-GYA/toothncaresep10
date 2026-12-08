@@ -6,9 +6,10 @@ the DNS host or Vercel: this is the plan for the switch.
 
 - **Client approval:** Christine confirmed on 20 Nov 2026 that the practice is
   happy to go ahead (Rowayne, 11:01 AM, on the existing handover).
-- **Go-live process starts Monday 23 Nov 2026** (about 8 hours of process
-  and checks, per Rowayne to Christine, 20 Nov, 2:06 PM, after her "Ok all
-  good to go ahead" at 2:00 PM). The exact switch time is to be confirmed.
+- **Launch date: not confirmed** (as of 8 Dec 2026). Monday 23 Nov 2026 was
+  proposed (about 8 hours of process and checks, per Rowayne to Christine,
+  20 Nov, 2:06 PM), but Nish's reviews of 21 Nov, 2 Dec and 7 Dec came first.
+  Ask the practice when they would like to go live (section 7g).
 - This is a status update only: nothing here asks for the site to be published
   or for logins to be created.
 
@@ -209,8 +210,8 @@ dashboard (**Enquiries**) and emails it through SMTP2GO.
 ## 7. Before the switch
 
 - [x] The practice has approved the staging site (Christine, 20 Nov 2026).
-- [x] Go-live process starts Monday 23 Nov 2026 (about 8 hours of process
-      and checks). The exact switch time is to be confirmed.
+- [ ] Launch date from the practice (Monday 23 Nov 2026 was proposed and
+      has passed; not confirmed as of 8 Dec 2026).
 - [x] Privacy Policy and Terms: approved with the whole site (Christine,
       20 Nov 2026), recorded in `GO_LIVE.legalApproved`.
 - [ ] Christine's one-line confirmation that the approval includes the
@@ -253,9 +254,9 @@ dashed outline and a yellow note, so editing a page never loses them.
 
 | Hidden on the website | Where | What brings it back |
 | --- | --- | --- |
-| $199 or no-gap new patient first visit | Home offer strip, Offers card, New Patients card, 10 suburb pages' offer section, the six service cost cards, Check-ups and Scale, Clean & Oral Hygiene cost wording, four FAQ answers and the FAQ structured data, the Offers description, the site search list | The offer period from the practice: `OFFERS.newPatient` gets `ongoing: true` or `start` and `end` |
-| 5% seniors discount | Offers card, Payment Options card and description, one FAQ answer (needs both offers) | The same for `OFFERS.seniors` |
-| Philips ZOOM in-chair whitening, $750 including a take-home whitening kit valued at $350 at no extra cost (price from Nish via Christine, 21 Nov 2026, in since v2.9.3, `priceConfirmed: true`) | Offers card, Teeth Whitening cost wording | The offer period from the practice (`ongoing: true`, or `start` and `end`). Also: "at a discounted rate" needs the usual price it is discounted from, or GYA takes those words out; and the practice should be able to show the kit is worth $350 |
+| $199 or no-gap new patient first visit (**on since v2.12.0**, ongoing) | Home offer strip, Offers card, New Patients card, 10 suburb pages' offer section, the six service cost cards, Check-ups and Scale, Clean & Oral Hygiene cost wording, four FAQ answers and the FAQ structured data, the Offers description, the site search list | The offer period from the practice: `OFFERS.newPatient` gets `ongoing: true` or `start` and `end` |
+| 5% seniors discount (**on since v2.12.0**, ongoing) | Offers card, Payment Options card and description, one FAQ answer (needs both offers) | The same for `OFFERS.seniors` |
+| Philips ZOOM in-chair whitening, $750 including a take-home whitening kit valued at $350 at no extra cost (price from Nish via Christine, 21 Nov 2026, in since v2.9.3, `priceConfirmed: true`; **on since v2.12.0**, the kit since v2.12.1; "discounted rate" still off) | Offers card, Teeth Whitening cost wording | The offer period from the practice (`ongoing: true`, or `start` and `end`). Also: "at a discounted rate" needs the usual price it is discounted from, or GYA takes those words out; and the practice should be able to show the kit is worth $350 |
 | "[VERIFY] offer period, and the usual price behind discounted rate..." | Offers, whitening card | The same answer as above. The note stays hidden either way |
 | "[VERIFY] whether the practice is a current Invisalign provider..." | FAQ, orthodontics (and its structured data) | Invisalign yes or no. Yes: GYA may name Invisalign. No: it stays "clear aligners". The note stays hidden either way |
 | "[VERIFY] if analytics are added before launch..." | Privacy Policy, cookies | Only matters if GA4 or the Meta Pixel is switched on. The build stops if an ID is set while the policy still says "only the cookies necessary" |
@@ -266,10 +267,11 @@ patients can book online any time." and the Offers page keeps the CDBS card.
 The approved wording comes back exactly as it was once the offer is on.
 
 Not changed by the switch: the CDBS card ($0 bulk billed, a government
-scheme, with its terms) and the "Offers current as of August 2026 ... next
-review February 2027" line under the cards.
+scheme, with its terms) and the period line under the cards (since v2.12.0:
+"Offers current as of 8 December 2026 and ongoing until further notice.").
 
-Still waiting on the practice (not blocking): AHPRA numbers for Dr Nish, Dr Nav
+Still waiting on the practice: the up-to-date list is section 7g. As written on
+20 Nov 2026: AHPRA numbers for Dr Nish, Dr Nav
 and Zoe; Dr Dimple's AHPRA number and whether she holds specialist
 registration in Orthodontics (her full name, Dr Dimple Sharma, arrived with
 Nish's bios on 21 Nov 2026); how Dr Rav would like her name shown and her
@@ -465,7 +467,7 @@ them (switches in `src/golive.config.ts`, all off):
 | `deposit` | "A $50 (booking) deposit applies and comes off the visit", and the FAQ "Why is there a $50 deposit ...?" | Offers card, homepage, 10 suburb pages, 7 treatment pages, New Patients, FAQ and its structured data | Is there still a $50 deposit for new patient bookings? |
 | `combining` | "Applies to treatment fees at this practice. Can't be combined with the new-patient offer.", and the FAQ "Can I combine offers?" | Offers card, FAQ | What does the 5% apply to, and can it be used with other offers? |
 | `whiteningDiscount` | "at a discounted rate" (and no "half price") | Offers card, Teeth Whitening | Is the usual price $1,500, so we can say "half price"? |
-| `whiteningKit` | "Includes a take-home whitening kit valued at $350 at no extra cost" | Offers card, Teeth Whitening | Is the take-home kit still $350, and still included? |
+| `whiteningKit` | "Includes a take-home whitening kit valued at $350 at no extra cost" | Offers card, Teeth Whitening | **On since v2.12.1:** Nish supplied these words on 21 Nov 2026 and the offer is current (7 Dec) |
 
 Also changed to the old site's terms: "no-gap with a participating health fund"
 is now "no-gap if your health fund covers (or rebates) $199 or more" everywhere,
@@ -486,6 +488,59 @@ is not used.
 To switch one on: set `ongoing: true` on it and push. The words come back exactly.
 The check after the build fails if any held-back words reach a page while their
 switch is off.
+
+## 7g. The "photo editing handover" email thread, closed (v2.12.1, 8 Dec 2026)
+
+Rowayne's thread to Cess, "Tooth n Care website: photo editing handover", 18
+messages from 20 Nov to 7 Dec 2026, checked request by request against the build
+(the pages, the content and dashboard data, and screenshots), not only the release
+notes.
+
+| # | Date (Sydney) | Request | Status | Version | Evidence | What's left |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 20 Nov, 6:01 AM | How the practice adds photos and makes updates; steps or handover option; no publishing or access yet | Done | v2.9.0, guide v2.10.0 and v2.12.1 | `docs/CLIENT-GUIDE.md` and the PDF: photos (2), wording, offers and **Publish website** (3), a staff photo (4, "Showing a staff photo"); `docs/HANDOVER-STEPS-FOR-GYA.md` | Logins, after the switch |
+| 2 | 20 Nov, 11:01 AM | Record Christine's approval; launch timing unconfirmed | Done | v2.9.1 | This file (top, and section 7); `GO_LIVE.legalApproved` | Launch date (Q8 below) |
+| 3 | 20 Nov, 2:36 PM | Dr Rav before launch: photo, profile details, flag what's missing | Done, profile page waiting on the practice | v2.9.1 to v2.11.0 | /our-team card and the homepage slide: photo (`dr-rav-2.webp`), Dentist, AHPRA line, bio; /dr-rav is a 404 (switched off) | Q1 |
+| 4 | 20 Nov, 3:00 PM | Deb and Holly: confirm permission first | Done | v2.9.3 | /our-team: Debbie and Holly with photos; permission log in 7c (Christine, 20 Nov, 5:57 PM) | Q4 (Deb or Debbie) |
+| 5 | 20 Nov, 3:54 PM | Kathryn and Riley: confirm permission first | Done | v2.9.3 | /our-team; 7c | Q4 (Riley, if under 18) |
+| 6 | 20 Nov, 3:56 PM | Layeba: confirm permission first | Done | v2.9.3 | /our-team; 7c | None |
+| 7 | 20 Nov, 4:55 PM | Holly: use the newer copy | Done | v2.9.3 | `team-holly.webp` is the 7:54 PM copy (7c) | None |
+| 8 | 20 Nov, 5:01 PM | Christine's own photo: does it fit the style? | Done | v2.9.3 | /our-team; 7c (taken closer, same crop) | None |
+| 9 | 21 Nov, 4:11 AM | Whitening $750 including a $350 take-home kit; four surgeries, keep the recovery room | Done | price v2.9.3, offer on v2.12.0, kit v2.12.1; surgeries v2.9.3 | /offers and /teeth-whitening show the kit; /our-clinic and /our-team "Four surgeries, a recovery room ..."; no "five surgeries" anywhere | Q5 (usual price, for "half price") |
+| 10 | 21 Nov, 4:51 AM | Clinician bios for Dr Nish, Dr Nav, Dr Rav, Zoe and Dr Dimple; Dr Dimple stays Dentist | Done, except Dr Dimple's card line | v2.9.3, v2.10.0 | /our-team cards; profile pages. Dr Dimple: Dentist, no bio line since v2.10.0 (no orthodontics wording until her registration is confirmed, Rowayne 25 Nov) | Q2, Q3 |
+| 11 | 21 Nov, 1:29 PM | Heads-up: more changes coming, nothing to assign | Nothing to do | | | |
+| 12 | 21 Nov, 6:13 PM | Dr Dimple's photo, checked against the other clinicians' | Done | v2.10.0, reframed v2.11.0 | `dr-dimple-2.webp`, matched by Christine's email, cropped only | None |
+| 13 | 21 Nov, 6:50 PM | Stock photos: Cosmetic tile, Restorative tile and banner, Preventative tile | Done | v2.10.0 | Homepage tiles: Cosmetic shows a shade guide and smile (veneers and whitening); Restorative tile and /restorative-dentistry banner show a bridge on an implant model. Preventative kept its photo: the "mouthguard" was a clear aligner case, and the Mouthguards page photo also shows snap-on veneers | None |
+| 14 | 21 Nov, 7:24 PM | Header: menu, logo, address and email in aqua; phone and Book Online stand out (and in the banner); New Patient Offer on the homepage; Offers link between Services and Fees | Done | v2.10.0, v2.11.0 | Menu 12.5 px 600; logo 54 px; address and email 13 px in aqua `#7FF6F0`; "New Patients & Offers" between Services and Fees & Payments | None |
+| 15 | 21 Nov, 7:34 PM | Current Offers easy to find in the menu; New Patient Offer featured on the homepage | Done | v2.10.0, on since v2.12.0 | Menu: New Patient Offer, Current Offers; homepage section under "We're here to care" | None |
+| 16 | 21 Nov, 7:38 PM | Faint tooth glow on the FAQ, the Laser Dentistry banner and "What we use the laser for", and Our Team "Related pages"; a preview option | Done (was partly done: built in v2.10.0 but off, without the banner) | v2.12.1 | On the preview only (`LOOK.toothGlow: 'preview'`); screenshots in the v2.12.1 previews; contrast AA | The practice to say keep it or take it out (Q9) |
+| 17 | 2 Dec, 8:23 PM | Dr Rav and Dr Dimple headshots matched; larger heading and Book button; orthodontics photo; menus; offers back | Done | v2.11.0, v2.11.1, v2.12.0 | /our-team, homepage, menus at 390 to 1920 | None |
+| 18 | 7 Dec, 2:47 PM | Lighter aqua shading; Offers box on the homepage; the same prices and conditions on the homepage, Offers and New Patients | Done | v2.12.0 (on GitHub with this release) | All three pages: $199, no-gap if your health fund covers $199 or more, the same inclusions | Q6, Q7 |
+
+### Still needed from the practice
+
+1. **Dr Rav:** her qualifications (degree, university, year), and her name as she
+   would like it shown (Ravneet Kaur, or Ravneet Kaur Arora as on the AHPRA
+   register). Her profile page stays off until then.
+2. **Exact qualification names:** Dr Nav's FRACDS, Postgraduate Diploma in
+   Aesthetic and Restorative Dentistry and ICOI Fellowship; Zoe's two degrees and
+   her scope; Dr Dimple's BDS and MDS (Orthodontics). Only Dr Nav's Bachelor of
+   Dental Science and FRACDS, and Zoe's Bachelor of Oral Health (2016) and Bachelor
+   of Oral Health Therapy (2019, both Newcastle) show today, as in the original
+   copy and Nish's bios.
+3. **AHPRA registration numbers** for Dr Nish, Dr Nav, Dr Dimple and Zoe (Dr Rav's
+   is shown), and whether Dr Dimple holds specialist registration. An empty number
+   shows nothing.
+4. **Support team:** Deb or Debbie? And if Riley (or anyone else) is under 18, a
+   parent's or guardian's OK too.
+5. **Whitening:** the usual price, if they would like "half price" shown.
+6. **Seniors discount:** what the 5% applies to, and whether it can be combined
+   with other offers.
+7. **New patient offer:** whether a $50 deposit applies to new patient bookings.
+8. **Launch:** when they would like to go live, and who at the practice needs a
+   dashboard login.
+9. **Tooth glow:** keep it or take it out.
+10. **Before and after photos** to replace the placeholders.
 
 ## 8. After the switch
 
