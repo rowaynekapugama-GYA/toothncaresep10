@@ -2,6 +2,44 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.12.2] - 2026-12-08
+
+Fixes from the SmileOX audit of the "ToothnCare Edits" tasks (8 Dec 2026). Update to the
+existing repository, on top of v2.12.1 (`49517d4`).
+
+### Changed
+
+- **Dr Dimple's line is back** on her Our Team card and her homepage slide: "Dr Dimple has a
+  special interest in orthodontics, clear aligners and digital dentistry." (Nish's bios,
+  21 Nov 2026). v2.10.0 took it off while her registration was unconfirmed; Rowayne asked for
+  it back on 8 Dec 2026. Her title stays Dentist, and no qualifications are listed.
+- **Homepage team slider: only what the practice supplied**, and the same as Our Team:
+  - Dr Nish: his interests as in his own bio of 21 Nov 2026 (cosmetic dentistry, veneers,
+    wisdom teeth surgery, complex extractions and full-mouth rehabilitation), in place of the
+    older list from the practice's previous website, which named dentures.
+  - Dr Nav: "A Fellow of the Royal Australasian College of Dental Surgeons." held back, as on
+    Our Team, until the qualification's exact name is confirmed.
+  - Kept, from the practice's previous website (meet-our-teams.htm): Dr Nish's sense of humour
+    and the tags Cricket Junkie, Family Time and Great Sense of Humour; Dr Nav's "calm" manner,
+    complex cases and the tags Avid Reader, Exotic Cooking and Video Games; Zoe's work with
+    children and the tags Travel, Meeting New People and Fun & Cheerful.
+  - Migration `20261208_120000_team_slider_sources` makes the same change in the dashboard,
+    only on a slide still as v2.12.1 left it; the log names any slide it leaves alone. Undo
+    puts v2.12.1 back.
+- **Header phone button at every desktop width.** From 1024 to 1240 px it used to be hidden,
+  leaving only Book Online. It now shows there in a compact size (11.5 px, 12 px padding), with
+  the menu gap, letter spacing and logo (42 px) a little smaller to make room. Nothing wraps;
+  checked at 1024, 1054, 1100, 1180, 1280, 1366 and 1440, at the top of the page and scrolled.
+- **Phone header once it sticks.** Scrolling down made the logo 46 px tall on phones too,
+  which pushed the menu button off the right edge (13 px at 375, more at 360 and 320). The
+  logo now keeps its phone size, so the logo, Book Online and the menu button stay on screen
+  with 12 to 16 px to spare at 320, 360, 375 and 390. Tap targets stay 44 px or more.
+
+### Docs
+
+- `docs/GO-LIVE.md` 7g: the SmileOX audit is closed; the Preventative tile and the before and
+  after photos are left on purpose.
+
 ## [2.12.1] - 2026-12-08
 
 Closes Rowayne's "Tooth n Care website: photo editing handover" email thread (18

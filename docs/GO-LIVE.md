@@ -507,7 +507,7 @@ notes.
 | 7 | 20 Nov, 4:55 PM | Holly: use the newer copy | Done | v2.9.3 | `team-holly.webp` is the 7:54 PM copy (7c) | None |
 | 8 | 20 Nov, 5:01 PM | Christine's own photo: does it fit the style? | Done | v2.9.3 | /our-team; 7c (taken closer, same crop) | None |
 | 9 | 21 Nov, 4:11 AM | Whitening $750 including a $350 take-home kit; four surgeries, keep the recovery room | Done | price v2.9.3, offer on v2.12.0, kit v2.12.1; surgeries v2.9.3 | /offers and /teeth-whitening show the kit; /our-clinic and /our-team "Four surgeries, a recovery room ..."; no "five surgeries" anywhere | Q5 (usual price, for "half price") |
-| 10 | 21 Nov, 4:51 AM | Clinician bios for Dr Nish, Dr Nav, Dr Rav, Zoe and Dr Dimple; Dr Dimple stays Dentist | Done, except Dr Dimple's card line | v2.9.3, v2.10.0 | /our-team cards; profile pages. Dr Dimple: Dentist, no bio line since v2.10.0 (no orthodontics wording until her registration is confirmed, Rowayne 25 Nov) | Q2, Q3 |
+| 10 | 21 Nov, 4:51 AM | Clinician bios for Dr Nish, Dr Nav, Dr Rav, Zoe and Dr Dimple; Dr Dimple stays Dentist | Done | v2.9.3; Dr Dimple's line back in v2.12.2 | /our-team cards and the homepage slides; profile pages. Dr Dimple: Dentist, Nish's line, no qualifications | Q2, Q3 |
 | 11 | 21 Nov, 1:29 PM | Heads-up: more changes coming, nothing to assign | Nothing to do | | | |
 | 12 | 21 Nov, 6:13 PM | Dr Dimple's photo, checked against the other clinicians' | Done | v2.10.0, reframed v2.11.0 | `dr-dimple-2.webp`, matched by Christine's email, cropped only | None |
 | 13 | 21 Nov, 6:50 PM | Stock photos: Cosmetic tile, Restorative tile and banner, Preventative tile | Done | v2.10.0 | Homepage tiles: Cosmetic shows a shade guide and smile (veneers and whitening); Restorative tile and /restorative-dentistry banner show a bridge on an implant model. Preventative kept its photo: the "mouthguard" was a clear aligner case, and the Mouthguards page photo also shows snap-on veneers | None |
@@ -516,6 +516,28 @@ notes.
 | 16 | 21 Nov, 7:38 PM | Faint tooth glow on the FAQ, the Laser Dentistry banner and "What we use the laser for", and Our Team "Related pages"; a preview option | Done (was partly done: built in v2.10.0 but off, without the banner) | v2.12.1 | On the preview only (`LOOK.toothGlow: 'preview'`); screenshots in the v2.12.1 previews; contrast AA | The practice to say keep it or take it out (Q9) |
 | 17 | 2 Dec, 8:23 PM | Dr Rav and Dr Dimple headshots matched; larger heading and Book button; orthodontics photo; menus; offers back | Done | v2.11.0, v2.11.1, v2.12.0 | /our-team, homepage, menus at 390 to 1920 | None |
 | 18 | 7 Dec, 2:47 PM | Lighter aqua shading; Offers box on the homepage; the same prices and conditions on the homepage, Offers and New Patients | Done | v2.12.0 (on GitHub with this release) | All three pages: $199, no-gap if your health fund covers $199 or more, the same inclusions | Q6, Q7 |
+
+### The SmileOX "ToothnCare Edits" audit (8 Dec 2026): closed in v2.12.2
+
+A Claude in Chrome audit read all 18 tasks in the group (VA-1665 to VA-1684, VA-1817, VA-1820,
+VA-1866, VA-1870) and checked 27 requests on the staging preview (v2.12.1): 23 done. v2.12.2
+finishes Dr Dimple's bio line, and fixes three things no task covered: the homepage slider
+details (Dr Nav's fellowship, Dr Nish's "dentures"), the header phone button between 1024 and
+1240 px, and the phone menu button running off the edge once the header sticks.
+
+Left on purpose:
+
+- **Preventative tile** (optional): the photo Nish meant was a clear aligner case, and the only
+  real mouthguard photo also shows snap-on veneer trays, so the tile keeps its photo.
+- **Before and after photos**: the placeholders stay until the practice supplies real cases.
+
+The homepage heading (VA-1817) was enlarged in v2.11.0; the audit could not compare it with
+the earlier version, so it is left as it is.
+
+Still the same as Dr Nav's slide was: his profile page and ten suburb pages call him a Fellow
+of the Royal Australasian College of Dental Surgeons, and Dr Nish's profile page and those
+suburb pages list dentures among his interests. Both come from the practice's previous
+website. Not changed in v2.12.2 (outside the audit); to bring them in line, ask GYA.
 
 ### Still needed from the practice
 

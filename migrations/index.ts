@@ -21,6 +21,7 @@ import * as migration_20261125_100000_review_21nov from './20261125_100000_revie
 import * as migration_20261206_100000_feedback_2dec from './20261206_100000_feedback_2dec';
 import * as migration_20261208_100000_offers_box_8dec from './20261208_100000_offers_box_8dec';
 import * as migration_20261208_110000_whitening_kit_on from './20261208_110000_whitening_kit_on';
+import * as migration_20261208_120000_team_slider_sources from './20261208_120000_team_slider_sources';
 
 export const migrations = [
   {
@@ -137,5 +138,10 @@ export const migrations = [
     up: migration_20261208_110000_whitening_kit_on.up,
     down: migration_20261208_110000_whitening_kit_on.down,
     name: '20261208_110000_whitening_kit_on',
+  },
+  {
+    up: migration_20261208_120000_team_slider_sources.up,
+    down: migration_20261208_120000_team_slider_sources.down,
+    name: '20261208_120000_team_slider_sources',
   },
 ];

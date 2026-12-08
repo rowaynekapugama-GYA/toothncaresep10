@@ -227,10 +227,11 @@ export const DR_DIMPLE = {
    * Surgery; Master of Dental Surgery in Orthodontics) are not shown until the
    * practice confirms their exact names.
    */
-  // v2.10.0: empty again. No orthodontics wording on her card or slide until her
-  // AHPRA number and registration are confirmed (Rowayne, 25 Nov 2026). The v2.9.3
-  // line was: 'Dr Dimple has a special interest in orthodontics, clear aligners and digital dentistry.'
-  bio: '',
+  // v2.10.0 took it off (the v2.10.0 brief, 25 Nov 2026: no orthodontics wording while her AHPRA
+  // number and registration were unconfirmed). v2.12.2 puts Nish's own line back at Rowayne's
+  // request (8 Dec 2026, after the SmileOX audit): a special interest, with her title kept as
+  // Dentist and no qualifications listed. It never calls her an orthodontist or a specialist.
+  bio: 'Dr Dimple has a special interest in orthodontics, clear aligners and digital dentistry.',
 }
 
 // ===========================================================================
