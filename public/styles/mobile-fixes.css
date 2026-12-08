@@ -336,3 +336,95 @@ html:has(#mobileMenu.open) header{background:var(--menu-bg);-webkit-backdrop-fil
   .mm-list.open,.mm-svc.open{display:block !important}
   .mm-grid.open{display:grid !important}
 }
+
+/* ============ v2.12.0: lighter photos with a deep teal and aqua tone (Christine, 7 Dec 2026) ============ */
+/* One set of values for every photo with words over it: the page banners, the homepage boxes,
+   the homepage banner, the homepage offer band and the closing photo bands. Tune them here.
+   The photos themselves are never edited; only the shading laid over them changes.
+   --photo-shade  the dark colour of the shading: a deep teal, not black
+   --photo-tint   the soft aqua glow, from the side away from the words
+   --photo-text   how dark the shading is behind the words (kept for readability, WCAG AA)
+   --photo-mid    where the words end and the photo opens up
+   --photo-soft   across the open part of the photo
+   --photo-img    how bright the photo itself shows (1 = as taken; it was .74 under the old shading)
+   --photo-phone  phones, where the words run across the whole photo */
+:root{
+  --photo-shade:4,30,33;
+  --photo-tint:79,216,210;
+  --photo-tint-a:.2;
+  --photo-text:.78;
+  --photo-mid:.42;
+  --photo-soft:.06;
+  --photo-img:.92;
+  --photo-phone:.76;
+}
+/* page banners: words on the left */
+.p-hero-bg img{filter:brightness(var(--photo-img)) saturate(1.06)}
+.p-hero.has-img::after{
+  background:
+    radial-gradient(55% 85% at 94% 42%,rgba(var(--photo-tint),var(--photo-tint-a)) 0%,rgba(var(--photo-tint),0) 72%),
+    linear-gradient(96deg,rgba(var(--photo-shade),var(--photo-text)) 0%,rgba(var(--photo-shade),calc(var(--photo-text) - .02)) 40%,rgba(var(--photo-shade),var(--photo-mid)) 60%,rgba(var(--photo-shade),var(--photo-soft)) 86%,rgba(var(--photo-shade),var(--photo-soft)) 100%),
+    linear-gradient(180deg,rgba(var(--photo-shade),.3) 0%,rgba(var(--photo-shade),0) 32%,rgba(var(--photo-shade),.4) 100%);
+}
+@media(max-width:860px){
+  .p-hero.has-img::after{
+    background:
+      radial-gradient(70% 40% at 88% 10%,rgba(var(--photo-tint),calc(var(--photo-tint-a) * .8)) 0%,rgba(var(--photo-tint),0) 75%),
+      linear-gradient(180deg,rgba(var(--photo-shade),calc(var(--photo-phone) - .06)) 0%,rgba(var(--photo-shade),var(--photo-phone)) 45%,rgba(var(--photo-shade),calc(var(--photo-phone) + .12)) 100%);
+  }
+}
+/* homepage boxes: words on the left, lower down */
+.gk-card > img{filter:brightness(var(--photo-img))}
+.gk-card::before{
+  background:
+    radial-gradient(55% 90% at 97% 18%,rgba(var(--photo-tint),var(--photo-tint-a)) 0%,rgba(var(--photo-tint),0) 70%),
+    linear-gradient(100deg,rgba(var(--photo-shade),calc(var(--photo-text) + .08)) 0%,rgba(var(--photo-shade),calc(var(--photo-text) + .04)) 54%,rgba(var(--photo-shade),var(--photo-mid)) 74%,rgba(var(--photo-shade),var(--photo-soft)) 100%);
+}
+@media(max-width:1100px){
+  /* two narrower columns: the words reach further across */
+  .gk-card::before{
+    background:
+      radial-gradient(50% 70% at 98% 10%,rgba(var(--photo-tint),var(--photo-tint-a)) 0%,rgba(var(--photo-tint),0) 70%),
+      linear-gradient(100deg,rgba(var(--photo-shade),calc(var(--photo-text) + .08)) 0%,rgba(var(--photo-shade),calc(var(--photo-text) + .04)) 58%,rgba(var(--photo-shade),var(--photo-mid)) 82%,rgba(var(--photo-shade),calc(var(--photo-soft) + .1)) 100%);
+  }
+}
+@media(max-width:600px){
+  .gk-card::before{
+    background:
+      radial-gradient(70% 40% at 92% 6%,rgba(var(--photo-tint),var(--photo-tint-a)) 0%,rgba(var(--photo-tint),0) 70%),
+      linear-gradient(0deg,rgba(var(--photo-shade),calc(var(--photo-phone) + .12)) 0%,rgba(var(--photo-shade),calc(var(--photo-phone) + .04)) 70%,rgba(var(--photo-shade),calc(var(--photo-phone) - .14)) 100%);
+  }
+}
+/* homepage banner: the same teal in place of its near-black (its strength is unchanged) */
+.hero-bg::after{
+  background:
+    radial-gradient(60% 50% at 88% 18%,rgba(var(--photo-tint),calc(var(--photo-tint-a) * .5)) 0%,rgba(var(--photo-tint),0) 70%),
+    linear-gradient(0deg,rgba(var(--photo-shade),.58) 0%,rgba(var(--photo-shade),.3) 28%,rgba(var(--photo-shade),.08) 56%,rgba(var(--photo-shade),0) 74%),
+    radial-gradient(125% 95% at 50% 42%,rgba(var(--photo-shade),0) 55%,rgba(var(--photo-shade),.24) 100%),
+    linear-gradient(0deg,var(--bg) 0%,transparent 24%);
+}
+/* homepage new patient offer band */
+.offer-strip::before{
+  background-image:
+    radial-gradient(50% 80% at 96% 30%,rgba(var(--photo-tint),var(--photo-tint-a)) 0%,rgba(var(--photo-tint),0) 70%),
+    linear-gradient(90deg,rgba(var(--photo-shade),calc(var(--photo-text) + .04)) 0%,rgba(var(--photo-shade),var(--photo-text)) 52%,rgba(var(--photo-shade),calc(var(--photo-mid) - .1)) 100%),
+    linear-gradient(180deg,rgba(var(--photo-shade),.3) 0%,rgba(var(--photo-shade),0) 42%,rgba(var(--photo-shade),.38) 100%);
+}
+@media(max-width:860px){.offer-strip::before{background-image:linear-gradient(180deg,rgba(var(--photo-shade),var(--photo-phone)) 0%,rgba(var(--photo-shade),calc(var(--photo-phone) + .1)) 100%)}}
+/* a few photos are brighter where the words sit, so their shading is a touch deeper (WCAG AA).
+   Tied to the photo: if a different photo is chosen in the dashboard, the usual values apply. */
+@media(max-width:860px){
+  .p-hero.has-img:has(.p-hero-bg img[src$="img-e164362e00.webp"]),
+  .p-hero.has-img:has(.p-hero-bg img[src$="img-e54e79fb16.webp"]){--photo-phone:.8}
+}
+@media(max-width:1100px){.gk-card:has(> img[src$="img-64aeb84e1c.webp"]){--photo-text:.84}}
+@media(max-width:600px){.gk-card:has(> img[src$="img-c9482372ad.webp"]){--photo-phone:.88}}
+/* closing photo bands (Contact, FAQ, home and others) */
+.final::before{background:radial-gradient(ellipse at 50% 50%,rgba(var(--photo-shade),.5),rgba(var(--photo-shade),.86) 78%)}
+
+/* Offers page: a card whose small print is all switched off leaves no empty dotted line, and a
+   short line of small print still has its dotted rule across the card */
+.offer-card .terms:empty{display:none}
+.offer-card .terms{align-self:stretch}
+/* homepage: the Offers box runs the full width of the grid, as a wide final row */
+.gk-card.gk-wide{grid-column:1/-1;min-height:clamp(220px,20vw,280px)}

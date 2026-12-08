@@ -671,13 +671,13 @@
      "id": "intro-paragraph-2",
      "label": "Intro paragraph",
      "type": "richtext",
-     "value": "Your first visit covers a full exam, treatment plan, X-rays, scale and clean, and fluoride - no-gap with a participating health fund, or a flat $199 without cover."
+     "value": "Your first visit covers a full exam, treatment plan, X-rays, scale and clean, and fluoride - no-gap if your health fund covers $199 or more, or a flat $199 without cover."
     },
     {
      "id": "small-print-1",
      "label": "Small print",
      "type": "richtext",
-     "value": "New patients only. A $50 deposit applies and comes off your visit. Any treatment recommended beyond the first visit is quoted separately. <a href=\"/offers\">See full offer details and terms</a>."
+     "value": "New patients only.<span class=\"offer offer-deposit\"> A $50 deposit applies and comes off your visit.</span> Any treatment recommended beyond the first visit is quoted separately. <a href=\"/offers\">See full offer details and terms</a>."
     },
     {
      "id": "button-link-1",

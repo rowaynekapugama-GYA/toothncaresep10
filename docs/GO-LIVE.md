@@ -447,6 +447,46 @@ With the offers off, the homepage goes straight from "We're here to care"
 to the services, the menu's New Patients & Offers shows Current Offers and
 New Patients Welcome, and Current Offers shows the CDBS card at full width.
 
+## 7f. Christine's email of 7 Dec 2026 (v2.12.0): offers answered, terms still to confirm
+
+Christine, 7 Dec 2026: "Also need all the offers up ... Current ones we still have
+available", with a screenshot of the old site's Offers page. **The offer period
+(7d questions 1 and 9) is answered: ongoing until further notice.** All four offers
+are switched on (`ongoing: true`) for the preview and the live domain, and the
+Offers page says "Offers current as of 8 December 2026 and ongoing until further
+notice."
+
+The cards use the old site's wording, with nothing added. Terms the old site did not
+give are marked in the pages and stay off the website until the practice confirms
+them (switches in `src/golive.config.ts`, all off):
+
+| Switch | Words it holds back | Where | Question for the practice |
+| --- | --- | --- | --- |
+| `deposit` | "A $50 (booking) deposit applies and comes off the visit", and the FAQ "Why is there a $50 deposit ...?" | Offers card, homepage, 10 suburb pages, 7 treatment pages, New Patients, FAQ and its structured data | Is there still a $50 deposit for new patient bookings? |
+| `combining` | "Applies to treatment fees at this practice. Can't be combined with the new-patient offer.", and the FAQ "Can I combine offers?" | Offers card, FAQ | What does the 5% apply to, and can it be used with other offers? |
+| `whiteningDiscount` | "at a discounted rate" (and no "half price") | Offers card, Teeth Whitening | Is the usual price $1,500, so we can say "half price"? |
+| `whiteningKit` | "Includes a take-home whitening kit valued at $350 at no extra cost" | Offers card, Teeth Whitening | Is the take-home kit still $350, and still included? |
+
+Also changed to the old site's terms: "no-gap with a participating health fund"
+is now "no-gap if your health fund covers (or rebates) $199 or more" everywhere,
+since the old site says ALL health fund patients.
+
+Kept, for the practice to confirm or remove: "Any treatment recommended beyond the
+first visit is quoted separately" (suburb pages), the whitening card's "Suitability
+assessment required before whitening" and "Results vary from person to person", and
+"Just mention it at reception" (Payment Options). Removed from the cards: "Health
+fund rebates vary by policy - we'll confirm yours with HICAPS on the day" (new
+patient card), "No card to carry, no hoops" (seniors) and "If anything here has
+expired, the price we quote in your treatment plan is the one that stands".
+
+CDBS: our card says up to $1,158 over two consecutive calendar years, the
+2026 to 2027 government cap (ADA). The old site's "$1056.00" is an earlier cap, so it
+is not used.
+
+To switch one on: set `ongoing: true` on it and push. The words come back exactly.
+The check after the build fails if any held-back words reach a page while their
+switch is off.
+
 ## 8. After the switch
 
 - [ ] `NEXT_PUBLIC_SERVER_URL` is `https://www.toothncare.com.au` in Vercel

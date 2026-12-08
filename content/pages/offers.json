@@ -160,25 +160,25 @@
      "id": "paragraph-1",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "Your first visit includes a comprehensive exam, a personalised treatment plan, X-rays, a scale and clean, and fluoride."
+     "value": "Full comprehensive check-up, treatment plan, X-rays, clean and fluoride treatment."
     },
     {
      "id": "list-item-1",
      "label": "List item",
      "type": "richtext",
-     "value": "Gap waived where your health fund rebates $199 or more"
+     "value": "For health fund patients: if your health fund covers a minimum of $199, the gap is waived."
     },
     {
      "id": "list-item-2",
      "label": "List item",
      "type": "richtext",
-     "value": "Flat $199 if you don&rsquo;t have cover"
+     "value": "No health fund: flat rate of $199."
     },
     {
      "id": "paragraph-2",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "New patients only. A $50 booking deposit applies and is credited against your visit. Health fund rebates vary by policy - we&rsquo;ll confirm yours with HICAPS on the day."
+     "value": "New patients only.<span class=\"offer offer-deposit\"> A $50 booking deposit applies and is credited against your visit.</span>"
     },
     {
      "id": "button-link-1",
@@ -208,7 +208,7 @@
      "id": "paragraph-3",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "Professional whitening completed in the practice in about an hour, at a discounted rate, with your gums and lips protected throughout. Includes a take-home whitening kit valued at $350 at no extra cost."
+     "value": "Professional whitening completed in the practice in about an hour<span class=\"offer offer-whiteningDiscount\">, at a discounted rate</span>, with your gums and lips protected throughout.<span class=\"offer offer-whiteningKit\"> Includes a take-home whitening kit valued at $350 at no extra cost.</span>"
     },
     {
      "id": "list-item-3",
@@ -226,7 +226,7 @@
      "id": "paragraph-4",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "Whitening is only appropriate for some teeth and some conditions - we&rsquo;ll assess yours first and tell you honestly what to expect. <span class=\"verify\">[VERIFY] offer period, and the usual price behind &ldquo;discounted rate&rdquo;, to be confirmed before publishing.</span>"
+     "value": "Whitening is only appropriate for some teeth and some conditions - we&rsquo;ll assess yours first and tell you honestly what to expect. <span class=\"verify\">[VERIFY] the usual price, before &ldquo;at a discounted rate&rdquo; or &ldquo;half price&rdquo; can show, and the value of the take-home kit.</span>"
     },
     {
      "id": "button-link-2",
@@ -292,13 +292,13 @@
      "id": "paragraph-7",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "If you&rsquo;re 60 or over, 5% comes off your treatment cost. No card to carry, no hoops - just mention it at reception."
+     "value": "5% seniors discount for patients aged 60 and over."
     },
     {
      "id": "paragraph-8",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "Applies to treatment fees at this practice. Can&rsquo;t be combined with the new-patient offer."
+     "value": "<span class=\"offer offer-combining\">Applies to treatment fees at this practice. Can&rsquo;t be combined with the new-patient offer.</span>"
     },
     {
      "id": "button-link-4",
@@ -316,7 +316,7 @@
      "id": "paragraph-9",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "Offers current as of August 2026 and subject to change - next review February 2027. If anything here has expired, the price we quote in your treatment plan is the one that stands."
+     "value": "Offers current as of 8 December 2026 and ongoing until further notice."
     }
    ]
   },

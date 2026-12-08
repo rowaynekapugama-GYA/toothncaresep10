@@ -2,6 +2,50 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.12.0] - 2026-12-08
+
+Christine's email of 7 Dec 2026 (lighter photos, all offers up, an Offers box on
+the homepage). Update to the existing repository, on top of v2.11.1 (`01aecf2`),
+which this release includes if it was not pushed.
+
+### Changed
+
+- **Lighter photos with a deep teal and aqua tone.** One set of shading values
+  (`--photo-*` in `public/styles/mobile-fixes.css`) for the page banners, the
+  homepage boxes, the homepage banner, the homepage offer band and the closing
+  photo bands. The shading is a deep teal instead of near-black, with a soft aqua
+  glow from the side away from the words. It stays strong only behind the words
+  (0.72 to 0.86, was 0.94 to 0.98) and opens up across the rest of the photo
+  (0.06, was 0.14 to 0.3), and the photos show at 92% brightness (was 74%). On
+  phones the shading is even across the photo (the old phone rule never applied,
+  so words sat over the bright side). The photos themselves are unchanged. Every
+  banner and box passes WCAG AA at 1440, 1024 and 390 (14 places failed before,
+  mostly on phones); four photos have slightly deeper shading for that (listed in
+  the release report).
+- **All four offers are up** (Christine: "Current ones we still have available"):
+  new patient first visit, Philips ZOOM whitening $750, children's dental with
+  CDBS and the 5% seniors discount, ongoing until further notice. The cards use
+  the old site's wording. Terms the old site did not give are held back by new
+  switches in `src/golive.config.ts` (deposit, combining, whiteningDiscount,
+  whiteningKit), on every page, the FAQ and its structured data: see
+  `docs/GO-LIVE.md` 7f. "no-gap with a participating health fund" now reads
+  "no-gap if your health fund covers $199 or more", as the old site says.
+- The `previewOnly` hold from v2.11.1 is lifted: the offers show on the live
+  domain too.
+- **Homepage Offers box** in the Get to Know Us grid, a wide final row, linking
+  to Current Offers, with the reception photo from the Offers banner.
+
+### Fixed
+
+- The FAQ "Why is there a $50 deposit on the new-patient offer?" showed even
+  while the new patient offer was off. It now follows the deposit switch.
+
+### Database
+
+- Migration `20261208_100000_offers_box_8dec` makes the wording, layout and
+  structured data changes and adds the Offers box, only where nothing was
+  changed in the dashboard. Undo puts v2.11.1 back.
+
 ## [2.11.1] - 2026-12-07
 
 Update to the existing repository, on top of v2.11.0 (`efe4cb4`).

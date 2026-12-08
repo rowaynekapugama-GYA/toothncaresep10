@@ -53,7 +53,7 @@ const site = (process.env.NEXT_PUBLIC_SERVER_URL
 const live = site === LIVE && process.env.VERCEL_ENV !== 'preview'
 // Offers switched off in src/golive.config.ts: their tell-tale words must not reach a public page.
 // (Read with a pattern so this check needs no TypeScript; the dates are Sydney dates.)
-const OFFER_WORDS = { newPatient: ['$199'], seniors: ['5% seniors', 'seniors discount'], whitening: ['discounted rate', '$750', 'valued at $350'] }
+const OFFER_WORDS = { newPatient: ['$199'], seniors: ['5% seniors', 'seniors discount'], whitening: ['$750'], deposit: ['$50 deposit', '$50 booking deposit'], combining: ['Can I combine offers', 'treatment fees at this practice'], whiteningDiscount: ['discounted rate', 'half price'], whiteningKit: ['valued at $350'] }
 const absent = []
 try {
   const cfg = readFileSync('src/golive.config.ts', 'utf8')

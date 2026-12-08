@@ -60,20 +60,26 @@ export const GO_LIVE = {
 }
 
 export const OFFERS = {
+  // v2.12.0: Christine, 7 Dec 2026: all four offers on the old site are current and still
+  // available ("Current ones we still have available"). Ongoing until further notice, as the
+  // Offers page now says. Wording on the cards is the old site's; nothing added.
   /** $199 or no-gap new patient first visit (homepage, Offers, New Patients, suburb pages, costs, FAQ). */
-  // v2.11.1: on the staging preview for the practice to review (Rowayne, 7 Dec 2026). Not on
-  // www.toothncare.com.au until the period and conditions are confirmed (docs/GO-LIVE.md 7e).
-  newPatient: { label: 'New patient first visit ($199 or no-gap)', ongoing: false, start: '', end: '', previewOnly: true },
-  /** 5% off treatment for patients 60 and over (Offers, Payment Options). */
-  seniors: { label: 'Seniors discount (5%, 60 and over)', ongoing: false, start: '', end: '' },
-  /**
-   * Philips ZOOM in-chair whitening at a discounted rate (Offers, Teeth Whitening).
-   * Price from Nish via Christine, 21 Nov 2026: $750, including a take-home
-   * whitening kit valued at $350 at no extra cost. Still needed before it can
-   * show: the offer period, and the usual price behind "discounted rate".
-   */
-  // v2.11.1: on the staging preview for review (Rowayne, 7 Dec 2026); off on www until confirmed
-  whitening: { label: 'Philips ZOOM in-chair whitening ($750)', ongoing: false, start: '', end: '', priceConfirmed: true, previewOnly: true },
+  newPatient: { label: 'New patient first visit ($199 or no-gap)', ongoing: true, start: '', end: '' },
+  /** 5% seniors discount for patients aged 60 and over (Offers, Payment Options). */
+  seniors: { label: 'Seniors discount (5%, 60 and over)', ongoing: true, start: '', end: '' },
+  /** Philips ZOOM in-chair whitening, $750 (Offers, Teeth Whitening). */
+  whitening: { label: 'Philips ZOOM in-chair whitening ($750)', ongoing: true, start: '', end: '', priceConfirmed: true },
+
+  // Terms the practice has not confirmed yet (docs/GO-LIVE.md 7f). Their words stay in the
+  // pages and the dashboard, outlined, and show on the website once switched on here.
+  /** "A $50 booking deposit applies ..." wherever the new patient offer appears, and the FAQ about it. */
+  deposit: { label: '$50 booking deposit for new patients', ongoing: false, start: '', end: '' },
+  /** What the seniors discount applies to, and the FAQ "Can I combine offers?". */
+  combining: { label: 'Seniors discount scope and combining offers', ongoing: false, start: '', end: '' },
+  /** "at a discounted rate" on whitening: needs the usual price shown beside it ("half price" too). */
+  whiteningDiscount: { label: 'Whitening "discounted rate" (needs the usual price)', ongoing: false, start: '', end: '' },
+  /** "Includes a take-home whitening kit valued at $350 at no extra cost." */
+  whiteningKit: { label: 'Whitening take-home kit valued at $350', ongoing: false, start: '', end: '' },
 } satisfies Record<string, Offer>
 
 export type OfferKey = keyof typeof OFFERS

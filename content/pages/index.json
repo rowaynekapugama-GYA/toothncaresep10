@@ -187,13 +187,13 @@
      "id": "paragraph-1",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "Your first visit covers a full exam, treatment plan, X-rays, scale and clean, and fluoride - no-gap with a participating health fund, or a flat $199 without cover."
+     "value": "Your first visit covers a full exam, treatment plan, X-rays, scale and clean, and fluoride - no-gap if your health fund covers $199 or more, or a flat $199 without cover."
     },
     {
      "id": "paragraph-2",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "New patients only. A $50 deposit applies and comes off your visit. <a href=\"/offers\">See full offer details and terms</a>."
+     "value": "New patients only.<span class=\"offer offer-deposit\"> A $50 deposit applies and comes off your visit.</span> <a href=\"/offers\">See full offer details and terms</a>."
     },
     {
      "id": "button-link-1",
@@ -499,7 +499,7 @@
    "attrs": {
     "id": "know-us"
    },
-   "template": "\n  <div class=\"wrap\">\n    <div class=\"sec-head rv\" style=\"margin-inline:auto;text-align:center\">\n      <span class=\"eyebrow\" style=\"justify-content:center\">{{small-label-above-the-heading-1}}</span>\n      <h2>{{heading-1}}</h2>\n    </div>\n    <div class=\"gk-grid\">\n      <a class=\"gk-card rv\" href=\"{{link-address-1}}\">\n        <img src=\"{{image-1}}\" alt=\"{{image-description-alt-text-1}}\" loading=\"lazy\">\n        <div class=\"gk-copy\">\n          <span class=\"gk-eyebrow\">{{text-1}}</span>\n          <h3>{{sub-heading-1}}</h3>\n          <p>{{paragraph-1}}</p>\n          <span class=\"gk-btn\">{{text-2}}</span>\n        </div>\n      </a>\n      <a class=\"gk-card rv\" href=\"{{link-address-2}}\">\n        <img src=\"{{image-2}}\" alt=\"{{image-description-alt-text-2}}\" loading=\"lazy\">\n        <div class=\"gk-copy\">\n          <span class=\"gk-eyebrow\">{{text-3}}</span>\n          <h3>{{sub-heading-2}}</h3>\n          <p>{{paragraph-2}}</p>\n          <span class=\"gk-btn\">{{text-4}}</span>\n        </div>\n      </a>\n      <a class=\"gk-card rv\" href=\"{{link-address-3}}\">\n        <img src=\"{{image-3}}\" alt=\"{{image-description-alt-text-3}}\" loading=\"lazy\">\n        <div class=\"gk-copy\">\n          <span class=\"gk-eyebrow\">{{text-5}}</span>\n          <h3>{{sub-heading-3}}</h3>\n          <p>{{paragraph-3}}</p>\n          <span class=\"gk-btn\">{{text-6}}</span>\n        </div>\n      </a>\n      <a class=\"gk-card rv\" href=\"{{link-address-4}}\">\n        <img src=\"{{image-4}}\" alt=\"{{image-description-alt-text-4}}\" loading=\"lazy\">\n        <div class=\"gk-copy\">\n          <span class=\"gk-eyebrow\">{{text-7}}</span>\n          <h3>{{sub-heading-4}}</h3>\n          <p>{{paragraph-4}}</p>\n          <span class=\"gk-btn\">{{text-8}}</span>\n        </div>\n      </a>\n      <a class=\"gk-card rv\" href=\"{{link-address-5}}\">\n        <img src=\"{{image-5}}\" alt=\"{{image-description-alt-text-5}}\" loading=\"lazy\">\n        <div class=\"gk-copy\">\n          <span class=\"gk-eyebrow\">{{text-9}}</span>\n          <h3>{{sub-heading-5}}</h3>\n          <p>{{paragraph-5}}</p>\n          <span class=\"gk-btn\">{{text-10}}</span>\n        </div>\n      </a>\n      <a class=\"gk-card rv\" href=\"{{link-address-6}}\">\n        <img src=\"{{image-6}}\" alt=\"{{image-description-alt-text-6}}\" loading=\"lazy\">\n        <div class=\"gk-copy\">\n          <span class=\"gk-eyebrow\">{{text-11}}</span>\n          <h3>{{sub-heading-6}}</h3>\n          <p>{{paragraph-6}}</p>\n          <span class=\"gk-btn\">{{text-12}}</span>\n        </div>\n      </a>\n    </div>\n  </div>\n",
+   "template": "\n  <div class=\"wrap\">\n    <div class=\"sec-head rv\" style=\"margin-inline:auto;text-align:center\">\n      <span class=\"eyebrow\" style=\"justify-content:center\">{{small-label-above-the-heading-1}}</span>\n      <h2>{{heading-1}}</h2>\n    </div>\n    <div class=\"gk-grid\">\n      <a class=\"gk-card rv\" href=\"{{link-address-1}}\">\n        <img src=\"{{image-1}}\" alt=\"{{image-description-alt-text-1}}\" loading=\"lazy\">\n        <div class=\"gk-copy\">\n          <span class=\"gk-eyebrow\">{{text-1}}</span>\n          <h3>{{sub-heading-1}}</h3>\n          <p>{{paragraph-1}}</p>\n          <span class=\"gk-btn\">{{text-2}}</span>\n        </div>\n      </a>\n      <a class=\"gk-card rv\" href=\"{{link-address-2}}\">\n        <img src=\"{{image-2}}\" alt=\"{{image-description-alt-text-2}}\" loading=\"lazy\">\n        <div class=\"gk-copy\">\n          <span class=\"gk-eyebrow\">{{text-3}}</span>\n          <h3>{{sub-heading-2}}</h3>\n          <p>{{paragraph-2}}</p>\n          <span class=\"gk-btn\">{{text-4}}</span>\n        </div>\n      </a>\n      <a class=\"gk-card rv\" href=\"{{link-address-3}}\">\n        <img src=\"{{image-3}}\" alt=\"{{image-description-alt-text-3}}\" loading=\"lazy\">\n        <div class=\"gk-copy\">\n          <span class=\"gk-eyebrow\">{{text-5}}</span>\n          <h3>{{sub-heading-3}}</h3>\n          <p>{{paragraph-3}}</p>\n          <span class=\"gk-btn\">{{text-6}}</span>\n        </div>\n      </a>\n      <a class=\"gk-card rv\" href=\"{{link-address-4}}\">\n        <img src=\"{{image-4}}\" alt=\"{{image-description-alt-text-4}}\" loading=\"lazy\">\n        <div class=\"gk-copy\">\n          <span class=\"gk-eyebrow\">{{text-7}}</span>\n          <h3>{{sub-heading-4}}</h3>\n          <p>{{paragraph-4}}</p>\n          <span class=\"gk-btn\">{{text-8}}</span>\n        </div>\n      </a>\n      <a class=\"gk-card rv\" href=\"{{link-address-5}}\">\n        <img src=\"{{image-5}}\" alt=\"{{image-description-alt-text-5}}\" loading=\"lazy\">\n        <div class=\"gk-copy\">\n          <span class=\"gk-eyebrow\">{{text-9}}</span>\n          <h3>{{sub-heading-5}}</h3>\n          <p>{{paragraph-5}}</p>\n          <span class=\"gk-btn\">{{text-10}}</span>\n        </div>\n      </a>\n      <a class=\"gk-card rv\" href=\"{{link-address-6}}\">\n        <img src=\"{{image-6}}\" alt=\"{{image-description-alt-text-6}}\" loading=\"lazy\">\n        <div class=\"gk-copy\">\n          <span class=\"gk-eyebrow\">{{text-11}}</span>\n          <h3>{{sub-heading-6}}</h3>\n          <p>{{paragraph-6}}</p>\n          <span class=\"gk-btn\">{{text-12}}</span>\n        </div>\n      </a>\n      <a class=\"gk-card gk-wide rv\" href=\"{{link-address-7}}\">\n        <img src=\"{{image-7}}\" alt=\"{{image-description-alt-text-7}}\" loading=\"lazy\">\n        <div class=\"gk-copy\">\n          <span class=\"gk-eyebrow\">{{text-13}}</span>\n          <h3>{{sub-heading-7}}</h3>\n          <p>{{paragraph-7}}</p>\n          <span class=\"gk-btn\">{{text-14}}</span>\n        </div>\n      </a>\n    </div>\n  </div>\n",
    "fields": [
     {
      "id": "small-label-above-the-heading-1",
@@ -764,6 +764,48 @@
      "label": "Text",
      "type": "richtext",
      "value": "Start Your Journey <span class=\"btn-arrow\">&rarr;</span>"
+    },
+    {
+     "id": "link-address-7",
+     "label": "Link address",
+     "type": "href",
+     "value": "/offers"
+    },
+    {
+     "id": "image-7",
+     "label": "Image",
+     "type": "image",
+     "value": "/images/img-0f78085cc7.webp"
+    },
+    {
+     "id": "image-description-alt-text-7",
+     "label": "Image description (alt text)",
+     "type": "alt",
+     "value": ""
+    },
+    {
+     "id": "text-13",
+     "label": "Text",
+     "type": "richtext",
+     "value": "Offers"
+    },
+    {
+     "id": "sub-heading-7",
+     "label": "Sub heading",
+     "type": "richtext",
+     "value": "Current <em>Offers</em>"
+    },
+    {
+     "id": "paragraph-7",
+     "label": "Paragraph",
+     "type": "richtext",
+     "value": "Our current offers, each with its price and terms."
+    },
+    {
+     "id": "text-14",
+     "label": "Text",
+     "type": "richtext",
+     "value": "See Our Offers <span class=\"btn-arrow\">&rarr;</span>"
     }
    ]
   },

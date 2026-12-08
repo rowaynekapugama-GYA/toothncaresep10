@@ -9,9 +9,15 @@ import { applyGoLive, applyGoLiveText, applyGoLiveScript, sectionHidden, goLiveT
 import fs from 'node:fs'
 let failed = 0
 const ok = (name: string, v: boolean) => { if (!v) failed++; console.log(`${v ? 'PASS' : 'FAIL'}  ${name}`) }
-// the checks below test the switches themselves, whichever address this runs for
-Object.assign(OFFERS.newPatient, { previewOnly: false })
-Object.assign(OFFERS.whitening, { previewOnly: false })
+// v2.12.0: the real settings first. Every offer that shows on the website must have its period
+// (ongoing, or a start and end date); previewOnly is for the staging preview and must not be
+// left on an offer without one.
+for (const [key, o] of Object.entries(OFFERS) as [string, { ongoing: boolean; start: string; end: string; previewOnly?: boolean }][]) {
+  const period = o.ongoing || (/^\d{4}-\d{2}-\d{2}$/.test(o.start) && /^\d{4}-\d{2}-\d{2}$/.test(o.end))
+  ok(`settings: ${key} ${period ? 'has its offer period' : 'stays off until it has an offer period'}`, period || !o.previewOnly)
+}
+// the checks below test the switches themselves, from a known starting point
+for (const o of Object.values(OFFERS) as { ongoing: boolean; start: string; end: string; previewOnly?: boolean }[]) Object.assign(o, { previewOnly: false, ongoing: false, start: '', end: '' })
 const offers = JSON.parse(fs.readFileSync('content/pages/offers.json', 'utf8'))
 const tpl = offers.sections.find((s: any) => s.key === 'offers-03-current').template as string
 const idx = JSON.parse(fs.readFileSync('content/pages/index.json', 'utf8')).bodyScripts[0].inline as string
