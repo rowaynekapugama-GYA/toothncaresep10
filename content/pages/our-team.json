@@ -123,7 +123,7 @@
    "attrs": {
     "class": "pg"
    },
-   "template": "<div class=\"wrap\"><div class=\"sec-head rv\"><span class=\"eyebrow\">{{small-label-above-the-heading-1}}</span><h2>{{heading-1}}</h2></div><p class=\"lead rv\" style=\"margin-top:18px\">{{intro-paragraph-1}}</p><div class=\"team-grid\"><a class=\"tcard rv\" href=\"{{link-address-1}}\"><div class=\"tcard-photo\"><img src=\"{{image-1}}\" alt=\"{{image-description-alt-text-1}}\" width=\"800\" height=\"600\" loading=\"lazy\"></div><div class=\"tcard-body\"><span class=\"tcard-role\">{{text-1}}</span><h3>{{sub-heading-1}}</h3><p>{{paragraph-1}}</p><em>{{link-label-1}}</em></div></a><a class=\"tcard rv\" href=\"{{link-address-2}}\"><div class=\"tcard-photo\"><img src=\"{{image-2}}\" alt=\"{{image-description-alt-text-2}}\" width=\"800\" height=\"600\" loading=\"lazy\"></div><div class=\"tcard-body\"><span class=\"tcard-role\">{{text-2}}</span><h3>{{sub-heading-2}}</h3><p>{{paragraph-2}}</p><em>{{link-label-2}}</em></div></a><div class=\"tcard rv\"><div class=\"tcard-photo tcard-ph no-tint\"><span class=\"tcard-fallback\" aria-hidden=\"true\">R</span><img src=\"{{image-4}}\" alt=\"{{image-description-alt-text-4}}\" width=\"800\" height=\"600\" loading=\"lazy\"></div><div class=\"tcard-body\"><span class=\"tcard-role\">{{text-4}}</span><h3>{{sub-heading-4}}</h3>{{site:ravAhpra}}<p data-hide-empty>{{paragraph-4}}</p>{{site:ravProfileLink}}</div></div>{{site:dimpleCard}}<a class=\"tcard rv\" href=\"{{link-address-3}}\"><div class=\"tcard-photo\"><img src=\"{{image-3}}\" alt=\"{{image-description-alt-text-3}}\" width=\"800\" height=\"600\" loading=\"lazy\"></div><div class=\"tcard-body\"><span class=\"tcard-role\">{{text-3}}</span><h3>{{sub-heading-3}}</h3><p>{{paragraph-3}}</p><em>{{link-label-3}}</em></div></a></div></div>",
+   "template": "<div class=\"wrap\"><div class=\"sec-head rv\"><span class=\"eyebrow\">{{small-label-above-the-heading-1}}</span><h2>{{heading-1}}</h2></div><p class=\"lead rv\" style=\"margin-top:18px\">{{intro-paragraph-1}}</p><div class=\"team-grid\"><a class=\"tcard rv\" href=\"{{link-address-1}}\"><div class=\"tcard-photo\"><img src=\"{{image-1}}\" alt=\"{{image-description-alt-text-1}}\" width=\"800\" height=\"600\" loading=\"lazy\"></div><div class=\"tcard-body\"><span class=\"tcard-role\">{{text-1}}</span><h3>{{sub-heading-1}}</h3>{{site:nishAhpra}}<p>{{paragraph-1}}</p><em>{{link-label-1}}</em></div></a><a class=\"tcard rv\" href=\"{{link-address-2}}\"><div class=\"tcard-photo\"><img src=\"{{image-2}}\" alt=\"{{image-description-alt-text-2}}\" width=\"800\" height=\"600\" loading=\"lazy\"></div><div class=\"tcard-body\"><span class=\"tcard-role\">{{text-2}}</span><h3>{{sub-heading-2}}</h3>{{site:navAhpra}}<p>{{paragraph-2}}</p><em>{{link-label-2}}</em></div></a><div class=\"tcard rv\"><div class=\"tcard-photo tcard-ph no-tint\"><span class=\"tcard-fallback\" aria-hidden=\"true\">R</span><img src=\"{{image-4}}\" alt=\"{{image-description-alt-text-4}}\" width=\"800\" height=\"600\" loading=\"lazy\"></div><div class=\"tcard-body\"><span class=\"tcard-role\">{{text-4}}</span><h3>{{sub-heading-4}}</h3>{{site:ravAhpra}}<p data-hide-empty>{{paragraph-4}}</p>{{site:ravProfileLink}}</div></div>{{site:dimpleCard}}<a class=\"tcard rv\" href=\"{{link-address-3}}\"><div class=\"tcard-photo\"><img src=\"{{image-3}}\" alt=\"{{image-description-alt-text-3}}\" width=\"800\" height=\"600\" loading=\"lazy\"></div><div class=\"tcard-body\"><span class=\"tcard-role\">{{text-3}}</span><h3>{{sub-heading-3}}</h3>{{site:zoeAhpra}}<p>{{paragraph-3}}</p><em>{{link-label-3}}</em></div></a></div></div>",
    "fields": [
     {
      "id": "small-label-above-the-heading-1",
@@ -179,7 +179,7 @@
      "id": "paragraph-1",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "Dr Nish founded Tooth n Care and has more than 20 years of experience in dentistry. He has worked across Newcastle and the Hunter since moving to Australia in 2008. His clinical interests include cosmetic dentistry, veneers, wisdom teeth surgery, complex extractions and full-mouth rehabilitation. Outside the clinic, he enjoys cricket and travelling.{{site:nishAhpra}}"
+     "value": "Dr Nish founded Tooth n Care and has more than 20 years of experience in dentistry. He has worked across Newcastle and the Hunter since moving to Australia in 2008. His clinical interests include cosmetic dentistry, veneers, wisdom teeth surgery, complex extractions and full-mouth rehabilitation. Outside the clinic, he enjoys cricket and travelling."
     },
     {
      "id": "link-label-1",
@@ -223,7 +223,7 @@
      "id": "paragraph-2",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "Dr Nav has worked across Newcastle and the Hunter since 2017. He graduated from Charles Sturt University and has clinical interests in dental implants, full-mouth rehabilitation, cosmetic dentistry and clear aligners.{{site:navAhpra}}"
+     "value": "Dr Nav has worked across Newcastle and the Hunter since 2017. A graduate of Charles Sturt University, he holds a Fellowship with the Royal Australasian College of Dental Surgeons, a Postgraduate Diploma in Aesthetic and Restorative Dentistry, and a Fellowship with the International Congress of Oral Implantologists. His clinical interests include dental implants, full-mouth rehabilitation, cosmetic dentistry and clear aligners."
     },
     {
      "id": "link-label-2",
@@ -293,7 +293,7 @@
      "id": "paragraph-3",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "Zoe&rsquo;s interests include preventive care, children&rsquo;s dentistry, gum health and patient education.{{site:zoeAhpra}}"
+     "value": "Zoe graduated from the University of Newcastle with a Bachelor of Oral Health in 2016, followed by a Bachelor of Oral Health Therapy in 2019. Her interests include preventive care, children&rsquo;s dentistry, gum health and patient education."
     },
     {
      "id": "link-label-3",

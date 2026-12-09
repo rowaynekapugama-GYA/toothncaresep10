@@ -102,15 +102,19 @@ export const PRACTITIONERS = {
   nish: {
     name: 'Dr Nisheeth Agrawal',
     roleTitle: null,
-    ahpraNumber: '', // TODO: awaiting from client
-    ahpraDivision: '', // TODO: awaiting from client (expected: Dentist)
+    ahpraNumber: 'DEN0001323856', // AHPRA public register, Dental Practitioner, General registration (Christine, 9 Dec 2026)
+    ahpraDivision: '', // not shown on the register screenshot; left empty (expected: Dentist)
     profilePath: '/dr-nisheeth-agrawal',
   },
+  /**
+   * The AHPRA register (Christine, 9 Dec 2026) has "Dr Navneet Vishaal Karan". The site keeps the
+   * name the practice uses; change it here and on his pages only if the practice asks.
+   */
   nav: {
     name: 'Dr Navneet Karan',
     roleTitle: null,
-    ahpraNumber: '', // TODO: awaiting from client
-    ahpraDivision: '', // TODO: awaiting from client (expected: Dentist)
+    ahpraNumber: 'DEN0002060557', // AHPRA public register, Dental Practitioner, General registration (Christine, 9 Dec 2026)
+    ahpraDivision: '', // not shown on the register screenshot; left empty (expected: Dentist)
     profilePath: '/dr-navneet-karan',
   },
   /**
@@ -141,7 +145,7 @@ export const PRACTITIONERS = {
     shortName: 'Dr Rav',
     showFullName: false,
     roleTitle: null,
-    ahpraNumber: 'DEN0002297808', // AHPRA public register, sent by Christine 16 Nov 2026
+    ahpraNumber: 'DEN0002297808', // AHPRA public register, sent by Christine 16 Nov 2026; the same number again on 9 Dec 2026
     ahpraDivision: 'Dentist',
     profilePath: '/dr-rav',
     profilePage: false,
@@ -223,15 +227,23 @@ export const DR_DIMPLE = {
   /**
    * Optional. One or two sentences under her name on her card and her slide.
    * Empty shows nothing. From Nish's clinician bios (Christine, 21 Nov 2026),
-   * as GYA shortened them for the cards. Her qualifications (Bachelor of Dental
-   * Surgery; Master of Dental Surgery in Orthodontics) are not shown until the
-   * practice confirms their exact names.
+   * as GYA shortened them for the cards. Her qualifications are in
+   * `qualifications` below.
    */
   // v2.10.0 took it off (the v2.10.0 brief, 25 Nov 2026: no orthodontics wording while her AHPRA
   // number and registration were unconfirmed). v2.12.2 puts Nish's own line back at Rowayne's
   // request (8 Dec 2026, after the SmileOX audit): a special interest, with her title kept as
   // Dentist and no qualifications listed. It never calls her an orthodontist or a specialist.
   bio: 'Dr Dimple has a special interest in orthodontics, clear aligners and digital dentistry.',
+  /**
+   * Optional. Her qualifications, after the bio on her Our Team card (not on her homepage slide,
+   * which stays short). Empty shows nothing. v2.12.4: in the words of Nish's bio of 20 Nov 2026
+   * (Christine asked on 9 Dec 2026 whether the bios cover the qualifications; they do). Her title
+   * stays Dentist: a Master's degree in orthodontics is not specialist registration, and nothing
+   * on the site calls her an orthodontist or a specialist until the practice confirms the
+   * registration in writing (specialistOrthodontics above).
+   */
+  qualifications: 'She holds a Bachelor of Dental Surgery and a Master of Dental Surgery in Orthodontics.',
 }
 
 // ===========================================================================
@@ -378,6 +390,12 @@ function dimpleTokens(t: Record<string, string>): Record<string, string> {
   const d: Practitioner = PRACTITIONERS.dimple
   const name = esc(checkText('dimple.name', d.showFullName || !d.shortName ? d.name : d.shortName))
   const bio = DR_DIMPLE.bio ? esc(checkText('DR_DIMPLE.bio', DR_DIMPLE.bio)) : ''
+  const quals = DR_DIMPLE.qualifications ? esc(checkText('DR_DIMPLE.qualifications', DR_DIMPLE.qualifications)) : ''
+  // the protected titles stay off her card unless the specialist switch is on
+  if (!specialist && /orthodontist|specialist/i.test(`${bio} ${quals}`)) {
+    fail('DR_DIMPLE.bio and DR_DIMPLE.qualifications may not say orthodontist or specialist while specialistOrthodontics is false')
+  }
+  const cardText = [bio, quals].filter(Boolean).join(' ')
   const role = specialist ? 'Specialist Orthodontist' : 'Dentist'
   // the cards name the role, as the other dentists' cards do; the homepage slides give the name only
   const alt = `${name}, ${role.toLowerCase()} at Tooth n Care`
@@ -385,7 +403,7 @@ function dimpleTokens(t: Record<string, string>): Record<string, string> {
   const img = `<img src="${esc(photo || PLACEHOLDER)}" alt="${alt}" width="800" height="600" loading="lazy">`
   out.dimpleCard = `<div class="tcard rv"><div class="tcard-photo tcard-ph${photo ? ' no-tint' : ''}">`
     + (photo ? '' : '<span class="tcard-fallback" aria-hidden="true">D</span>')
-    + `${img}</div><div class="tcard-body"><span class="tcard-role">${role}</span><h3>${name}</h3>${ahpra}${bio ? `<p>${bio}</p>` : ''}</div></div>`
+    + `${img}</div><div class="tcard-body"><span class="tcard-role">${role}</span><h3>${name}</h3>${ahpra}${cardText ? `<p>${cardText}</p>` : ''}</div></div>`
   out.dimpleSlide = `<div class="tm-slide"><div class="tm-photo"><img src="${esc(photo || PLACEHOLDER)}" alt="${name}" loading="lazy">`
     + (photo ? '' : '<span class="tm-fallback"><b>D</b></span>')
     + `</div><div class="tm-copy"><span class="tm-num">04/</span><span class="tm-role">Say hello to</span><h3 class="tm-name">${name}</h3>${ahpra}${bio ? `<p class="tm-bio">${bio}</p>` : ''}`

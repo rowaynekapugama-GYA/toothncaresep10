@@ -203,5 +203,25 @@
     "rule": "best",
     "contains": "Old titles use \"Best Dental Clinic\"",
     "note": "SEO parity notes: quotes the old site's titles to flag them (v2.9.0)."
+  },
+  {
+    "rule": "specialist",
+    "contains": "an orthodontist or a specialist until",
+    "note": "src/team.config.ts: the v2.12.4 guard that stops the build if Dr Dimple's bio or qualifications would call her an orthodontist or a specialist before her specialist registration is confirmed."
+  },
+  {
+    "rule": "specialist",
+    "contains": "titles stay off her card unless the specialist",
+    "note": "src/team.config.ts: the v2.12.4 guard that stops the build if Dr Dimple's bio or qualifications would call her an orthodontist or a specialist before her specialist registration is confirmed."
+  },
+  {
+    "rule": "specialist",
+    "contains": "(!specialist && /orthodontist|specialist/i",
+    "note": "src/team.config.ts: the v2.12.4 guard that stops the build if Dr Dimple's bio or qualifications would call her an orthodontist or a specialist before her specialist registration is confirmed."
+  },
+  {
+    "rule": "specialist",
+    "contains": "may not say orthodontist or specialist while",
+    "note": "src/team.config.ts: the v2.12.4 guard that stops the build if Dr Dimple's bio or qualifications would call her an orthodontist or a specialist before her specialist registration is confirmed."
   }
 ]

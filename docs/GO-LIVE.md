@@ -291,10 +291,10 @@ side by side:
 | --- | --- | --- | --- | --- |
 | Photo on the card | yes | yes | yes (v2.9.2) | letter D |
 | Short bio on the card | yes (v2.9.3, from his own bio) | yes (v2.9.3) | yes (v2.9.3) | yes (v2.9.3) |
-| Qualifications | on the profile page | on the profile page (BDS, FRACDS) | ready on her profile page, empty | no |
-| AHPRA line | ready, number not supplied yet | ready, number not supplied yet | shown | ready, number not supplied yet |
+| Qualifications | none supplied (experience line only) | card and profile, in his bio's words (v2.12.4) | none supplied; her profile page is ready, empty | on her card (v2.12.4) |
+| AHPRA line | shown (v2.12.4) | shown (v2.12.4) | shown | ready, number not supplied yet |
 | Own profile page | `/dr-nisheeth-agrawal` | `/dr-navneet-karan` | ready at `/dr-rav`, switched off | no |
-| Homepage slide | photo, bio, interests, View profile | the same | photo, name, AHPRA line, bio (v2.9.3); View profile ready | letter D, name, bio (v2.9.3) |
+| Homepage slide | photo, name, AHPRA line (v2.12.4), bio, interests, View profile | the same, with the College Fellowship (v2.12.4) | photo, name, AHPRA line, bio (v2.9.3); View profile ready | letter D, name, bio (v2.9.3) |
 | Related cards on other pages | on Dr Nav's page | on Dr Nish's page | none (her own page links Dr Nish and Dr Nav) | none |
 | Structured data (Person) | on the profile page | on the profile page | ready on her profile page, with the AHPRA number | none |
 
@@ -547,20 +547,40 @@ target. Option B (lighter) was sent as screenshots. She is looking for better ph
 are cropped and resized only. The shading is CSS (`public/styles/mobile-fixes.css`, the `--photo-*`
 variables), so it can be tuned in one place.
 
+### AHPRA numbers and qualifications (v2.12.4, 9 Dec 2026)
+
+Christine sent the register screenshots for Dr Nish (DEN0001323856), Dr Nav (DEN0002060557) and
+Dr Rav (DEN0002297808, unchanged), and asked whether the bios cover the qualifications. Done:
+
+- [x] Dr Nish's, Dr Nav's and Dr Rav's numbers on their cards, slides and profile pages (Dr Rav's
+      profile page is still off), with the `identifier` in the Person structured data.
+- [x] Dr Nav's qualifications (card, profile; the Royal Australasian College Fellowship back on
+      his slide), Zoe's degrees on her card, Dr Dimple's degrees on her card (title Dentist).
+
+Still open (also under "Still needed from the practice"):
+
+- [ ] Zoe's AHPRA number.
+- [ ] Dr Dimple's AHPRA number, and her registration type (specialist in Orthodontics, or general).
+- [ ] Dr Nish's degree, university and year.
+- [ ] Dr Rav's degree, university and year, and whether her profile should show "Ravneet Kaur
+      Arora" (the register name).
+- [ ] Optional: Dr Nav's name on the register is "Dr Navneet Vishaal Karan"; the site shows "Dr
+      Navneet Karan".
+
+Details: `docs/qualifications-check-v2.12.4.md`.
+
 ### Still needed from the practice
 
 1. **Dr Rav:** her qualifications (degree, university, year), and her name as she
    would like it shown (Ravneet Kaur, or Ravneet Kaur Arora as on the AHPRA
    register). Her profile page stays off until then.
-2. **Exact qualification names:** Dr Nav's FRACDS, Postgraduate Diploma in
-   Aesthetic and Restorative Dentistry and ICOI Fellowship; Zoe's two degrees and
-   her scope; Dr Dimple's BDS and MDS (Orthodontics). Only Dr Nav's Bachelor of
-   Dental Science and FRACDS, and Zoe's Bachelor of Oral Health (2016) and Bachelor
-   of Oral Health Therapy (2019, both Newcastle) show today, as in the original
-   copy and Nish's bios.
-3. **AHPRA registration numbers** for Dr Nish, Dr Nav, Dr Dimple and Zoe (Dr Rav's
-   is shown), and whether Dr Dimple holds specialist registration. An empty number
-   shows nothing.
+2. **Dr Nish:** his degree, university and year. (Dr Nav's, Zoe's and Dr Dimple's
+   qualifications are on the site since v2.12.4, in the words of Nish's bios:
+   `docs/qualifications-check-v2.12.4.md`.)
+3. **AHPRA registration numbers** for Zoe and Dr Dimple, and whether Dr Dimple
+   holds specialist registration in Orthodontics or general registration only. An
+   empty number shows nothing. Dr Nish's, Dr Nav's and Dr Rav's are done
+   (v2.12.4).
 4. **Support team:** Deb or Debbie? And if Riley (or anyone else) is under 18, a
    parent's or guardian's OK too.
 5. **Whitening:** the usual price, if they would like "half price" shown.

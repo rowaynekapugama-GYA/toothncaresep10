@@ -2,6 +2,52 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.12.4] - 2026-12-09
+
+AHPRA registration numbers and qualifications (Christine's emails of 9 Dec 2026, 3:34 to 3:57 PM,
+and Nish's clinician bios of 20 Nov 2026). Update to the existing repository, on top of v2.12.3
+(`335e29e`). For the preview.
+
+### Changed
+
+- **AHPRA numbers for Dr Nish (DEN0001323856) and Dr Nav (DEN0002060557)**, from the register
+  screenshots Christine sent (`src/team.config.ts`). They show as "AHPRA Reg. No. ..." on their Our
+  Team cards, homepage slides and profile pages, and as an `identifier` in the Person structured
+  data on their profile pages. Dr Rav's number is unchanged (DEN0002297808, the same as sent today).
+  Zoe's and Dr Dimple's are still needed; nothing shows for them.
+- **The AHPRA line sits under the name** on every Our Team card and homepage slide, where Dr Rav's
+  and Dr Dimple's already were (it was at the end of the bio for Dr Nish, Dr Nav and Zoe).
+- **Dr Nav's qualifications, in the words of his bio:** a Fellowship with the Royal Australasian
+  College of Dental Surgeons, a Postgraduate Diploma in Aesthetic and Restorative Dentistry, and a
+  Fellowship with the International Congress of Oral Implantologists. On his card, and on his
+  profile (paragraph and list; "(FRACDS)" removed, no post-nominal letters). His slide has the
+  Royal Australasian College Fellowship back, held back since v2.12.2. Two profile list items that
+  repeated the paragraphs ("Practising in Newcastle and the Hunter since 2017", "Enjoys full-mouth
+  rehabilitation and complex treatment planning") make room for them.
+- **Zoe's card:** her two degrees, the university and the years, in the words of her bio.
+- **Dr Dimple's card:** "She holds a Bachelor of Dental Surgery and a Master of Dental Surgery in
+  Orthodontics." (`DR_DIMPLE.qualifications`). Her title stays Dentist; the build now stops if her
+  bio or qualifications would call her an orthodontist or a specialist while
+  `specialistOrthodontics` is false.
+- **Dashboard:** migration `20261209_100000_ahpra_qualifications` makes the same changes, only in
+  fields still as v2.12.3 left them, and puts the two numbers on the Team records if still empty.
+  A section whose bios were edited keeps its layout (the line stays at the end of the bio, never
+  twice). The log names anything left alone; a second run says "already on v2.12.4". Undo puts
+  v2.12.3 back and keeps dashboard edits.
+
+### Checked
+
+- AHPRA wording: "highly qualified", "excellent clinical outcomes", "exceptional chairside
+  manner", "highly skilled" and "the best possible treatment outcomes" are in the bios only, not
+  on the site. Nothing to change.
+
+### Docs
+
+- `docs/qualifications-check-v2.12.4.md`: each practitioner's bio wording, what the site shows,
+  and what is still needed.
+- `docs/GO-LIVE.md`: numbers for Dr Nish, Dr Nav and Dr Rav done; Zoe's and Dr Dimple's numbers,
+  Dr Nish's and Dr Rav's degrees and Dr Dimple's registration type still open.
+
 ## [2.12.3] - 2026-12-09
 
 Christine's emails of 8 and 9 Dec 2026 and her mock-up of the homepage boxes: the photos were "way

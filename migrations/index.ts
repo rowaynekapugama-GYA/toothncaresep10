@@ -22,6 +22,7 @@ import * as migration_20261206_100000_feedback_2dec from './20261206_100000_feed
 import * as migration_20261208_100000_offers_box_8dec from './20261208_100000_offers_box_8dec';
 import * as migration_20261208_110000_whitening_kit_on from './20261208_110000_whitening_kit_on';
 import * as migration_20261208_120000_team_slider_sources from './20261208_120000_team_slider_sources';
+import * as migration_20261209_100000_ahpra_qualifications from './20261209_100000_ahpra_qualifications';
 
 export const migrations = [
   {
@@ -143,5 +144,10 @@ export const migrations = [
     up: migration_20261208_120000_team_slider_sources.up,
     down: migration_20261208_120000_team_slider_sources.down,
     name: '20261208_120000_team_slider_sources',
+  },
+  {
+    up: migration_20261209_100000_ahpra_qualifications.up,
+    down: migration_20261209_100000_ahpra_qualifications.down,
+    name: '20261209_100000_ahpra_qualifications',
   },
 ];
