@@ -539,6 +539,14 @@ of the Royal Australasian College of Dental Surgeons, and Dr Nish's profile page
 suburb pages list dentures among his interests. Both come from the practice's previous
 website. Not changed in v2.12.2 (outside the audit); to bring them in line, ask GYA.
 
+### Photo shading (v2.12.3, 9 Dec 2026)
+
+Photo shading: left fade per Christine 8 to 9 Dec, Option A on preview. Her mock-up of 8 Dec (the
+About Us and Meet the Team boxes, dark on the left behind the words, clear photo on the right) is the
+target. Option B (lighter) was sent as screenshots. She is looking for better photos; any she sends
+are cropped and resized only. The shading is CSS (`public/styles/mobile-fixes.css`, the `--photo-*`
+variables), so it can be tuned in one place.
+
 ### Still needed from the practice
 
 1. **Dr Rav:** her qualifications (degree, university, year), and her name as she

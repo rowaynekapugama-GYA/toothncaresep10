@@ -338,17 +338,24 @@ html:has(#mobileMenu.open) header{background:var(--menu-bg);-webkit-backdrop-fil
   .mm-grid.open{display:grid !important}
 }
 
-/* ============ v2.12.0: lighter photos with a deep teal and aqua tone (Christine, 7 Dec 2026) ============ */
-/* One set of values for every photo with words over it: the page banners, the homepage boxes,
-   the homepage banner, the homepage offer band and the closing photo bands. Tune them here.
-   The photos themselves are never edited; only the shading laid over them changes.
-   --photo-shade  the dark colour of the shading: a deep teal, not black
-   --photo-tint   the soft aqua glow, from the side away from the words
-   --photo-text   how dark the shading is behind the words (kept for readability, WCAG AA)
-   --photo-mid    where the words end and the photo opens up
-   --photo-soft   across the open part of the photo
-   --photo-img    how bright the photo itself shows (1 = as taken; it was .74 under the old shading)
-   --photo-phone  phones, where the words run across the whole photo */
+/* ============ v2.12.0: lighter photos with a deep teal and aqua tone (Christine, 7 Dec 2026) ============
+   ============ v2.12.3: the banners and homepage boxes fade from the left into a clear photo (8 and 9 Dec) ============ */
+/* One set of values for every photo with words over it. Tune them here. The photos themselves are never
+   edited; only the shading laid over them changes.
+   The homepage banner, the homepage offer band and the closing photo bands (below) keep the v2.12.0 teal:
+   --photo-shade  their dark colour: a deep teal, not black
+   --photo-tint   the soft aqua glow
+   --photo-text, --photo-mid, --photo-soft, --photo-phone   their strength (offer band)
+   The page banners and the homepage boxes (v2.12.3, Christine's mock-up of 8 Dec): a darker charcoal and
+   aqua fade from the left edge, behind the words, into a clear photo on the right:
+   --photo-fade        its colour: charcoal with a hint of aqua
+   --photo-edge        how dark it is at the left edge (translucent: the photo shows through)
+   --photo-fade-end    where it has faded out completely, across the photo
+   --photo-img         how bright the photo shows (1 = as taken)
+   --photo-local       a soft patch of shade that hugs the words only
+   --photo-fade-phone  phones, where the words run across the whole photo: the shade sits behind them only
+   --photo-copy, --photo-label   the words over a photo, a little brighter than elsewhere
+   --photo-text-shadow           a soft shadow under those words */
 :root{
   --photo-shade:4,30,33;
   --photo-tint:79,216,210;
@@ -356,45 +363,58 @@ html:has(#mobileMenu.open) header{background:var(--menu-bg);-webkit-backdrop-fil
   --photo-text:.78;
   --photo-mid:.42;
   --photo-soft:.06;
-  --photo-img:.92;
   --photo-phone:.76;
+  --photo-fade:8,22,24;
+  --photo-fade-tint:.08;
+  --photo-edge:.6;
+  --photo-fade-end:52%;
+  --photo-img:1;
+  --photo-local:.5;
+  --photo-fade-phone:.62;
+  --photo-copy:#eef6f6;
+  --photo-label:#7FF6F0;
+  --photo-text-shadow:0 0 2px rgba(var(--photo-fade),.9),0 1px 8px rgba(var(--photo-fade),.85),0 0 22px rgba(var(--photo-fade),.65);
 }
-/* page banners: words on the left */
-.p-hero-bg img{filter:brightness(var(--photo-img)) saturate(1.06)}
-.p-hero.has-img::after{
+/* page banners and homepage boxes: words on the left, fading into a clear photo */
+.p-hero-bg img,.gk-card > img{filter:brightness(var(--photo-img))}
+.p-hero.has-img::after,.gk-card::before{
   background:
-    radial-gradient(55% 85% at 94% 42%,rgba(var(--photo-tint),var(--photo-tint-a)) 0%,rgba(var(--photo-tint),0) 72%),
-    linear-gradient(96deg,rgba(var(--photo-shade),var(--photo-text)) 0%,rgba(var(--photo-shade),calc(var(--photo-text) - .02)) 40%,rgba(var(--photo-shade),var(--photo-mid)) 60%,rgba(var(--photo-shade),var(--photo-soft)) 86%,rgba(var(--photo-shade),var(--photo-soft)) 100%),
-    linear-gradient(180deg,rgba(var(--photo-shade),.3) 0%,rgba(var(--photo-shade),0) 32%,rgba(var(--photo-shade),.4) 100%);
+    radial-gradient(45% 70% at 0% 100%,rgba(var(--photo-tint),var(--photo-fade-tint)) 0%,rgba(var(--photo-tint),0) 100%),
+    linear-gradient(90deg,rgba(var(--photo-fade),var(--photo-edge)) 0%,rgba(var(--photo-fade),calc(var(--photo-edge) * .78)) calc(var(--photo-fade-end) * .42),rgba(var(--photo-fade),calc(var(--photo-edge) * .34)) calc(var(--photo-fade-end) * .78),rgba(var(--photo-fade),0) var(--photo-fade-end));
 }
-@media(max-width:860px){
-  .p-hero.has-img::after{
-    background:
-      radial-gradient(70% 40% at 88% 10%,rgba(var(--photo-tint),calc(var(--photo-tint-a) * .8)) 0%,rgba(var(--photo-tint),0) 75%),
-      linear-gradient(180deg,rgba(var(--photo-shade),calc(var(--photo-phone) - .06)) 0%,rgba(var(--photo-shade),var(--photo-phone)) 45%,rgba(var(--photo-shade),calc(var(--photo-phone) + .12)) 100%);
-  }
-}
-/* homepage boxes: words on the left, lower down */
-.gk-card > img{filter:brightness(var(--photo-img))}
-.gk-card::before{
-  background:
-    radial-gradient(55% 90% at 97% 18%,rgba(var(--photo-tint),var(--photo-tint-a)) 0%,rgba(var(--photo-tint),0) 70%),
-    linear-gradient(100deg,rgba(var(--photo-shade),calc(var(--photo-text) + .08)) 0%,rgba(var(--photo-shade),calc(var(--photo-text) + .04)) 54%,rgba(var(--photo-shade),var(--photo-mid)) 74%,rgba(var(--photo-shade),var(--photo-soft)) 100%);
-}
-@media(max-width:1100px){
-  /* two narrower columns: the words reach further across */
-  .gk-card::before{
-    background:
-      radial-gradient(50% 70% at 98% 10%,rgba(var(--photo-tint),var(--photo-tint-a)) 0%,rgba(var(--photo-tint),0) 70%),
-      linear-gradient(100deg,rgba(var(--photo-shade),calc(var(--photo-text) + .08)) 0%,rgba(var(--photo-shade),calc(var(--photo-text) + .04)) 58%,rgba(var(--photo-shade),var(--photo-mid)) 82%,rgba(var(--photo-shade),calc(var(--photo-soft) + .1)) 100%);
-  }
-}
+/* two narrower columns: the words reach further across */
+@media(max-width:1100px){.gk-card{--photo-fade-end:62%}}
+/* the words: a little brighter, with a soft shadow, so the photo can stay clear */
+.gk-copy :is(.gk-eyebrow,h3,p),.p-hero.has-img > .wrap :is(.eyebrow,h1,.lede){text-shadow:var(--photo-text-shadow)}
+.gk-copy p,.p-hero.has-img > .wrap .lede{color:var(--photo-copy);font-weight:400}
+.gk-copy .gk-eyebrow,.p-hero.has-img > .wrap .eyebrow{color:var(--photo-label)}
+/* a soft patch of shade that hugs the words, only as wide and tall as the text block */
+.gk-copy,.p-hero.has-img > .wrap{position:relative}
+.gk-copy::before,.p-hero.has-img > .wrap::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-8% -14% -8% -10%;
+  background:radial-gradient(closest-side,rgba(var(--photo-fade),var(--photo-local)) 0%,rgba(var(--photo-fade),calc(var(--photo-local) * .6)) 55%,rgba(var(--photo-fade),0) 100%)}
+.p-hero.has-img > .wrap{--photo-local:.72}
+@media(min-width:761px){.p-hero.has-img > .wrap::before{inset:-22% -12% -14% -12%}}
+/* a few photos are bright right where the words sit, so the patch behind their words is a little deeper
+   (WCAG AA). Tied to the photo: if a different photo is chosen in the dashboard, the usual value applies. */
+.gk-card:has(> img[src$="img-ff656f6ae4.webp"]){--photo-local:.88}
+.gk-card:has(> img[src$="img-0664eb3365.webp"]){--photo-local:.8}
+.gk-card:has(> img[src$="img-8b2603dcae.webp"]){--photo-local:.74}
+.p-hero.has-img:has(.p-hero-bg img[src$="img-e54e79fb16.webp"]) > .wrap{--photo-local:.8}
+/* phones: the words run across the whole box, so the shade sits behind them only and fades out above;
+   the box is taller, so the photo shows clearly above the words */
 @media(max-width:600px){
-  .gk-card::before{
-    background:
-      radial-gradient(70% 40% at 92% 6%,rgba(var(--photo-tint),var(--photo-tint-a)) 0%,rgba(var(--photo-tint),0) 70%),
-      linear-gradient(0deg,rgba(var(--photo-shade),calc(var(--photo-phone) + .12)) 0%,rgba(var(--photo-shade),calc(var(--photo-phone) + .04)) 70%,rgba(var(--photo-shade),calc(var(--photo-phone) - .14)) 100%);
-  }
+  .gk-card{padding-top:clamp(150px,46vw,210px);min-height:0}
+  .gk-card::before{background:none}
+  .gk-copy{max-width:none;width:100%}
+  .gk-copy::before{inset:-56px 0 0 0;background:linear-gradient(0deg,rgba(var(--photo-fade),var(--photo-fade-phone)) 0%,rgba(var(--photo-fade),var(--photo-fade-phone)) calc(100% - 56px),rgba(var(--photo-fade),0) 100%)}
+  /* each photo placed so its subject sits in the clear part: the lounge, Dr Nish, the Tooth n Care sign */
+  .gk-card:has(> img[src$="img-64aeb84e1c.webp"]) > img{object-position:90% 50%}
+  .gk-card:has(> img[src$="img-c9482372ad.webp"]) > img{object-position:62% 50%}
+  .gk-card:has(> img[src$="img-6d8feac066.webp"]) > img{object-position:30% 50%}
+}
+@media(max-width:760px){
+  .p-hero.has-img::after{background:none}
+  .p-hero.has-img > .wrap::before{inset:-28px -24px;background:linear-gradient(0deg,rgba(var(--photo-fade),0) 0%,rgba(var(--photo-fade),var(--photo-fade-phone)) 28px,rgba(var(--photo-fade),var(--photo-fade-phone)) calc(100% - 28px),rgba(var(--photo-fade),0) 100%)}
 }
 /* homepage banner: the same teal in place of its near-black (its strength is unchanged) */
 .hero-bg::after{
@@ -412,14 +432,9 @@ html:has(#mobileMenu.open) header{background:var(--menu-bg);-webkit-backdrop-fil
     linear-gradient(180deg,rgba(var(--photo-shade),.3) 0%,rgba(var(--photo-shade),0) 42%,rgba(var(--photo-shade),.38) 100%);
 }
 @media(max-width:860px){.offer-strip::before{background-image:linear-gradient(180deg,rgba(var(--photo-shade),var(--photo-phone)) 0%,rgba(var(--photo-shade),calc(var(--photo-phone) + .1)) 100%)}}
-/* a few photos are brighter where the words sit, so their shading is a touch deeper (WCAG AA).
-   Tied to the photo: if a different photo is chosen in the dashboard, the usual values apply. */
-@media(max-width:860px){
-  .p-hero.has-img:has(.p-hero-bg img[src$="img-e164362e00.webp"]),
-  .p-hero.has-img:has(.p-hero-bg img[src$="img-e54e79fb16.webp"]){--photo-phone:.8}
-}
-@media(max-width:1100px){.gk-card:has(> img[src$="img-64aeb84e1c.webp"]){--photo-text:.84}}
-@media(max-width:600px){.gk-card:has(> img[src$="img-c9482372ad.webp"]){--photo-phone:.88}}
+/* v2.12.3: its shading is unchanged; a soft shadow under the offer wording keeps it at WCAG AA at every width
+   (it measured 4.4:1 at 1024 before) */
+.offer-strip .os-copy > p{text-shadow:0 0 2px rgba(var(--photo-shade),.95),0 1px 10px rgba(var(--photo-shade),.9),0 0 24px rgba(var(--photo-shade),.75)}
 /* closing photo bands (Contact, FAQ, home and others) */
 .final::before{background:radial-gradient(ellipse at 50% 50%,rgba(var(--photo-shade),.5),rgba(var(--photo-shade),.86) 78%)}
 

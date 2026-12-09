@@ -2,6 +2,34 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.12.3] - 2026-12-09
+
+Christine's emails of 8 and 9 Dec 2026 and her mock-up of the homepage boxes: the photos were "way
+too dark all over". Update to the existing repository, on top of v2.12.2 (`169bc7e`). For the
+preview, for her review.
+
+### Changed
+
+- **Page banners and homepage boxes: a fade from the left into a clear photo**, as in her mock-up,
+  in place of shading over the whole photo. Charcoal with a hint of aqua (`--photo-fade`), 0.6 at
+  the left edge (translucent: the photo shows behind the words), gone by 52% of the width (62% for
+  the boxes at 1100 px and below). The right side is the photo as taken: the dimming (`--photo-img`)
+  is now 1 and the top-to-bottom layers are gone.
+- **The words stay readable without darkening the photo:** a little brighter over photos
+  (`--photo-copy` #eef6f6, regular weight; labels `--photo-label` #7FF6F0), a soft text shadow, and
+  a soft patch of shade that hugs the text block only (`--photo-local`). Deeper patches, tied to the
+  photo, on the Our Technology, Envision Your Smile and New Patients boxes and the Our Technology
+  banner. Every banner, box and band measures WCAG AA at 1440, 1024 and 390 (201 measurements).
+- **Phones:** no more even shading over the whole box. The shade sits behind the words only and
+  fades out above them; the boxes are taller, so the photo shows clearly above the words. Photos are
+  placed so the subject is in the clear part: Dr Nish's face on Meet the Team (fully visible at 375,
+  390 and 430), the lounge on About Us, the Tooth n Care sign on Location & Clinic Tour. The v2.12.0
+  per-photo "deeper on phones" overrides are gone.
+- **Homepage offer band:** shading unchanged; a soft shadow under its wording, which measured 4.4:1
+  at 1024 before. The homepage banner and the closing bands are unchanged.
+- Option B (lighter: 0.45 at the edge, gone by 40%) is in the screenshots only. It drops below AA in
+  16 places.
+
 ## [2.12.2] - 2026-12-08
 
 Fixes from the SmileOX audit of the "ToothnCare Edits" tasks (8 Dec 2026). Update to the
