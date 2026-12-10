@@ -41,11 +41,14 @@ for (const o of Object.values(OFFERS) as { ongoing: boolean; start: string; end:
 const offers = JSON.parse(fs.readFileSync('content/pages/offers.json', 'utf8'))
 const tpl = offers.sections.find((s: any) => s.key === 'offers-03-current').template as string
 const idx = JSON.parse(fs.readFileSync('content/pages/index.json', 'utf8')).bodyScripts[0].inline as string
-const span = 'What the <span class="offer offer-newPatient">$199 </span>first visit actually involves.'
-ok('off: card markers removed', !/<!--offer:newPatient/.test(applyGoLive(tpl, '2026-11-23')) && !applyGoLive(tpl, '2026-11-23').includes('$199'))
+// v2.12.6: the price comes from OFFERS.newPatient.price ({{site:newPatientPrice}} in the pages)
+const PRICE = `$${(OFFERS.newPatient as { price?: number }).price}`
+ok(`settings: new patient price is ${PRICE}`, /^\$\d+$/.test(PRICE))
+const span = `What the <span class="offer offer-newPatient">${PRICE} </span>first visit actually involves.`
+ok('off: card markers removed', !/<!--offer:newPatient/.test(applyGoLive(tpl, '2026-11-23')) && !applyGoLive(tpl, '2026-11-23').includes('{{site:newPatientPrice}}'))
 ok('off: inline span removed', applyGoLive(span, '2026-11-23') === 'What the first visit actually involves.')
 ok('off: section hidden', sectionHidden({ 'data-offer': 'newPatient' }, '2026-11-23'))
-ok('off: search entry neutral', !applyGoLiveScript(idx, '2026-11-23').includes('$199'))
+ok('off: search entry neutral', !applyGoLiveScript(idx, '2026-11-23').includes(PRICE) && !applyGoLiveScript(idx, '2026-11-23').includes('{{site:'))
 // v2.11.1: previewOnly shows an offer on the staging preview, never on the real domain
 Object.assign(OFFERS.newPatient, { previewOnly: true })
 ok('previewOnly: on for the staging preview', offerState('newPatient', '2026-12-07', false).active)
@@ -57,8 +60,8 @@ ok('dated, before start: still off', sectionHidden({ 'data-offer': 'newPatient' 
 ok('dated, first day: on', !sectionHidden({ 'data-offer': 'newPatient' }, '2026-11-23'))
 ok('dated, last day: on, with end date for the browser', applyGoLive(span, '2026-12-31').includes('data-offer-end="2026-12-31"'))
 ok('dated, day after: off again', applyGoLive(span, '2027-01-01') === 'What the first visit actually involves.')
-ok('on: search entry as approved', applyGoLiveScript(idx, '2026-12-01') === idx)
-ok('on: description names the $199 visit', goLiveTokens('2026-12-01').offersSummary.startsWith('New patient visit for $199'))
+ok('on: search entry as approved, with the price', applyGoLiveScript(idx, '2026-12-01').includes(`"d": "${PRICE} or no-gap first visit for new patients."`) && !applyGoLiveScript(idx, '2026-12-01').includes('{{site:'))
+ok(`on: description names the ${PRICE} visit`, goLiveTokens('2026-12-01').offersSummary.startsWith(`New patient visit for ${PRICE}`))
 ok('newPatient+seniors needs both', applyGoLive('<!--offer:newPatient+seniors-->X<!--/offer-->', '2026-12-01') === '')
 Object.assign(OFFERS.seniors, { ongoing: true })
 ok('newPatient+seniors both on: shown, ends with the dated one', applyGoLive('<!--offer:newPatient+seniors-->X<!--/offer-->', '2026-12-01').includes('offer-end:2026-12-31'))

@@ -592,6 +592,25 @@ Details: `docs/qualifications-check-v2.12.4.md`.
 - [x] Homepage offer band: the family's faces in view at every width (Christine's laptop video,
       9 Dec 2026).
 
+### New patient offer $249 and Dr Nav's post-nominals (v2.12.6, 10 Dec 2026)
+
+- [x] **New patient offer now $249** (was $199), Nish via Christine, 10 Dec 2026 (VA-1950, VA-1949).
+      Same wording, inclusions and "New patients only."; the no-gap threshold moves with the price.
+      Set once in `OFFERS.newPatient.price` (`src/golive.config.ts`); the pages say
+      `{{site:newPatientPrice}}` (`{new-patient-price}` in the dashboard). Current Offers now says
+      "Offers current as of 10 December 2026 and ongoing until further notice."
+- [ ] **Outside the website** (GYA, not the build): Google Ads, Meta ads, the Google Business Profile
+      offer, any SmileOX automations and any printed material that quote $199. Nothing in the repo
+      points at an ad or a campaign landing page; the site search list is updated.
+- [x] **Dr Nav's post-nominals:** "BDSc (CSU), FRACDS (GDP), FICOI, PGDipClinDent" (Christine,
+      10 Dec 2026, 6:40 PM) under his name on Our Team, his homepage slide and his profile, and in his
+      structured data. Nobody else has supplied any.
+- [ ] **Confirm the full name of Dr Nav's diploma** (PGDipClinDent vs "Postgraduate Diploma in Aesthetic
+      and Restorative Dentistry", as his bio says). The bio sentence stays until confirmed.
+- [x] Christine reconfirmed on 10 Dec 2026 (12:48 PM) that the $50 deposit is for all Saturday
+      appointments. The wording on the preview still needs her OK before it goes live (below).
+- [x] Zoe keeps her name and details as they are (Christine, 10 Dec 2026).
+
 ### Still needed from the practice
 
 1. **Dr Rav:** her qualifications (degree, university, year). Her profile page stays
@@ -604,7 +623,7 @@ Details: `docs/qualifications-check-v2.12.4.md`.
    nothing. Dr Nish's, Dr Nav's, Dr Rav's and Zoe's are on the site (v2.12.4,
    v2.12.5); check Zoe's on the register before launch.
 4. **Names** as each person would like them shown (Christine is asking; see the list
-   above). Also for the support team: Deb or Debbie? And if Riley (or anyone else)
+   above; Zoe keeps hers, 10 Dec 2026). Also for the support team: Deb or Debbie? And if Riley (or anyone else)
    is under 18, a parent's or guardian's OK too.
 5. **Whitening:** the usual price, if they would like "half price" shown.
 6. **Seniors discount:** what the 5% applies to, and whether it can be combined
@@ -612,6 +631,8 @@ Details: `docs/qualifications-check-v2.12.4.md`.
 7. **Saturday deposit:** approve "A $50 deposit is required to book a Saturday
    appointment." (and, if they want it said, whether it is refundable and whether
    it comes off the bill).
+7a. **Dr Nav's diploma:** its full name (PGDipClinDent in his post-nominals; "Postgraduate
+   Diploma in Aesthetic and Restorative Dentistry" in his bio).
 8. **Launch:** when they would like to go live, and who at the practice needs a
    dashboard login.
 9. **Before and after photos** to replace the placeholders.

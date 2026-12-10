@@ -64,6 +64,12 @@ export type Practitioner = {
   /** Optional. true shows the full name above on the cards instead of shortName. */
   showFullName?: boolean
   /**
+   * Optional (v2.12.6). Post-nominal letters exactly as the practice supplied them in writing, shown
+   * under the name (between the name and the AHPRA line) on the Our Team card, the homepage slide and
+   * the profile banner, and as honorificSuffix in the structured data. Empty shows nothing.
+   */
+  postNominals?: string
+  /**
    * Optional. true puts this person's profile page (and the View profile links
    * to it) on the website. Only for a page that is kept hidden until ready.
    */
@@ -112,6 +118,9 @@ export const PRACTITIONERS = {
    */
   nav: {
     name: 'Dr Navneet Karan',
+    // Christine, 10 Dec 2026, 6:40 PM ("Dr Nav"), exactly as supplied. The diploma's full name is to be
+    // confirmed: the bio says "Postgraduate Diploma in Aesthetic and Restorative Dentistry".
+    postNominals: 'BDSc (CSU), FRACDS (GDP), FICOI, PGDipClinDent',
     roleTitle: null,
     ahpraNumber: 'DEN0002060557', // AHPRA public register, Dental Practitioner, General registration (Christine, 9 Dec 2026)
     ahpraDivision: '', // not shown on the register screenshot; left empty (expected: Dentist)
@@ -307,7 +316,7 @@ export const TEAM_TOKEN_KEYS: string[] = [
   'dimpleCard',
   'dimpleSlide',
   'zoeSlideNum',
-  ...KEYS.flatMap((k) => [`${k}Role`, `${k}RoleLower`, `${k}RoleSentence`, `${k}RoleA`, `${k}Ahpra`, `${k}AhpraNumber`, `${k}AhpraDivision`]),
+  ...KEYS.flatMap((k) => [`${k}Role`, `${k}RoleLower`, `${k}RoleSentence`, `${k}RoleA`, `${k}Ahpra`, `${k}AhpraNumber`, `${k}AhpraDivision`, `${k}PostNominals`, `${k}PostNominalsText`]),
 ]
 
 /** The values of the {{site:...}} placeholders. Throws (and stops the build) on a malformed entry. */
@@ -327,6 +336,9 @@ export function teamTokens(): Record<string, string> {
     out[`${k}Ahpra`] = ahpraHtml(num)
     out[`${k}AhpraNumber`] = num
     out[`${k}AhpraDivision`] = p.ahpraDivision
+    const pn = p.postNominals ? checkText(`${k}.postNominals`, p.postNominals) : ''
+    out[`${k}PostNominals`] = pn ? `<span class="post-nominals">${esc(pn)}</span>` : ''
+    out[`${k}PostNominalsText`] = pn
   }
 
   const heading = checkText('ORAL_HEALTH_TEAM.heading', ORAL_HEALTH_TEAM.heading)

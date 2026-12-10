@@ -148,7 +148,7 @@
      "id": "text-1",
      "label": "Text",
      "type": "richtext",
-     "value": "$199<em>or no-gap</em>"
+     "value": "{{site:newPatientPrice}}<em>or no-gap</em>"
     },
     {
      "id": "sub-heading-1",
@@ -166,13 +166,13 @@
      "id": "list-item-1",
      "label": "List item",
      "type": "richtext",
-     "value": "For health fund patients: if your health fund covers a minimum of $199, the gap is waived."
+     "value": "For health fund patients: if your health fund covers a minimum of {{site:newPatientPrice}}, the gap is waived."
     },
     {
      "id": "list-item-2",
      "label": "List item",
      "type": "richtext",
-     "value": "No health fund: flat rate of $199."
+     "value": "No health fund: flat rate of {{site:newPatientPrice}}."
     },
     {
      "id": "paragraph-2",
@@ -316,7 +316,7 @@
      "id": "paragraph-9",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "Offers current as of 8 December 2026 and ongoing until further notice."
+     "value": "Offers current as of 10 December 2026 and ongoing until further notice."
     }
    ]
   },
@@ -382,7 +382,7 @@
      "id": "text-2",
      "label": "Text",
      "type": "richtext",
-     "value": "What the <span class=\"offer offer-newPatient\">$199 </span>first visit actually involves."
+     "value": "What the <span class=\"offer offer-newPatient\">{{site:newPatientPrice}} </span>first visit actually involves."
     },
     {
      "id": "link-label-2",

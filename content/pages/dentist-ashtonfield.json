@@ -638,7 +638,7 @@
   {
    "key": "dentist-ashtonfield-09-offer",
    "kind": "content",
-   "label": "$199 or no-gap first visit",
+   "label": "New patient offer: first visit",
    "tag": "section",
    "attrs": {
     "class": "pg",
@@ -657,7 +657,7 @@
      "id": "heading-1",
      "label": "Heading",
      "type": "richtext",
-     "value": "$199 or <span class=\"accent\">no-gap first visit</span>"
+     "value": "{{site:newPatientPrice}} or <span class=\"accent\">no-gap first visit</span>"
     },
     {
      "id": "intro-paragraph-1",
@@ -669,7 +669,7 @@
      "id": "intro-paragraph-2",
      "label": "Intro paragraph",
      "type": "richtext",
-     "value": "Your first visit covers a full exam, treatment plan, X-rays, scale and clean, and fluoride - no-gap if your health fund covers $199 or more, or a flat $199 without cover."
+     "value": "Your first visit covers a full exam, treatment plan, X-rays, scale and clean, and fluoride - no-gap if your health fund covers {{site:newPatientPrice}} or more, or a flat {{site:newPatientPrice}} without cover."
     },
     {
      "id": "small-print-1",

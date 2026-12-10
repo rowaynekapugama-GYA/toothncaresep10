@@ -2,6 +2,39 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.12.6] - 2026-12-10
+
+SmileOX tasks of 10 Dec 2026: VA-1950 and VA-1949 (Nish via Christine, 12:48 PM: the new patient offer
+is now $249) and VA-1957 and VA-1954 (Christine, 6:40 PM: Dr Nav's post-nominals). Update to the
+existing repository, on top of v2.12.5 (`14a5a83`). For the preview.
+
+### Changed
+
+- **New patient offer: $249** (was $199) everywhere it appears: the homepage band, Current Offers (card
+  and terms), New Patients, Check-ups, Oral Hygiene, six treatment pages with a costs section, the
+  ten suburb pages, the FAQ and its structured data, the homepage site search list and the Google
+  description that names the offers. The wording is otherwise unchanged; the no-gap threshold is the
+  same figure ("covers $249 or more, or a flat $249 without cover"). Inclusions and "New patients only."
+  are unchanged.
+- **One setting for the price:** `OFFERS.newPatient.price` in `src/golive.config.ts`. The pages say
+  `{{site:newPatientPrice}}` (shown as `{new-patient-price}` in the dashboard), so the next change is
+  that one edit. The build checks and the go-live tests read the price from the same place.
+- **Current Offers:** "Offers current as of 10 December 2026 and ongoing until further notice."
+- **Dr Nav's post-nominals**, exactly as supplied: "BDSc (CSU), FRACDS (GDP), FICOI, PGDipClinDent",
+  between his name and his AHPRA line on his Our Team card and homepage slide, under the heading of his
+  profile, and as `honorificSuffix` in his Person structured data (`PRACTITIONERS.nav.postNominals` in
+  `src/team.config.ts`; the same setting works for anyone else once supplied). His bio sentence is
+  unchanged until the practice confirms the diploma's full name.
+- **Dashboard:** migration `20261210_110000_offer_249_dr_nav` makes the same changes, only where the
+  value is still as v2.12.5 left it; anything edited in the dashboard is left alone and named in the log
+  as "Not changed". A second run says "already on v2.12.6"; undo puts v2.12.5 back.
+
+### Docs
+
+- `docs/COPY-LOG.md`: the price, the date line and the post-nominals.
+- `docs/GO-LIVE.md`: Dr Nav's diploma name to confirm; $199 outside the website (ads, Business Profile).
+- `docs/qualifications-check-v2.12.4.md`: v2.12.6 note on the post-nominals.
+
 ## [2.12.5] - 2026-12-10
 
 Christine's emails of 9 Dec 2026 (6:48, 7:31 and 7:48 PM) and 10 Dec 2026 (10:00 AM), her laptop video,

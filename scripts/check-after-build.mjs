@@ -8,7 +8,7 @@
  *     answer 200 directly
  *   - a GA4 or Meta Pixel ID in Site Settings only with a Privacy Policy that
  *     no longer says the site uses only necessary cookies
- *   - no offer switched off in src/golive.config.ts shows its words ($199, the
+ *   - no offer switched off in src/golive.config.ts shows its words (the new patient price, the
  *     seniors discount, the discounted whitening rate) on any public page
  * A failure stops the build. If the local server cannot start at all, the
  * check is skipped with a warning (it cannot tell either way).
@@ -53,10 +53,12 @@ const site = (process.env.NEXT_PUBLIC_SERVER_URL
 const live = site === LIVE && process.env.VERCEL_ENV !== 'preview'
 // Offers switched off in src/golive.config.ts: their tell-tale words must not reach a public page.
 // (Read with a pattern so this check needs no TypeScript; the dates are Sydney dates.)
-const OFFER_WORDS = { newPatient: ['$199'], seniors: ['5% seniors', 'seniors discount'], whitening: ['$750'], deposit: ['$50 deposit', '$50 booking deposit', 'Saturday appointment.'], combining: ['Can I combine offers', 'treatment fees at this practice'], whiteningDiscount: ['discounted rate', 'half price'], whiteningKit: ['valued at $350'] }
+// v2.12.6: the new patient price is read from OFFERS.newPatient.price
+const NP_PRICE = (() => { try { return '$' + (/\n\s*newPatient:\s*\{[^}]*price:\s*(\d+)/.exec(readFileSync('src/golive.config.ts', 'utf8'))?.[1] ?? '199') } catch { return '$199' } })()
+const OFFER_WORDS = { newPatient: [NP_PRICE], seniors: ['5% seniors', 'seniors discount'], whitening: ['$750'], deposit: ['$50 deposit', '$50 booking deposit', 'Saturday appointment.'], combining: ['Can I combine offers', 'treatment fees at this practice'], whiteningDiscount: ['discounted rate', 'half price'], whiteningKit: ['valued at $350'] }
 const absent = []
 // v2.12.1: and the other way round, an offer that is switched on should really be on its pages
-const OFFER_PAGES = { newPatient: { '/offers': ['$199'], '/': ['$199'], '/new-patients': ['$199'] }, seniors: { '/offers': ['5% seniors'] }, whitening: { '/offers': ['$750'], '/teeth-whitening': ['$750'] }, whiteningKit: { '/offers': ['take-home whitening kit valued at $350 at no extra cost'], '/teeth-whitening': ['take-home whitening kit valued at $350 at no extra cost'] }, deposit: { '/payment-options': ['A $50 deposit is required to book a Saturday appointment.'], '/faq': ['A $50 deposit is required to book a Saturday appointment.'] } }
+const OFFER_PAGES = { newPatient: { '/offers': [NP_PRICE], '/': [NP_PRICE], '/new-patients': [NP_PRICE], '/faq': [NP_PRICE] }, seniors: { '/offers': ['5% seniors'] }, whitening: { '/offers': ['$750'], '/teeth-whitening': ['$750'] }, whiteningKit: { '/offers': ['take-home whitening kit valued at $350 at no extra cost'], '/teeth-whitening': ['take-home whitening kit valued at $350 at no extra cost'] }, deposit: { '/payment-options': ['A $50 deposit is required to book a Saturday appointment.'], '/faq': ['A $50 deposit is required to book a Saturday appointment.'] } }
 const present = []
 try {
   const cfg = readFileSync('src/golive.config.ts', 'utf8')

@@ -41,6 +41,12 @@ export type Offer = {
   /** Only for offers whose price is not yet on the page. */
   priceConfirmed?: boolean
   /**
+   * v2.12.6: the offer's price in whole dollars, for an offer whose price is set here rather than
+   * typed into each page. The pages say {{site:newPatientPrice}} ("$249") wherever it appears, so a
+   * new price is this one edit.
+   */
+  price?: number
+  /**
    * true: shown on the staging preview (toothncaresep10.vercel.app) with its full
    * wording before its period is confirmed, so the practice can review it. It
    * still stays off www.toothncare.com.au until ongoing or start and end are set.
@@ -70,7 +76,10 @@ export const OFFERS = {
   // available ("Current ones we still have available"). Ongoing until further notice, as the
   // Offers page now says. Wording on the cards is the old site's; nothing added.
   /** $199 or no-gap new patient first visit (homepage, Offers, New Patients, suburb pages, costs, FAQ). */
-  newPatient: { label: 'New patient first visit ($199 or no-gap)', ongoing: true, start: '', end: '' },
+  // v2.12.6: $249 (was $199). Nish via Christine, 10 Dec 2026 (VA-1950, VA-1949): "Nish would like the new
+  // patient offer now $249 instead of $199". The same offer, inclusions and conditions; the no-gap threshold
+  // is the same figure as the price, so it moves with it. Every page takes the price from here.
+  newPatient: { label: 'New patient first visit ($249 or no-gap)', ongoing: true, start: '', end: '', price: 249 },
   /** 5% seniors discount for patients aged 60 and over (Offers, Payment Options). */
   seniors: { label: 'Seniors discount (5%, 60 and over)', ongoing: true, start: '', end: '' },
   /** Philips ZOOM in-chair whitening, $750 (Offers, Teeth Whitening). */

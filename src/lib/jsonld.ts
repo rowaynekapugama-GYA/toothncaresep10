@@ -28,6 +28,8 @@ function walk(node: unknown, key?: string): unknown {
     const out: Record<string, unknown> = {}
     for (const [k, v] of Object.entries(obj)) {
       if (k === 'ahpraRegistration' || k === 'ahpraDivision' || k === 'offer') continue
+      // v2.12.6: post-nominals from src/team.config.ts; nothing while they are empty
+      if (k === 'honorificSuffix' && (typeof v !== 'string' || !v.trim() || v.includes('{{'))) continue
       // the see-through placeholder behind a monogram is not a photo of anyone (Dr Rav, v2.9.1)
       if (k === 'image' && typeof v === 'string' && v.endsWith(PLACEHOLDER_IMAGE)) continue
       out[k] = walk(v, k)

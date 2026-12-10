@@ -183,7 +183,16 @@ export function offerReport(today = todayInSydney()): { key: string; label: stri
 }
 
 /** The {{site:...}} keys this file provides, for the dashboard's friendly names. */
-export const GOLIVE_TOKEN_KEYS = ['offersSummary', 'paymentOptionsSummary']
+export const GOLIVE_TOKEN_KEYS = ['offersSummary', 'paymentOptionsSummary', 'newPatientPrice', 'newPatientPriceNumber']
+
+/** v2.12.6: the new patient offer's price, from OFFERS.newPatient.price: "$249" and "249". */
+export function newPatientPrice(): { text: string; number: string } {
+  const p = (OFFERS.newPatient as Offer).price
+  if (typeof p !== 'number' || !Number.isInteger(p) || p <= 0) {
+    throw new Error('src/golive.config.ts: OFFERS.newPatient.price must be a whole number of dollars, e.g. 249')
+  }
+  return { text: `$${p}`, number: String(p) }
+}
 
 const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`)
 
@@ -194,7 +203,7 @@ const list = (items: string[]) => (items.length < 2 ? items.join('') : `${items.
 export function goLiveTokens(today = todayInSydney()): Record<string, string> {
   const on = (k: string) => offerState(k, today).active
   const offers = [
-    on('newPatient') ? 'New patient visit for $199 or no-gap' : '',
+    on('newPatient') ? `New patient visit for ${newPatientPrice().text} or no-gap` : '',
     'CDBS children\u2019s dental bulk billed',
     on('whitening') ? 'in-chair whitening' : '',
     on('seniors') ? 'a 5% seniors discount' : '',
@@ -204,19 +213,30 @@ export function goLiveTokens(today = todayInSydney()): Record<string, string> {
     'interest-free plans with Humm and DentiCare',
   ]
   return {
+    newPatientPrice: newPatientPrice().text,
+    newPatientPriceNumber: newPatientPrice().number,
     offersSummary: `${list(offers)} - full terms shown up front.`,
     paymentOptionsSummary: on('seniors') ? `${pay.join(', ')}, and a 5% seniors discount.` : `${list(pay)}.`,
   }
 }
 
 /**
- * The home page's site search list names the $199 first visit. While that offer
- * is off, its entry points at the Offers page under the page's own title and
- * description instead, so a search for "offer" still finds the page.
+ * The home page's site search list names the new patient first visit and its price
+ * (v2.12.6: the price comes from OFFERS.newPatient.price, as {{site:newPatientPrice}}).
+ * While that offer is off, its entry points at the Offers page under the page's own
+ * title and description instead, so a search for "offer" still finds the page.
  */
-const SEARCH_NEW_PATIENT = '{"u": "offers.html", "t": "New Patient Offer", "d": "$199 or no-gap first visit for new patients.", "k": "offer offers deal 199 no gap new patient special"}'
+const searchNewPatient = () => {
+  const p = newPatientPrice()
+  return `{"u": "offers.html", "t": "New Patient Offer", "d": "${p.text} or no-gap first visit for new patients.", "k": "offer offers deal ${p.number} no gap new patient special"}`
+}
 
 export function applyGoLiveScript(js: string, today = todayInSydney()): string {
+  if (js && js.indexOf('{{site:newPatientPrice') >= 0) {
+    const p = newPatientPrice()
+    js = js.replace(/\{\{site:newPatientPriceNumber\}\}/g, p.number).replace(/\{\{site:newPatientPrice\}\}/g, p.text)
+  }
+  const SEARCH_NEW_PATIENT = searchNewPatient()
   if (!js || js.indexOf(SEARCH_NEW_PATIENT) < 0 || offerState('newPatient', today).active) return js
   const d = goLiveTokens(today).offersSummary.replace(/["\\]/g, '')
   return js.replace(SEARCH_NEW_PATIENT, `{"u": "offers.html", "t": "Current Offers", "d": "${d}", "k": "offer offers deal special cdbs"}`)

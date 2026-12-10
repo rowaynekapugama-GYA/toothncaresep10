@@ -62,3 +62,16 @@ Same qualification, older words, not changed in v2.12.4 (the release touches the
 - Dr Nav's profile heading and banner ("a Fellow of the Royal Australasian College of Dental Surgeons"), its Google description and structured data description.
 - The FAQ answer "Dr Nav holds a Fellowship of the Royal Australasian College of Dental Surgeons, a postgraduate qualification in managing complex cases."
 - Ten suburb pages ("a Fellow of" or "a Fellowship of" the College), and Dr Nish's "dentures" there and on his profile, from the practice's previous website.
+
+## v2.12.6 note (10 Dec 2026): Dr Nav's post-nominals
+
+v2.12.4 showed no post-nominal letters for anyone, because none had been supplied. On 10 Dec 2026 (6:40
+PM, email "Dr Nav") Christine sent Dr Nav's: **BDSc (CSU), FRACDS (GDP), FICOI, PGDipClinDent**. They
+show exactly as supplied, between his name and his AHPRA line on his Our Team card and homepage slide,
+under the heading of his profile, and as `honorificSuffix` in his Person structured data
+(`PRACTITIONERS.nav.postNominals` in `src/team.config.ts`). Nobody else has supplied post-nominals, so
+nobody else shows them.
+
+To confirm with the practice: "PGDipClinDent" usually stands for a Postgraduate Diploma in Clinical
+Dentistry, while his bio (and his card and profile) say "a Postgraduate Diploma in Aesthetic and
+Restorative Dentistry". The bio sentence is unchanged until the practice confirms the diploma's full name.
