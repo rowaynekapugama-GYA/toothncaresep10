@@ -10,7 +10,7 @@ import { siteTokens } from '@/lib/site'
 import { applyTokens } from '@/lib/tokens'
 import { OFFER_EXPIRY_SCRIPT, applyGoLiveScript, buildIsForLiveDomain, offerReport, sectionHidden } from '@/lib/golive'
 
-/** v2.12.1: the optional tooth glow (src/look.config.ts) is on for this build. */
+/** v2.12.1: the tooth glow (src/look.config.ts) is on for this build. Approved 9 Dec 2026, on everywhere since v2.12.5. */
 const toothGlowOn = (): boolean => LOOK.toothGlow === true || (LOOK.toothGlow === 'preview' && !buildIsForLiveDomain())
 
 function PageStyles({ slug, glow }: { slug: string; glow: boolean }): ReactElement {
@@ -24,7 +24,7 @@ function PageStyles({ slug, glow }: { slug: string; glow: boolean }): ReactEleme
       <link rel="stylesheet" href={`/styles/pages/${slug}.b.css`} precedence="site" />
       {/* loaded last so the phone and tablet fixes win */}
       <link rel="stylesheet" href="/styles/mobile-fixes.css" precedence="site" />
-      {/* v2.12.1: the optional tooth glow, only on a page with a glow section and only while switched on */}
+      {/* v2.12.1: the tooth glow, only on a page with a glow section and only while switched on */}
       {glow ? <link rel="stylesheet" href="/styles/tooth-glow.css" precedence="site" /> : null}
     </>
   )

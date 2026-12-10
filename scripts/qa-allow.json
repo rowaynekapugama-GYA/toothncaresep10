@@ -223,5 +223,40 @@
     "rule": "specialist",
     "contains": "may not say orthodontist or specialist while",
     "note": "src/team.config.ts: the v2.12.4 guard that stops the build if Dr Dimple's bio or qualifications would call her an orthodontist or a specialist before her specialist registration is confirmed."
+  },
+  {
+    "rule": "best",
+    "contains": "\"the best possible treatment outcomes\" are in the",
+    "note": "CHANGELOG v2.12.4: the AHPRA wording check, naming the phrases kept off the site."
+  },
+  {
+    "rule": "specialist",
+    "contains": "would call her an orthodontist or a specialist while",
+    "note": "CHANGELOG v2.12.4: the guard that keeps the title off Dr Dimple."
+  },
+  {
+    "rule": "specialist",
+    "contains": "her registration type (specialist in Orthodontics, or general)",
+    "note": "GO-LIVE: a question for the practice about Dr Dimple."
+  },
+  {
+    "rule": "best",
+    "contains": "\"highly skilled\", \"the best possible treatment outcomes\". None",
+    "note": "docs/qualifications-check-v2.12.4.md: the AHPRA wording check."
+  },
+  {
+    "rule": "best",
+    "contains": "| the best possible treatment outcomes | Dr Dimple",
+    "note": "docs/qualifications-check-v2.12.4.md: the AHPRA wording check table."
+  },
+  {
+    "rule": "specialist",
+    "contains": "Nothing calls her an orthodontist or a specialist",
+    "note": "docs/qualifications-check-v2.12.4.md: records that the title is not used."
+  },
+  {
+    "rule": "specialist",
+    "contains": "(they could read as specialist standing while",
+    "note": "docs/qualifications-check-v2.12.4.md: why wording was held back."
   }
 ]

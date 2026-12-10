@@ -675,7 +675,7 @@
      "id": "small-print-1",
      "label": "Small print",
      "type": "richtext",
-     "value": "New patients only.<span class=\"offer offer-deposit\"> A $50 deposit applies and comes off your visit.</span> Any treatment recommended beyond the first visit is quoted separately. <a href=\"/offers\">See full offer details and terms</a>."
+     "value": "New patients only. Any treatment recommended beyond the first visit is quoted separately. <a href=\"/offers\">See full offer details and terms</a>."
     },
     {
      "id": "button-link-1",

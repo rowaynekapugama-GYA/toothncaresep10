@@ -166,8 +166,11 @@ export const PRACTITIONERS = {
   zoe: {
     name: 'Zoe Xu',
     roleTitle: 'Oral Health Therapist', // confirmed by Nish, 11 Nov 2026 (must match her AHPRA division)
-    ahpraNumber: '', // TODO: awaiting from client (the AHPRA number, starting DEN, not the Medicare provider number)
-    ahpraDivision: '', // TODO: awaiting from client
+    // Her AHPRA certificate (Christine, 9 Dec 2026): Dental Practitioner, Oral health therapist, General
+    // registration. The certificate names her "Ms Nuo Xu"; the site keeps "Zoe Xu", the name the practice
+    // gave, until the practice says otherwise. Check the number on the AHPRA register before launch.
+    ahpraNumber: 'DEN0002438189',
+    ahpraDivision: 'Oral Health Therapist',
     profilePath: '/zoe-xu',
   },
 } satisfies Record<string, Practitioner>

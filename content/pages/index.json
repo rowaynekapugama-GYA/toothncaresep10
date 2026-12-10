@@ -193,7 +193,7 @@
      "id": "paragraph-2",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "New patients only.<span class=\"offer offer-deposit\"> A $50 deposit applies and comes off your visit.</span> <a href=\"/offers\">See full offer details and terms</a>."
+     "value": "New patients only. <a href=\"/offers\">See full offer details and terms</a>."
     },
     {
      "id": "button-link-1",

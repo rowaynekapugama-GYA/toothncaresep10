@@ -178,7 +178,7 @@
      "id": "paragraph-2",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "New patients only.<span class=\"offer offer-deposit\"> A $50 booking deposit applies and is credited against your visit.</span>"
+     "value": "New patients only."
     },
     {
      "id": "button-link-1",

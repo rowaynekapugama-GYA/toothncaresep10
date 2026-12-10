@@ -46,6 +46,12 @@ export type Offer = {
    * still stays off www.toothncare.com.au until ongoing or start and end are set.
    */
   previewOnly?: boolean
+  /**
+   * v2.12.5: true for a booking term rather than an advertised offer (the Saturday deposit). It needs no
+   * offer period, so previewOnly may show it on the preview while the practice approves the wording; it
+   * goes on www.toothncare.com.au only once ongoing is set to true.
+   */
+  term?: boolean
 }
 
 export const GO_LIVE = {
@@ -73,8 +79,16 @@ export const OFFERS = {
   // Terms the practice has not confirmed yet (docs/GO-LIVE.md 7f and 7g). Their words stay in the
   // pages and the dashboard, outlined, and show on the website once switched on here.
   // whiteningKit is the exception: confirmed, and on since v2.12.1.
-  /** "A $50 booking deposit applies ..." wherever the new patient offer appears, and the FAQ about it. */
-  deposit: { label: '$50 booking deposit for new patients', ongoing: false, start: '', end: '' },
+  /**
+   * v2.12.5: "A $50 deposit is required to book a Saturday appointment." (Christine, 10 Dec 2026: "$50
+   * deposit still needed for Saturday appointments."). On Fees & Payments (How you can pay) and in the
+   * FAQ (Is there a deposit for Saturday appointments?). It is not tied to the new patient offer: the
+   * older "$50 booking deposit for new patients" wording is gone from every page. The wording is for the
+   * practice to approve, so it shows on the preview only; once approved, set ongoing: true to put it on
+   * www.toothncare.com.au. Not said, because not confirmed: whether it is refundable, how it is paid,
+   * or whether it comes off the bill.
+   */
+  deposit: { label: '$50 deposit for Saturday appointments (wording to approve)', ongoing: false, start: '', end: '', previewOnly: true, term: true },
   /** What the seniors discount applies to, and the FAQ "Can I combine offers?". */
   combining: { label: 'Seniors discount scope and combining offers', ongoing: false, start: '', end: '' },
   /** "at a discounted rate" on whitening: needs the usual price shown beside it ("half price" too). */

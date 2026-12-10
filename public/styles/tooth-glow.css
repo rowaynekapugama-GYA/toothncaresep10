@@ -1,6 +1,6 @@
-/* v2.12.1: the tooth glow, an option for the practice to see on the preview
-   (Christine, 21 Nov 2026). Everything here hangs off ONE class, tooth-glow, which
-   the site adds to four sections while LOOK.toothGlow in src/look.config.ts allows:
+/* v2.12.1: the tooth glow (Christine, 21 Nov 2026), approved by her on 9 Dec 2026 and on the live
+   website since v2.12.5. Everything here hangs off ONE class, tooth-glow, which
+   the site adds to four sections listed in src/look.config.ts:
    FAQ "Your Visits & Our Practice", the Laser Dentistry banner and its "What we use
    the laser for", and Our Team "Related pages". Without the class nothing here applies.
 

@@ -5,20 +5,20 @@
  * LOOK.toothGlow
  *   A faint glow of the practice's tooth outline (the shape in the logo and on
  *   the illuminated sign in the clinic) behind the text of four dark sections.
- *   Christine asked for it on 21 Nov 2026 as an option to see on the preview,
- *   "not a change to publish".
+ *   Christine asked for it on 21 Nov 2026; on the preview since v2.12.1.
+ *   Approved by Christine on 9 Dec 2026 ("yes I still like the glow of the tooth
+ *   in background"), so since v2.12.5 it is on for the live website too.
  *     false      nowhere
- *     'preview'  on the staging preview (toothncaresep10.vercel.app) only; a build
- *                for www.toothncare.com.au leaves it out (v2.12.1, the setting now)
- *     true       on the preview and the live website, once the practice wants it
+ *     'preview'  on the staging preview (toothncaresep10.vercel.app) only
+ *     true       on the preview and the live website (v2.12.5, the setting now)
  *   It works by one class, tooth-glow, added to the sections listed below. All its
- *   styling is in public/styles/tooth-glow.css and hangs off that class, so
- *   switching it off (or deleting that file and this list) removes it completely.
+ *   styling is in public/styles/tooth-glow.css and hangs off that class. Do not
+ *   add sections to the list without the practice asking.
  *   It sits behind the text, never over it, and the text keeps a contrast ratio of
  *   4.5:1 or better at 1440, 1024 and 390 px wide (checked in v2.12.1).
  */
 export const LOOK: { toothGlow: boolean | 'preview' } = {
-  toothGlow: 'preview',
+  toothGlow: true,
 }
 
 /** The sections that get the glow, by section key, and what each one is. */

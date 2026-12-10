@@ -466,3 +466,72 @@ html:has(#mobileMenu.open) header{background:var(--menu-bg);-webkit-backdrop-fil
 @media(max-width:430px){header.scrolled .nav .logo img{height:36px !important}}
 @media(max-width:370px){header.scrolled .nav .logo img{height:32px !important}}
 @media(max-width:340px){header.scrolled .nav .logo img{height:30px !important}}
+
+/* ============ v2.12.5: page banners on phones and tablets like the homepage boxes (Christine, 9 Dec 2026) ============
+   Christine likes the homepage boxes and asked for the same on the banners at the top of the inner pages.
+   From 1024 px up the banners keep the v2.12.3 left fade (the --photo-* values above). Below that the words
+   run across the whole banner, so the shade behind them covered almost the whole photo and it read as a
+   teal tint all over. Now, as on the homepage boxes, the photo shows clearly at the top of the banner, at
+   full brightness, and the words sit below it with the shade behind them only. The photos are never
+   edited: they are placed (object-position) and the bottom of each fades into the page. */
+@media(max-width:1023px){
+  .p-hero.has-img{--hero-photo:clamp(196px,56vw,340px)}
+  .p-hero.has-img::after{background:none}
+  .p-hero.has-img .p-hero-bg{bottom:auto;height:calc(var(--hero-photo) + 150px);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - 190px),rgba(0,0,0,.55) calc(100% - 90px),transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - 190px),rgba(0,0,0,.55) calc(100% - 90px),transparent 100%)}
+  .p-hero.has-img .wrap{padding-top:var(--hero-photo)}
+  .p-hero.has-img > .wrap::before{inset:-28px -24px;background:linear-gradient(0deg,rgba(var(--photo-fade),0) 0%,rgba(var(--photo-fade),var(--photo-fade-phone)) 28px,rgba(var(--photo-fade),var(--photo-fade-phone)) calc(100% - 28px),rgba(var(--photo-fade),0) 100%)}
+}
+/* Our Team: the "Smile With Confidence" sign sits beside the heading on laptops, not behind it. The photo
+   starts a little in from the left (that part is under the dark fade anyway) and fades in from the edge. */
+@media(min-width:1024px){
+  .p-hero.has-img:has(.p-hero-bg img[src$="img-17b240f604.webp"]) .p-hero-bg{left:22%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 26%);mask-image:linear-gradient(90deg,transparent 0%,#000 26%)}
+}
+
+/* ============ v2.12.5: the new patient offer band shows the family's faces (Christine, 9 Dec 2026) ============
+   On her laptop the band showed mostly the family's bodies, with the faces cut off at the top. The cause was
+   the pinned ("parallax") photo: it was fixed to the whole window, so the band only ever showed the slice of
+   the photo behind it, mostly the laps, and the faces only for a moment. The photo now moves with the band,
+   placed so the faces are in view at every width, with the v2.12.3 left fade in place of the all-over tint:
+   - laptops and desktops: the photo fills the right of the band and fades in from the left, behind the
+     words; the words, the chips and now the buttons are on the left, clear of the faces
+   - phones and tablets: the whole photo across the top of the band, the words below it
+   The photo file is unchanged and shown at no lower resolution than it has. */
+.offer-strip{min-height:0}
+.offer-strip .os-bg{position:absolute;background-size:cover;background-repeat:no-repeat}
+.offer-strip::before{background-image:none}
+@media(min-width:861px){
+  .offer-strip{min-height:clamp(540px,38vw,720px);padding:clamp(60px,5.5vw,90px) 0}
+  .offer-strip .os-bg{inset:0 0 0 36%;background-position:center 8%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 12%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 12%,#000 30%)}
+  .offer-strip::before{background:
+    radial-gradient(45% 70% at 0% 100%,rgba(var(--photo-tint),var(--photo-fade-tint)) 0%,rgba(var(--photo-tint),0) 100%),
+    linear-gradient(90deg,rgba(var(--photo-fade),var(--photo-edge)) 0%,rgba(var(--photo-fade),calc(var(--photo-edge) * .78)) calc(var(--photo-fade-end) * .42),rgba(var(--photo-fade),calc(var(--photo-edge) * .34)) calc(var(--photo-fade-end) * .78),rgba(var(--photo-fade),0) var(--photo-fade-end))}
+  .offer-strip-inner{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:28px}
+  .offer-strip .os-copy{flex:none;width:min(540px,42%)}
+  .offer-strip .os-ctas{display:flex;flex-direction:row;flex-wrap:wrap;gap:14px}
+}
+@media(max-width:860px){
+  .offer-strip{--os-photo:min(76vw,560px);padding-top:calc(var(--os-photo) - 40px)}
+  .offer-strip .os-bg{inset:0 0 auto 0;height:var(--os-photo);background-position:center 30%;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 70%,transparent 100%)}
+}
+
+/* v2.12.5: the outlined button on a page banner gets a soft dark backing, as on the offer band, so its
+   words stay at WCAG AA over the clear part of the photo (it was see-through). */
+.p-hero.has-img .p-hero-ctas .btn-ghost{background:rgba(var(--photo-fade),.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.p-hero.has-img .p-hero-ctas .btn-ghost:hover{background:rgba(var(--photo-fade),.78)}
+.offer-strip .os-fine{width:fit-content;text-shadow:0 0 2px rgba(var(--photo-fade),.95),0 1px 10px rgba(var(--photo-fade),.9)}
+/* v2.12.5: these photos are bright where the small label above the heading sits on laptops, so the patch
+   behind their words is a little deeper (WCAG AA). Tied to the photo, as above. */
+.p-hero.has-img:has(.p-hero-bg img[src$="img-37e08b3a35.webp"]) > .wrap,
+.p-hero.has-img:has(.p-hero-bg img[src$="img-2732f36440.webp"]) > .wrap,
+.p-hero.has-img:has(.p-hero-bg img[src$="img-b3083d64da.webp"]) > .wrap,
+.p-hero.has-img:has(.p-hero-bg img[src$="img-8431b5c0b7.webp"]) > .wrap{--photo-local:.82}
+.p-hero.has-img:has(.p-hero-bg img[src$="img-337715a311.webp"]) > .wrap,
+.p-hero.has-img:has(.p-hero-bg img[src$="img-8646e1c219.webp"]) > .wrap{--photo-local:.9}
+.p-hero.has-img:has(.p-hero-bg img[src$="img-337715a311.webp"]),
+.p-hero.has-img:has(.p-hero-bg img[src$="img-8646e1c219.webp"]),
+.p-hero.has-img:has(.p-hero-bg img[src$="img-8431b5c0b7.webp"]){--photo-edge:.76}

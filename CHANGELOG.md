@@ -2,6 +2,58 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.12.5] - 2026-12-10
+
+Christine's emails of 9 Dec 2026 (6:48, 7:31 and 7:48 PM) and 10 Dec 2026 (10:00 AM), her laptop video,
+and Rowayne's handover note of 10 Dec 2026 (VA-1670). Update to the existing repository, on top of
+v2.12.4 (`94f83e0`), which this release includes if it was not pushed. For the preview.
+
+### Changed
+
+- **Page banners on phones and tablets, like the homepage boxes.** Below 1024 px the photo now shows
+  clearly across the top of the banner at full brightness, and the words sit below it with the shade
+  behind them only (it used to read as a teal tint over the whole photo). From 1024 px up the banners
+  keep the v2.12.3 left fade. Same `--photo-*` values; nothing new to tune.
+- **Our Team banner:** the "Smile With Confidence" sign is readable above the heading on phones and
+  beside it on laptops (the photo starts a little in from the left there, under the fade).
+- **Banner buttons:** the outlined button has a soft dark backing, so its words pass WCAG AA over the
+  clear part of the photo. Six bright photos get a deeper patch behind the words (`--photo-local`):
+  Check-ups, Crowns & Bridges and Restorative Dentistry, Emergency, White Fillings, and with a stronger
+  left fade (`--photo-edge`) General Dentistry, Wisdom Teeth Removal and White Fillings.
+- **Homepage new patient offer band: the family's faces in view** at every width (Christine's video
+  on her HP laptop showed mostly bodies). The photo was pinned to the whole window, so the band only
+  showed the slice behind it. It now moves with the band: on laptops and desktops it fills the right
+  of the band, placed on the faces, with the v2.12.3 left fade in place of the all-over tint, and the
+  words, chips and buttons on the left; on phones and tablets the whole photo sits across the top with
+  the words below. Same photo file, full resolution.
+- **$50 deposit: Saturday appointments.** Every sentence that tied a $50 deposit to the new patient
+  offer is gone (homepage, Current Offers, New Patients, Check-ups, treatment and suburb pages, FAQ and
+  its structured data; they were never on the website, switched off since v2.12.0). Fees & Payments
+  and the FAQ now say "A $50 deposit is required to book a Saturday appointment." on the preview only,
+  for the practice to approve (`OFFERS.deposit`, a booking term, in `src/golive.config.ts`).
+  `docs/COPY-LOG.md` records it. "New patients, walk-ins and Saturday appointments all welcome" is
+  unchanged.
+- **Zoe's AHPRA number** (DEN0002438189, from her certificate via Christine) under her name on her Our
+  Team card, homepage slide and profile, and as the `identifier` in her Person structured data. Her
+  name stays Zoe Xu (the certificate has Nuo Xu).
+- **Tooth glow approved** (Christine, 9 Dec 2026): `LOOK.toothGlow` is `true`, so it is on the live
+  website too, in the same four places. No new places.
+- **Dashboard:** migration `20261210_100000_saturday_deposit_zoe` makes the same wording changes, only
+  in fields still as v2.12.4 left them, and puts Zoe's number on her Team record if still empty. A
+  second run says "already on v2.12.5"; undo puts v2.12.4 back and keeps dashboard edits.
+
+### Checked, not changed
+
+- The other wide photos at 1366 and 1536 (homepage banner, the "Ready to smile with confidence?" bands,
+  the Contact band, Fees & Payments and New Patients wide photos): the subject is in view.
+- Names: none changed. Christine is asking each person (10 Dec 2026).
+
+### Docs
+
+- `docs/GO-LIVE.md`: glow approved; deposit wording to approve; check Zoe's number on the register
+  before launch; Dr Dimple's number still needed; names pending.
+- `docs/COPY-LOG.md` (new).
+
 ## [2.12.4] - 2026-12-09
 
 AHPRA registration numbers and qualifications (Christine's emails of 9 Dec 2026, 3:34 to 3:57 PM,

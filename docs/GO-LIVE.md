@@ -394,11 +394,11 @@ writing:
 | 5 | Is it still a flat $199 for patients without health cover? | The price |
 | 6 | Does the first visit include all of: full exam, treatment plan, X-rays, scale and clean, fluoride? Which X-rays (for example two bitewings)? | Inclusions |
 | 7 | Is anything excluded (for example a full mouth X-ray or 3D scan, or extra treatment found on the day)? | Conditions |
-| 8 | Does the $50 deposit apply to every new patient booking, and does it always come off the visit? | Condition already on the site |
+| 8 | Does the $50 deposit apply to every new patient booking, and does it always come off the visit? **Answered 10 Dec 2026:** it is for Saturday appointments (v2.12.5) | Condition already on the site |
 | 9 | Whitening: when does the $750 offer start and end, or is it ongoing? | AHPRA: period |
 | 10 | Whitening: is the usual price $1,000 (the old site said "Usually $1000")? If not, we take out "discounted rate" | A discount needs the usual price |
 | 11 | Whitening: what is the take-home kit worth on its own (the site says $350)? | The value has to be the real price |
-| 12 | Saturdays: still 9am to 4pm, and does the $50 deposit apply to every booking or only Saturdays? | Old-site wording |
+| 12 | Saturdays: still 9am to 4pm, and does the $50 deposit apply to every booking or only Saturdays? **Deposit answered 10 Dec 2026:** Saturday appointments | Old-site wording |
 | 13 | Payment plans: still through humm, interest free? Any fees or minimum amount? | Old-site wording; credit terms |
 | 14 | Kids: the old site said "Save $1056" under CDBS. The site now says up to $1,158 over two calendar years (the 2026 to 2027 cap). OK to keep that, without a "save" figure? | Government cap, changes each year |
 
@@ -426,7 +426,7 @@ The smallest set of answers that switches each one on:
 | | Gap waived for every health fund or only some, and only when the fund pays $199 or more? | 3, 4 |
 | | Still a flat $199 without cover? | 5 |
 | | Inclusions as listed (full exam, treatment plan, X-rays, scale and clean, fluoride), and which X-rays | 6 |
-| | The $50 deposit: every new patient booking, and comes off the visit? | 8 |
+| | The $50 deposit: not part of the offer (Saturday appointments, v2.12.5) | 8 |
 | Teeth whitening ($750) | The offer period (dates, or "ongoing") | 9 |
 | | The usual price behind "discounted rate", or we take those words out | 10 |
 | | The take-home kit is $350 when bought on its own | 11 |
@@ -464,7 +464,7 @@ them (switches in `src/golive.config.ts`, all off):
 
 | Switch | Words it holds back | Where | Question for the practice |
 | --- | --- | --- | --- |
-| `deposit` | "A $50 (booking) deposit applies and comes off the visit", and the FAQ "Why is there a $50 deposit ...?" | Offers card, homepage, 10 suburb pages, 7 treatment pages, New Patients, FAQ and its structured data | Is there still a $50 deposit for new patient bookings? |
+| `deposit` | **v2.12.5:** "A $50 deposit is required to book a Saturday appointment." (the new patient deposit wording is gone) | Fees & Payments, FAQ and its structured data | Approve the wording. On the preview now (`previewOnly`) |
 | `combining` | "Applies to treatment fees at this practice. Can't be combined with the new-patient offer.", and the FAQ "Can I combine offers?" | Offers card, FAQ | What does the 5% apply to, and can it be used with other offers? |
 | `whiteningDiscount` | "at a discounted rate" (and no "half price") | Offers card, Teeth Whitening | Is the usual price $1,500, so we can say "half price"? |
 | `whiteningKit` | "Includes a take-home whitening kit valued at $350 at no extra cost" | Offers card, Teeth Whitening | **On since v2.12.1:** Nish supplied these words on 21 Nov 2026 and the offer is current (7 Dec) |
@@ -513,7 +513,7 @@ notes.
 | 13 | 21 Nov, 6:50 PM | Stock photos: Cosmetic tile, Restorative tile and banner, Preventative tile | Done | v2.10.0 | Homepage tiles: Cosmetic shows a shade guide and smile (veneers and whitening); Restorative tile and /restorative-dentistry banner show a bridge on an implant model. Preventative kept its photo: the "mouthguard" was a clear aligner case, and the Mouthguards page photo also shows snap-on veneers | None |
 | 14 | 21 Nov, 7:24 PM | Header: menu, logo, address and email in aqua; phone and Book Online stand out (and in the banner); New Patient Offer on the homepage; Offers link between Services and Fees | Done | v2.10.0, v2.11.0 | Menu 12.5 px 600; logo 54 px; address and email 13 px in aqua `#7FF6F0`; "New Patients & Offers" between Services and Fees & Payments | None |
 | 15 | 21 Nov, 7:34 PM | Current Offers easy to find in the menu; New Patient Offer featured on the homepage | Done | v2.10.0, on since v2.12.0 | Menu: New Patient Offer, Current Offers; homepage section under "We're here to care" | None |
-| 16 | 21 Nov, 7:38 PM | Faint tooth glow on the FAQ, the Laser Dentistry banner and "What we use the laser for", and Our Team "Related pages"; a preview option | Done (was partly done: built in v2.10.0 but off, without the banner) | v2.12.1 | On the preview only (`LOOK.toothGlow: 'preview'`); screenshots in the v2.12.1 previews; contrast AA | The practice to say keep it or take it out (Q9) |
+| 16 | 21 Nov, 7:38 PM | Faint tooth glow on the FAQ, the Laser Dentistry banner and "What we use the laser for", and Our Team "Related pages" | Done, approved by Christine on 9 Dec 2026 | v2.12.1, on the live website from v2.12.5 | `LOOK.toothGlow: true`; contrast AA | None |
 | 17 | 2 Dec, 8:23 PM | Dr Rav and Dr Dimple headshots matched; larger heading and Book button; orthodontics photo; menus; offers back | Done | v2.11.0, v2.11.1, v2.12.0 | /our-team, homepage, menus at 390 to 1920 | None |
 | 18 | 7 Dec, 2:47 PM | Lighter aqua shading; Offers box on the homepage; the same prices and conditions on the homepage, Offers and New Patients | Done | v2.12.0 (on GitHub with this release) | All three pages: $199, no-gap if your health fund covers $199 or more, the same inclusions | Q6, Q7 |
 
@@ -559,38 +559,62 @@ Dr Rav (DEN0002297808, unchanged), and asked whether the bios cover the qualific
 
 Still open (also under "Still needed from the practice"):
 
-- [ ] Zoe's AHPRA number.
-- [ ] Dr Dimple's AHPRA number, and her registration type (specialist in Orthodontics, or general).
+- [x] Zoe's AHPRA number: DEN0002438189, on the site since v2.12.5 (from her certificate, via
+      Christine, 9 Dec 2026).
+- [ ] **Check DEN0002438189 on the AHPRA register (Nuo Xu) before launch.** The certificate itself
+      says it is not for confirming registration; the online register is.
+- [ ] Dr Dimple's AHPRA number (not in anything received so far, including Christine's re-send of
+      9 Dec 2026), and her registration type (specialist in Orthodontics, or general).
 - [ ] Dr Nish's degree, university and year.
-- [ ] Dr Rav's degree, university and year, and whether her profile should show "Ravneet Kaur
-      Arora" (the register name).
-- [ ] Optional: Dr Nav's name on the register is "Dr Navneet Vishaal Karan"; the site shows "Dr
-      Navneet Karan".
+- [ ] Dr Rav's degree, university and year.
+- [ ] Names (Christine is asking each person, 10 Dec 2026; most will probably keep the old
+      site's names). No display name changes until she confirms:
+  - Dr Rav: the register has "Ravneet Kaur Arora"; the site shows "Dr Rav".
+  - Dr Nav: the register has "Navneet Vishaal Karan"; the site shows "Dr Navneet Karan" and "Dr Nav".
+  - Zoe: her certificate has "Nuo Xu"; the site shows "Zoe Xu" and "Zoe".
+  - The support team (for example Deb or Debbie).
 
 Details: `docs/qualifications-check-v2.12.4.md`.
 
+### Saturday deposit, banners, offer band and the tooth glow (v2.12.5, 10 Dec 2026)
+
+- [ ] **Deposit wording to approve:** "A $50 deposit is required to book a Saturday appointment." on
+      Fees & Payments and in the FAQ (Christine, 10 Dec 2026). Preview only until approved: then set
+      `OFFERS.deposit.ongoing` to true in `src/golive.config.ts`. The older "$50 booking deposit for
+      new patients" wording is gone from every page. `docs/COPY-LOG.md` has the entry.
+- [x] **Tooth glow approved** (Christine, 9 Dec 2026: "yes I still like the glow of the tooth in
+      background"). On the FAQ, Laser Dentistry and Our Team, on the preview and the live website
+      (`LOOK.toothGlow: true`). The tooth on the "Ready to smile with confidence?" band is the photo of
+      the clinic's sign, unchanged.
+- [x] Page banners on phones and tablets like the homepage boxes: the photo clear at the top, the
+      words below with the shade behind them only. Our Team: the sign sits beside the heading on
+      laptops.
+- [x] Homepage offer band: the family's faces in view at every width (Christine's laptop video,
+      9 Dec 2026).
+
 ### Still needed from the practice
 
-1. **Dr Rav:** her qualifications (degree, university, year), and her name as she
-   would like it shown (Ravneet Kaur, or Ravneet Kaur Arora as on the AHPRA
-   register). Her profile page stays off until then.
+1. **Dr Rav:** her qualifications (degree, university, year). Her profile page stays
+   off until then.
 2. **Dr Nish:** his degree, university and year. (Dr Nav's, Zoe's and Dr Dimple's
    qualifications are on the site since v2.12.4, in the words of Nish's bios:
    `docs/qualifications-check-v2.12.4.md`.)
-3. **AHPRA registration numbers** for Zoe and Dr Dimple, and whether Dr Dimple
-   holds specialist registration in Orthodontics or general registration only. An
-   empty number shows nothing. Dr Nish's, Dr Nav's and Dr Rav's are done
-   (v2.12.4).
-4. **Support team:** Deb or Debbie? And if Riley (or anyone else) is under 18, a
-   parent's or guardian's OK too.
+3. **Dr Dimple:** her AHPRA registration number, and whether she holds specialist
+   registration in Orthodontics or general registration only. An empty number shows
+   nothing. Dr Nish's, Dr Nav's, Dr Rav's and Zoe's are on the site (v2.12.4,
+   v2.12.5); check Zoe's on the register before launch.
+4. **Names** as each person would like them shown (Christine is asking; see the list
+   above). Also for the support team: Deb or Debbie? And if Riley (or anyone else)
+   is under 18, a parent's or guardian's OK too.
 5. **Whitening:** the usual price, if they would like "half price" shown.
 6. **Seniors discount:** what the 5% applies to, and whether it can be combined
    with other offers.
-7. **New patient offer:** whether a $50 deposit applies to new patient bookings.
+7. **Saturday deposit:** approve "A $50 deposit is required to book a Saturday
+   appointment." (and, if they want it said, whether it is refundable and whether
+   it comes off the bill).
 8. **Launch:** when they would like to go live, and who at the practice needs a
    dashboard login.
-9. **Tooth glow:** keep it or take it out.
-10. **Before and after photos** to replace the placeholders.
+9. **Before and after photos** to replace the placeholders.
 
 ## 8. After the switch
 

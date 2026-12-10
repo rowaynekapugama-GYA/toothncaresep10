@@ -12,8 +12,11 @@ const ok = (name: string, v: boolean) => { if (!v) failed++; console.log(`${v ? 
 // v2.12.0: the real settings first. Every offer that shows on the website must have its period
 // (ongoing, or a start and end date); previewOnly is for the staging preview and must not be
 // left on an offer without one.
-for (const [key, o] of Object.entries(OFFERS) as [string, { ongoing: boolean; start: string; end: string; previewOnly?: boolean }][]) {
+// v2.12.5: a booking term (term: true, the Saturday deposit) is not an offer and needs no period; it may
+// show on the preview for approval, and never on the real domain until ongoing is set.
+for (const [key, o] of Object.entries(OFFERS) as [string, { ongoing: boolean; start: string; end: string; previewOnly?: boolean; term?: boolean }][]) {
   const period = o.ongoing || (/^\d{4}-\d{2}-\d{2}$/.test(o.start) && /^\d{4}-\d{2}-\d{2}$/.test(o.end))
+  if (o.term) { ok(`settings: ${key} is a booking term, ${period ? 'on' : o.previewOnly ? 'on the preview only, for approval' : 'off'}`, period || !offerState(key, '2026-12-10', true).active); continue }
   ok(`settings: ${key} ${period ? 'has its offer period' : 'stays off until it has an offer period'}`, period || !o.previewOnly)
 }
 // v2.12.1: the whitening card and the Teeth Whitening price sentence, with the real settings. The kit

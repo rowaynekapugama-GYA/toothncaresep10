@@ -53,10 +53,10 @@ const site = (process.env.NEXT_PUBLIC_SERVER_URL
 const live = site === LIVE && process.env.VERCEL_ENV !== 'preview'
 // Offers switched off in src/golive.config.ts: their tell-tale words must not reach a public page.
 // (Read with a pattern so this check needs no TypeScript; the dates are Sydney dates.)
-const OFFER_WORDS = { newPatient: ['$199'], seniors: ['5% seniors', 'seniors discount'], whitening: ['$750'], deposit: ['$50 deposit', '$50 booking deposit'], combining: ['Can I combine offers', 'treatment fees at this practice'], whiteningDiscount: ['discounted rate', 'half price'], whiteningKit: ['valued at $350'] }
+const OFFER_WORDS = { newPatient: ['$199'], seniors: ['5% seniors', 'seniors discount'], whitening: ['$750'], deposit: ['$50 deposit', '$50 booking deposit', 'Saturday appointment.'], combining: ['Can I combine offers', 'treatment fees at this practice'], whiteningDiscount: ['discounted rate', 'half price'], whiteningKit: ['valued at $350'] }
 const absent = []
 // v2.12.1: and the other way round, an offer that is switched on should really be on its pages
-const OFFER_PAGES = { newPatient: { '/offers': ['$199'], '/': ['$199'], '/new-patients': ['$199'] }, seniors: { '/offers': ['5% seniors'] }, whitening: { '/offers': ['$750'], '/teeth-whitening': ['$750'] }, whiteningKit: { '/offers': ['take-home whitening kit valued at $350 at no extra cost'], '/teeth-whitening': ['take-home whitening kit valued at $350 at no extra cost'] } }
+const OFFER_PAGES = { newPatient: { '/offers': ['$199'], '/': ['$199'], '/new-patients': ['$199'] }, seniors: { '/offers': ['5% seniors'] }, whitening: { '/offers': ['$750'], '/teeth-whitening': ['$750'] }, whiteningKit: { '/offers': ['take-home whitening kit valued at $350 at no extra cost'], '/teeth-whitening': ['take-home whitening kit valued at $350 at no extra cost'] }, deposit: { '/payment-options': ['A $50 deposit is required to book a Saturday appointment.'], '/faq': ['A $50 deposit is required to book a Saturday appointment.'] } }
 const present = []
 try {
   const cfg = readFileSync('src/golive.config.ts', 'utf8')

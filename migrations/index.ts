@@ -23,6 +23,7 @@ import * as migration_20261208_100000_offers_box_8dec from './20261208_100000_of
 import * as migration_20261208_110000_whitening_kit_on from './20261208_110000_whitening_kit_on';
 import * as migration_20261208_120000_team_slider_sources from './20261208_120000_team_slider_sources';
 import * as migration_20261209_100000_ahpra_qualifications from './20261209_100000_ahpra_qualifications';
+import * as migration_20261210_100000_saturday_deposit_zoe from './20261210_100000_saturday_deposit_zoe';
 
 export const migrations = [
   {
@@ -149,5 +150,10 @@ export const migrations = [
     up: migration_20261209_100000_ahpra_qualifications.up,
     down: migration_20261209_100000_ahpra_qualifications.down,
     name: '20261209_100000_ahpra_qualifications',
+  },
+  {
+    up: migration_20261210_100000_saturday_deposit_zoe.up,
+    down: migration_20261210_100000_saturday_deposit_zoe.down,
+    name: '20261210_100000_saturday_deposit_zoe',
   },
 ];

@@ -142,7 +142,7 @@
      "id": "intro-paragraph-1",
      "label": "Intro paragraph",
      "type": "richtext",
-     "value": "We believe you should be able to have treatment when you need it, not when you can afford it. Payment is due on the day of treatment, and there are more ways to manage it than most people expect."
+     "value": "We believe you should be able to have treatment when you need it, not when you can afford it. Payment is due on the day of treatment, and there are more ways to manage it than most people expect.<span class=\"offer offer-deposit\"> A $50 deposit is required to book a Saturday appointment.</span>"
     },
     {
      "id": "sub-heading-1",
