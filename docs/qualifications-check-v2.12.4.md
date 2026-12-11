@@ -75,3 +75,35 @@ nobody else shows them.
 To confirm with the practice: "PGDipClinDent" usually stands for a Postgraduate Diploma in Clinical
 Dentistry, while his bio (and his card and profile) say "a Postgraduate Diploma in Aesthetic and
 Restorative Dentistry". The bio sentence is unchanged until the practice confirms the diploma's full name.
+
+## v2.12.7 note (11 Dec 2026): names and the qualifications still missing
+
+Christine (10 Dec 2026, 10:53 PM): everyone keeps their short name as the heading (Dr Nish, Dr Nav,
+Dr Rav, Zoe, Dr Dimple), with the full name added "somehow"; for qualifications, "just use what's in old
+site". Rowayne's handover note (7:54 PM): check Nish's forwarded bios first, then the old site; flag gaps.
+
+**Full names**, shown at the start of the AHPRA line ("Dr Nisheeth Agrawal · AHPRA Reg. No. ...") on the
+Our Team card, the homepage slide and the profile, and as the Person `name` (with the short name as
+`alternateName`):
+
+| Heading | Full name shown | Source |
+| --- | --- | --- |
+| Dr Nish | Dr Nisheeth Agrawal | AHPRA register screenshot (9 Dec 2026) |
+| Dr Nav | Dr Navneet Karan | Christine, 10 Dec 2026 (the register has Dr Navneet Vishaal Karan) |
+| Dr Rav | Dr Ravneet Kaur Arora | AHPRA register screenshot (her page is still off); Christine to confirm she is happy with it |
+| Zoe | none added | Zoe keeps her name and details as they are (Christine, 10 Dec 2026); her certificate has Nuo Xu |
+| Dr Dimple | none added | **gap**: no verified full name ("Dr Dimple Sharma" is in Nish's bio of 20 Nov 2026, but she has no AHPRA number on file to check it against) |
+
+**Qualifications, by source:**
+
+| Person | Nish's bios (20 Nov 2026; no newer forward received) | Old site (`meet-our-teams.htm`, read 11 Dec 2026) | On the site |
+| --- | --- | --- | --- |
+| Dr Nish | none ("over 20 years of experience") | none ("a General Dentist with nearly 10 years' experience") | no degree: **gap** |
+| Dr Nav | CSU graduate, RACDS Fellowship, PG Diploma, ICOI Fellowship | bachelor's degree from Charles Sturt University, Orange; Fellow of the RACDS | as in v2.12.4 and v2.12.6 (post-nominals from Christine); diploma name to confirm |
+| Dr Rav | none ("practising in Australia for the past five years") | not on the old site | no degree: **gap** |
+| Zoe | Bachelor of Oral Health 2016, Bachelor of Oral Health Therapy 2019, Newcastle | the same | unchanged |
+| Dr Dimple | Bachelor of Dental Surgery, Master of Dental Surgery in Orthodontics | not on the old site | unchanged (v2.12.4); title now "Visiting Dentist" |
+
+Christine's "Dr Dimple" email (11:17 PM) mentions information from Dr Dimple's own clinic, but no
+attachment came through in the forward, so nothing was taken from it: no full name, AHPRA number or
+qualification. Nothing from another clinic's website is copied onto this site.

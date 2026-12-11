@@ -535,3 +535,18 @@ html:has(#mobileMenu.open) header{background:var(--menu-bg);-webkit-backdrop-fil
 .p-hero.has-img:has(.p-hero-bg img[src$="img-337715a311.webp"]),
 .p-hero.has-img:has(.p-hero-bg img[src$="img-8646e1c219.webp"]),
 .p-hero.has-img:has(.p-hero-bg img[src$="img-8431b5c0b7.webp"]){--photo-edge:.76}
+
+/* ============ v2.12.7: names, Dr Dimple visiting, and the before and after "coming soon" ============ */
+/* the full name at the start of the AHPRA line reads as a name, not in capitals */
+.ahpra-reg .ahpra-name{text-transform:none;letter-spacing:.02em;font-size:1.12em;color:var(--grey)}
+.ahpra-reg .ahpra-num{white-space:nowrap}
+@media(max-width:600px){.ahpra-reg .ahpra-name{display:block}.ahpra-reg .ahpra-sep{display:none}}
+/* Dr Dimple's visiting line, under her bio */
+.tcard-body .tcard-visit,.tm-copy .tm-visit{margin-top:10px;color:var(--grey)}
+/* Envision Your Smile: before and after photos coming soon (preview only, LOOK.beforeAfterComingSoon) */
+.ba-soon .ba-soon-card{position:relative;overflow:hidden;max-width:760px;margin:0 auto;text-align:center;padding:clamp(40px,6vw,64px) clamp(22px,5vw,56px);border:1px solid var(--border-bright);border-radius:22px;background:radial-gradient(70% 90% at 50% 0%,rgba(79,216,210,.10) 0%,rgba(79,216,210,0) 70%),rgba(255,255,255,.015)}
+.ba-soon .ba-soon-tooth{display:block;width:clamp(72px,10vw,96px);height:auto;margin:0 auto 18px;opacity:.85;filter:drop-shadow(0 0 18px rgba(79,216,210,.45))}
+.ba-soon .eyebrow{justify-content:center}
+.ba-soon h2{margin:14px auto 14px;max-width:20ch;font-size:clamp(26px,3.4vw,38px);font-weight:300;letter-spacing:-.01em}
+.ba-soon p{max-width:56ch;margin:0 auto;color:var(--grey)}
+[data-theme="light"] .ba-soon .ba-soon-card{background:rgba(15,156,147,.04)}

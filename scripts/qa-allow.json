@@ -258,5 +258,20 @@
     "rule": "specialist",
     "contains": "(they could read as specialist standing while",
     "note": "docs/qualifications-check-v2.12.4.md: why wording was held back."
+  },
+  {
+    "rule": "specialist",
+    "contains": "No dates, schedule or specialist title; the build stops",
+    "note": "v2.12.7: the guard and notes that keep a specialist title, schedule or dates off Dr Dimple's visiting line."
+  },
+  {
+    "rule": "specialist",
+    "contains": "no specialist title: the build stops if the line",
+    "note": "v2.12.7: the guard and notes that keep a specialist title, schedule or dates off Dr Dimple's visiting line."
+  },
+  {
+    "rule": "specialist",
+    "contains": "(/orthodontist|specialist|\\b(monthly",
+    "note": "v2.12.7: the guard and notes that keep a specialist title, schedule or dates off Dr Dimple's visiting line."
   }
 ]

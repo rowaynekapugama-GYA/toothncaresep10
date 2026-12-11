@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from 'react'
 import RawPart from '@/components/RawPart'
 import EnquiryScript from '@/components/EnquiryScript'
-import { LOOK, TOOTH_GLOW_SECTIONS } from '@/look.config'
+import { BEFORE_AFTER_COMING_SOON, LOOK, TOOTH_GLOW_SECTIONS } from '@/look.config'
 import StickyBar from '@/components/StickyBar'
 import MenuAssist from '@/components/MenuAssist'
 import { getChrome, isEmptySlot, type Page } from '@/lib/content'
@@ -12,6 +12,24 @@ import { OFFER_EXPIRY_SCRIPT, applyGoLiveScript, buildIsForLiveDomain, offerRepo
 
 /** v2.12.1: the tooth glow (src/look.config.ts) is on for this build. Approved 9 Dec 2026, on everywhere since v2.12.5. */
 const toothGlowOn = (): boolean => LOOK.toothGlow === true || (LOOK.toothGlow === 'preview' && !buildIsForLiveDomain())
+/** v2.12.7: the before and after "coming soon" section (src/look.config.ts), preview only for now. */
+const comingSoonOn = (): boolean => LOOK.beforeAfterComingSoon === true || (LOOK.beforeAfterComingSoon === 'preview' && !buildIsForLiveDomain())
+const escText = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+function ComingSoon(): ReactElement {
+  const c = BEFORE_AFTER_COMING_SOON
+  return (
+    <section className="pg ba-soon" id="before-after-coming-soon" aria-labelledby="ba-soon-title">
+      <div className="wrap">
+        <div className="ba-soon-card rv">
+          <img className="ba-soon-tooth" src="/images/tooth-glow.svg" alt="" aria-hidden="true" width="120" height="120" />
+          <span className="eyebrow" dangerouslySetInnerHTML={{ __html: escText(c.eyebrow) }} />
+          <h2 id="ba-soon-title" dangerouslySetInnerHTML={{ __html: escText(c.heading) }} />
+          <p dangerouslySetInnerHTML={{ __html: escText(c.text) }} />
+        </div>
+      </div>
+    </section>
+  )
+}
 
 function PageStyles({ slug, glow }: { slug: string; glow: boolean }): ReactElement {
   // the order matches the two inline style blocks the approved build shipped,
@@ -54,6 +72,10 @@ export default function PageBody({ page }: { page: Page }): ReactElement {
         continue
       }
       out.push(<RawPart key={section.key} part={section} tokens={tokens} />)
+      if (section.key === BEFORE_AFTER_COMING_SOON.afterSection && comingSoonOn()) {
+        const gallery = page.sections.find((s) => s.key === BEFORE_AFTER_COMING_SOON.gallerySection)
+        if (!gallery || isEmptySlot(gallery)) out.push(<ComingSoon key="ba-coming-soon" />)
+      }
       continue
     }
 

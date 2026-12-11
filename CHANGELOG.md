@@ -2,6 +2,45 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.12.7] - 2026-12-11
+
+Christine's emails of 10 Dec 2026 (10:53 PM "Names for dentists", 11:17 PM "Dr Dimple") and Rowayne's
+handover notes of 10 Dec 2026 (VA-1670). Update to the existing repository, on top of v2.12.6 (`933be17`),
+which this release includes if it was not pushed. For the preview: "Keep this on the preview for review."
+
+### Changed
+
+- **Names:** the headings keep the short names everyone knows (Dr Nish, Dr Nav, Dr Rav, Zoe, Dr Dimple).
+  The full name now starts the AHPRA line on the Our Team card, homepage slide and profile for Dr Nish
+  (Dr Nisheeth Agrawal), Dr Nav (Dr Navneet Karan) and Dr Rav (Dr Ravneet Kaur Arora, the register name):
+  "Dr Nisheeth Agrawal · AHPRA Reg. No. DEN0001323856" (`PRACTITIONERS.*.fullNameOnAhpraLine`). Their
+  Person structured data has the full name as `name` and the short name as `alternateName`. Zoe is
+  unchanged; Dr Dimple has no verified full name or number yet.
+- **Dr Dimple, visiting dentist:** her card says "Visiting Dentist", and her card and slide add "Dr Dimple
+  visits Tooth n Care regularly to see patients for orthodontic treatment. Please call us to check when
+  she's next in." (preview only until approved). No dates, schedule or specialist title; the build stops
+  if the line names one. `specialistOrthodontics` stays false.
+- **Before and after: "Coming soon"** on Envision Your Smile, where the Smile Gallery sits (the gallery
+  shows nothing while its photo slots are empty). A simple card with the tooth outline, no images. Preview
+  only (`LOOK.beforeAfterComingSoon: 'preview'`), and it hides itself once the gallery has photos.
+- **Saturday deposit:** "A $50 deposit is required at the time of booking for Saturday appointments." on
+  Fees & Payments and in the FAQ and its structured data. Still preview only (`OFFERS.deposit`).
+- **Dashboard:** migration `20261211_100000_names_deposit_wording` (the deposit wording and the
+  structured data names), only where unchanged since v2.12.6.
+
+### Checked, not changed
+
+- Qualifications: neither Nish's bios nor the old site give Dr Nish or Dr Rav a degree, so none is shown
+  (`docs/qualifications-check-v2.12.4.md`, v2.12.7 note). Dr Nav, Zoe and Dr Dimple unchanged.
+- The booking link: unchanged. The website takes no payments; the deposit has to be set in the
+  practice's booking system.
+- Seniors discount, whitening, the $249 offer, the tooth glow, banners and photos: unchanged.
+
+### Docs
+
+- `docs/recommendations-for-christine-2026-12-11.md` (for Rowayne).
+- `docs/COPY-LOG.md`, `docs/GO-LIVE.md`, `docs/qualifications-check-v2.12.4.md`.
+
 ## [2.12.6] - 2026-12-10
 
 SmileOX tasks of 10 Dec 2026: VA-1950 and VA-1949 (Nish via Christine, 12:48 PM: the new patient offer

@@ -1,3 +1,5 @@
+import { buildIsForLiveDomain } from '@/lib/golive'
+
 /**
  * Tooth n Care: the ONE place for practitioner role titles and AHPRA details.
  *
@@ -74,6 +76,12 @@ export type Practitioner = {
    * to it) on the website. Only for a page that is kept hidden until ready.
    */
   profilePage?: boolean
+  /**
+   * Optional (v2.12.7). true shows the full name (`name` above) at the start of the AHPRA line:
+   * "Dr Nisheeth Agrawal · AHPRA Reg. No. DEN0001323856". The headings keep the short name everyone
+   * knows (Christine, 10 Dec 2026). Only for a full name that has been verified.
+   */
+  fullNameOnAhpraLine?: boolean
 }
 
 // ---------------------------------------------------------------------------
@@ -107,6 +115,7 @@ export const ORAL_HEALTH_TEAM = {
 export const PRACTITIONERS = {
   nish: {
     name: 'Dr Nisheeth Agrawal',
+    fullNameOnAhpraLine: true, // v2.12.7: the AHPRA register name, beside his number
     roleTitle: null,
     ahpraNumber: 'DEN0001323856', // AHPRA public register, Dental Practitioner, General registration (Christine, 9 Dec 2026)
     ahpraDivision: '', // not shown on the register screenshot; left empty (expected: Dentist)
@@ -121,6 +130,8 @@ export const PRACTITIONERS = {
     // Christine, 10 Dec 2026, 6:40 PM ("Dr Nav"), exactly as supplied. The diploma's full name is to be
     // confirmed: the bio says "Postgraduate Diploma in Aesthetic and Restorative Dentistry".
     postNominals: 'BDSc (CSU), FRACDS (GDP), FICOI, PGDipClinDent',
+    // full name as Christine gives it (10 Dec 2026); the register has "Dr Navneet Vishaal Karan"
+    fullNameOnAhpraLine: true,
     roleTitle: null,
     ahpraNumber: 'DEN0002060557', // AHPRA public register, Dental Practitioner, General registration (Christine, 9 Dec 2026)
     ahpraDivision: '', // not shown on the register screenshot; left empty (expected: Dentist)
@@ -153,6 +164,7 @@ export const PRACTITIONERS = {
     name: 'Dr Ravneet Kaur Arora',
     shortName: 'Dr Rav',
     showFullName: false,
+    fullNameOnAhpraLine: true, // the AHPRA register name (v2.12.7); Christine to confirm she is happy with it
     roleTitle: null,
     ahpraNumber: 'DEN0002297808', // AHPRA public register, sent by Christine 16 Nov 2026; the same number again on 9 Dec 2026
     ahpraDivision: 'Dentist',
@@ -248,6 +260,16 @@ export const DR_DIMPLE = {
   // Dentist and no qualifications listed. It never calls her an orthodontist or a specialist.
   bio: 'Dr Dimple has a special interest in orthodontics, clear aligners and digital dentistry.',
   /**
+   * v2.12.7: Dr Dimple visits Tooth n Care for orthodontic patients rather than working there full
+   * time (Christine, 10 Dec 2026, 11:17 PM; Rowayne's note of 8:18 PM). true: her card says "Visiting
+   * Dentist" and the line below shows after her bio on her card and her slide. No dates, no schedule and
+   * no specialist title: the build stops if the line names one.
+   */
+  visiting: true,
+  visitingNote: "Dr Dimple visits Tooth n Care regularly to see patients for orthodontic treatment. Please call us to check when she's next in.",
+  /** false: the line above shows on the preview only, for the practice to approve; true: everywhere. */
+  visitingNoteApproved: false,
+  /**
    * Optional. Her qualifications, after the bio on her Our Team card (not on her homepage slide,
    * which stays short). Empty shows nothing. v2.12.4: in the words of Nish's bio of 20 Nov 2026
    * (Christine asked on 9 Dec 2026 whether the bios cover the qualifications; they do). Her title
@@ -299,9 +321,12 @@ const sentence = (t: string) => (t ? t.charAt(0).toUpperCase() + t.slice(1).toLo
 const withArticle = (t: string) => (t ? `${/^[aeiou]/i.test(t) ? 'an' : 'a'} ${lower(t)}` : t)
 const plural = (t: string) => (/s$/i.test(t) ? t : `${t}s`)
 
-/** The smallest piece of markup that shows a registration number. */
-export function ahpraHtml(num: string): string {
-  return num ? `<span class="ahpra-reg">AHPRA Reg. No. ${num}</span>` : ''
+/** The smallest piece of markup that shows a registration number (v2.12.7: with the full name, if set). */
+export function ahpraHtml(num: string, fullName = ''): string {
+  if (!num) return ''
+  if (!fullName) return `<span class="ahpra-reg">AHPRA Reg. No. ${num}</span>`
+  // on phones the name sits on its own line above the number (public/styles/mobile-fixes.css)
+  return `<span class="ahpra-reg"><span class="ahpra-name">${esc(fullName)}</span><span class="ahpra-sep"> &middot; </span><span class="ahpra-num">AHPRA Reg. No. ${num}</span></span>`
 }
 
 /** The {{site:...}} keys this file provides, for the dashboard's friendly names. */
@@ -316,7 +341,7 @@ export const TEAM_TOKEN_KEYS: string[] = [
   'dimpleCard',
   'dimpleSlide',
   'zoeSlideNum',
-  ...KEYS.flatMap((k) => [`${k}Role`, `${k}RoleLower`, `${k}RoleSentence`, `${k}RoleA`, `${k}Ahpra`, `${k}AhpraNumber`, `${k}AhpraDivision`, `${k}PostNominals`, `${k}PostNominalsText`]),
+  ...KEYS.flatMap((k) => [`${k}Role`, `${k}RoleLower`, `${k}RoleSentence`, `${k}RoleA`, `${k}Ahpra`, `${k}AhpraNumber`, `${k}AhpraDivision`, `${k}PostNominals`, `${k}PostNominalsText`, `${k}FullName`]),
 ]
 
 /** The values of the {{site:...}} placeholders. Throws (and stops the build) on a malformed entry. */
@@ -333,7 +358,9 @@ export function teamTokens(): Record<string, string> {
     out[`${k}RoleLower`] = lower(title)
     out[`${k}RoleSentence`] = sentence(title)
     out[`${k}RoleA`] = withArticle(title)
-    out[`${k}Ahpra`] = ahpraHtml(num)
+    if (typeof (p.fullNameOnAhpraLine ?? false) !== 'boolean') fail(`${k}.fullNameOnAhpraLine must be true or false`)
+    out[`${k}Ahpra`] = ahpraHtml(num, p.fullNameOnAhpraLine ? checkText(`${k}.name`, p.name) : '')
+    out[`${k}FullName`] = checkText(`${k}.name`, p.name)
     out[`${k}AhpraNumber`] = num
     out[`${k}AhpraDivision`] = p.ahpraDivision
     const pn = p.postNominals ? checkText(`${k}.postNominals`, p.postNominals) : ''
@@ -411,17 +438,27 @@ function dimpleTokens(t: Record<string, string>): Record<string, string> {
     fail('DR_DIMPLE.bio and DR_DIMPLE.qualifications may not say orthodontist or specialist while specialistOrthodontics is false')
   }
   const cardText = [bio, quals].filter(Boolean).join(' ')
-  const role = specialist ? 'Specialist Orthodontist' : 'Dentist'
+  if (typeof DR_DIMPLE.visiting !== 'boolean' || typeof DR_DIMPLE.visitingNoteApproved !== 'boolean') {
+    fail('DR_DIMPLE.visiting and DR_DIMPLE.visitingNoteApproved must be true or false')
+  }
+  const note = DR_DIMPLE.visitingNote ? esc(checkText('DR_DIMPLE.visitingNote', DR_DIMPLE.visitingNote)) : ''
+  if (/orthodontist|specialist|\b(monthly|every month|each month|weekly|fortnightly)\b|\d/i.test(note)) {
+    fail('DR_DIMPLE.visitingNote may not give a title, a schedule or dates')
+  }
+  // the visiting line shows on the preview until the practice approves its words, then everywhere
+  const showNote = DR_DIMPLE.visiting && note && (DR_DIMPLE.visitingNoteApproved || !buildIsForLiveDomain())
+  const notePara = (cls: string) => (showNote ? `<p class="${cls}">${note}</p>` : '')
+  const role = specialist ? 'Specialist Orthodontist' : DR_DIMPLE.visiting ? 'Visiting Dentist' : 'Dentist'
   // the cards name the role, as the other dentists' cards do; the homepage slides give the name only
   const alt = `${name}, ${role.toLowerCase()} at Tooth n Care`
   const ahpra = t.dimpleAhpra ?? ''
   const img = `<img src="${esc(photo || PLACEHOLDER)}" alt="${alt}" width="800" height="600" loading="lazy">`
   out.dimpleCard = `<div class="tcard rv"><div class="tcard-photo tcard-ph${photo ? ' no-tint' : ''}">`
     + (photo ? '' : '<span class="tcard-fallback" aria-hidden="true">D</span>')
-    + `${img}</div><div class="tcard-body"><span class="tcard-role">${role}</span><h3>${name}</h3>${ahpra}${cardText ? `<p>${cardText}</p>` : ''}</div></div>`
+    + `${img}</div><div class="tcard-body"><span class="tcard-role">${role}</span><h3>${name}</h3>${ahpra}${cardText ? `<p>${cardText}</p>` : ''}${notePara('tcard-visit')}</div></div>`
   out.dimpleSlide = `<div class="tm-slide"><div class="tm-photo"><img src="${esc(photo || PLACEHOLDER)}" alt="${name}" loading="lazy">`
     + (photo ? '' : '<span class="tm-fallback"><b>D</b></span>')
-    + `</div><div class="tm-copy"><span class="tm-num">04/</span><span class="tm-role">Say hello to</span><h3 class="tm-name">${name}</h3>${ahpra}${bio ? `<p class="tm-bio">${bio}</p>` : ''}`
+    + `</div><div class="tm-copy"><span class="tm-num">04/</span><span class="tm-role">Say hello to</span><h3 class="tm-name">${name}</h3>${ahpra}${bio ? `<p class="tm-bio">${bio}</p>` : ''}${notePara('tm-bio tm-visit')}`
     + '<div class="tm-btns"><a class="btn btn-primary" href="/our-team">Meet the team <span class="btn-arrow">&rarr;</span></a></div></div></div>'
   return out
 }

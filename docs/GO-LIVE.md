@@ -611,6 +611,30 @@ Details: `docs/qualifications-check-v2.12.4.md`.
       appointments. The wording on the preview still needs her OK before it goes live (below).
 - [x] Zoe keeps her name and details as they are (Christine, 10 Dec 2026).
 
+### Names, Dr Dimple, before and after, Saturday deposit (v2.12.7, 11 Dec 2026)
+
+- [x] Short names as headings everywhere (Dr Nish, Dr Nav, Dr Rav, Zoe, Dr Dimple); full names beside the
+      AHPRA numbers for Dr Nish, Dr Nav and Dr Rav, and in their Person structured data.
+- [ ] **Dr Rav:** is she happy with "Dr Ravneet Kaur Arora" (the AHPRA register name)?
+- [ ] **Dr Dimple:** her AHPRA number and her full name as registered, and her registration type. Christine's
+      "Dr Dimple" email (10 Dec 2026, 11:17 PM) had no attachment in the forward. When the number arrives,
+      **check it on the AHPRA register** before it goes on.
+- [ ] **Approve Dr Dimple's visiting line:** "Dr Dimple visits Tooth n Care regularly to see patients for
+      orthodontic treatment. Please call us to check when she's next in." Preview only until then
+      (`DR_DIMPLE.visitingNoteApproved`). Her title "Visiting Dentist" is on everywhere.
+- [ ] **Dr Nish's and Dr Rav's degrees** (degree, university and year): neither Nish's bios nor the old site
+      give one.
+- [ ] **Approve the "Coming soon" before and after wording** on Envision Your Smile (preview only,
+      `LOOK.beforeAfterComingSoon`). Real photos later need each patient's written consent and must be
+      unaltered.
+- [ ] **Approve the deposit wording:** "A $50 deposit is required at the time of booking for Saturday
+      appointments." (preview only, `OFFERS.deposit`).
+- [ ] **Deposit in the booking system:** Book Online goes to the practice's Dental Hub booking page
+      (`apac.dentalhub.online`, which now redirects to `booking.au.hsone.app`). Nothing on the website takes
+      payment, and the booking page could not be checked from here. The clinic needs to set the Saturday
+      deposit in their booking system. The booking link and flow are unchanged.
+- [x] Seniors discount and whitening offer unchanged (no new details from the practice).
+
 ### Still needed from the practice
 
 1. **Dr Rav:** her qualifications (degree, university, year). Her profile page stays
@@ -618,8 +642,8 @@ Details: `docs/qualifications-check-v2.12.4.md`.
 2. **Dr Nish:** his degree, university and year. (Dr Nav's, Zoe's and Dr Dimple's
    qualifications are on the site since v2.12.4, in the words of Nish's bios:
    `docs/qualifications-check-v2.12.4.md`.)
-3. **Dr Dimple:** her AHPRA registration number, and whether she holds specialist
-   registration in Orthodontics or general registration only. An empty number shows
+3. **Dr Dimple:** her AHPRA registration number and registered full name, and whether
+   she holds specialist registration in Orthodontics or general registration only. An empty number shows
    nothing. Dr Nish's, Dr Nav's, Dr Rav's and Zoe's are on the site (v2.12.4,
    v2.12.5); check Zoe's on the register before launch.
 4. **Names** as each person would like them shown (Christine is asking; see the list

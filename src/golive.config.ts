@@ -96,6 +96,9 @@ export const OFFERS = {
    * practice to approve, so it shows on the preview only; once approved, set ongoing: true to put it on
    * www.toothncare.com.au. Not said, because not confirmed: whether it is refundable, how it is paid,
    * or whether it comes off the bill.
+   * v2.12.7: "A $50 deposit is required at the time of booking for Saturday appointments." (Christine,
+   * 10 Dec 2026, 10:53 PM: mandatory at the time of booking). The website cannot take the deposit: the
+   * practice's booking system (Book Online) has to. Still preview only until the practice approves.
    */
   deposit: { label: '$50 deposit for Saturday appointments (wording to approve)', ongoing: false, start: '', end: '', previewOnly: true, term: true },
   /** What the seniors discount applies to, and the FAQ "Can I combine offers?". */

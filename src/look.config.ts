@@ -17,8 +17,30 @@
  *   It sits behind the text, never over it, and the text keeps a contrast ratio of
  *   4.5:1 or better at 1440, 1024 and 390 px wide (checked in v2.12.1).
  */
-export const LOOK: { toothGlow: boolean | 'preview' } = {
+export const LOOK: { toothGlow: boolean | 'preview'; beforeAfterComingSoon: boolean | 'preview' } = {
   toothGlow: true,
+  /**
+   * v2.12.7: a "Before and after photos: coming soon" section on Envision Your Smile, where the Smile
+   * Gallery sits (the gallery itself shows nothing until real photos are added, as every one of its
+   * photo slots is empty). Christine, 10 Dec 2026, and Rowayne's note of 7:54 PM: a simple placeholder,
+   * no patient or stock images, for review on the preview.
+   *     false      nowhere
+   *     'preview'  on the staging preview only; a build for www.toothncare.com.au leaves it out (now)
+   *     true       on the live website too, once the practice approves the words
+   * It also hides itself once the gallery has any photo, so the two never show together.
+   */
+  beforeAfterComingSoon: 'preview',
+}
+
+/** v2.12.7: the Coming soon section's place and words (for approval; no outcome claims). */
+export const BEFORE_AFTER_COMING_SOON = {
+  /** It goes after this section ... */
+  afterSection: 'envision-your-smile-03-seeing-it-first',
+  /** ... while this gallery section has no photos. */
+  gallerySection: 'envision-your-smile-04-gallery',
+  eyebrow: 'Smile Gallery',
+  heading: 'Before and after photos: coming soon',
+  text: 'We\u2019re putting together before and after photos from our own patients, shared with their permission. Check back soon, or ask us about what\u2019s possible for your smile at your next visit.',
 }
 
 /** The sections that get the glow, by section key, and what each one is. */
