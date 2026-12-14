@@ -552,6 +552,44 @@ Redirects are GYA only) or was run once for both.
 | Enquiry recipients | reception and rowayne@gyaclients.com only; a placeholder or made-up SmileOX address in any setting is skipped |
 | Em dashes in the repository | 0 |
 
+## 19a. Version 2.12.10: the final pre go-live audit, run on 14 December 2026
+
+How it was run: local production builds (`next start`) of v2.12.9, once as the staging preview and once
+as the live domain, driven in headless Chromium (Playwright). The dashboard ran against a new local
+Postgres 16 database set up the real way (all migrations, first login with `ALLOW_FIRST_USER=true`, both
+Import buttons, one Admin and one Editor with `@example.com` addresses). SMTP2GO was a local stand-in
+that records what would be sent. No staging or production database was touched, nobody signed in to
+staging, and no email was sent. Staging was read with GET requests only. The fixes were then checked
+again on v2.12.10 builds. Full report: `tooth-n-care/pre-golive-full-audit-v2.12.10-2026-12-14.md` in
+the GYA project.
+
+| Area | Check | Result |
+| --- | --- | --- |
+| Pages | 58 pages (55 in the sitemap, Privacy Policy, Terms, the 404 page) at 1440 and 390, both builds | all 200 (404 page 404), no sideways scroll, no broken picture, no console error, one H1 each |
+| Pages | every page at 601, 700, 768, 820 and 1024; twelve key pages at 1920, 1366, 1280 and 360 | v2.12.9: the Opening hours box cut off on the suburb pages and Areas We Serve. v2.12.10: clean, 454 page and width pairs |
+| Pages | placeholder text, em dashes, "$199" | none |
+| Header | three dropdowns open on hover and on keyboard focus, close on leave and Escape; sticky header | pass |
+| Phone | menu opens, all three panels and five service groups open, scrolls to the last item, closes; Call and Book bar stays put | pass |
+| Homepage | team slider: arrows, dots, swipe | pass |
+| Homepage | search for "implants" and "whitening" | v2.12.9: results led to the 404 page. v2.12.10: each result opens its page (37 results checked) |
+| FAQ | 132 accordions open; category links; Back to top | pass |
+| Links | 9,257 links on 58 pages: one phone number, one email address, one booking link, one directions address; 57 internal addresses | all 200 directly, no missing anchor |
+| Form | labels, required fields, consent and privacy wording, hidden honeypot; validation messages; send through the stand-in | pass; recipients `reception@toothncare.com.au` and `rowayne@gyaclients.com`, from `website@toothncare.com.au`. v2.12.9: an empty form sent within three seconds showed "Thank you"; fixed |
+| Compliance | banned words, "free", testimonials, titles a practitioner may not use, risks lines, prices, practice details, AHPRA numbers | no banned claim; $249 on 22 pages and no $199; four AHPRA numbers exactly as supplied; Dr Dimple "Visiting Dentist" only |
+| Preview-only | "coming soon" panel, Saturday deposit wording, Dr Dimple's visiting line | shown on the preview build, absent from the live-domain build |
+| SEO | titles, descriptions, canonicals, robots, Open Graph, JSON-LD on every page | no duplicates; every canonical and og:url on `https://www.toothncare.com.au`; no noindex on the live-domain build; 4 titles over 60 and 15 descriptions over 160 characters (left as written) |
+| SEO | 770 old addresses | 1 same address, 769 one redirect, 0 chains, 0 not found, on both builds |
+| SEO | Lighthouse, phone: home, Our Team, Dental Implants, Contact | performance 87, 90, 93, 86; accessibility 95; practices 96; SEO 100 |
+| Dashboard | new database: 30 migrations, first login, Import content (154 items), Import pictures (111) | v2.12.9: migration `20261111_110000` stopped on an empty database; fixed. 59 pages + 5 shared parts, 129 redirects, 16 team |
+| Dashboard | pull after Import; `npm run qa:editor`; build from the database against build from the files | pull is the repository byte for byte; 59 of 59; 58 pages, sitemap and robots.txt identical |
+| Dashboard | page editor on nine pages: tabs, photos list (with the v2.12.8 and v2.12.9 photos), desktop and 390 px preview | pass |
+| Dashboard | round trip: edit words, replace a photo, save, publish, put back; move a section and put it back | pass; "Publishing is not set up yet" until the deploy hook is added |
+| Dashboard | Editor locks: address, delete a page, redirects, users, own role, recipients, tracking IDs, hide the site, /cms | all refused or ignored |
+| Dashboard | Media Library: 6.5 MB phone photo, search, description, replacement, delete, HEIC message | stored as 2400 x 1800 WebP (0.8 MB); pass |
+| Dashboard | blog post published, then a build from the database | /blog and the post answer 200, both in the sitemap, Blog link appears |
+| Dashboard | Enquiries list, followed up, CSV; nine screens at 390 px | pass |
+| Dependencies | `npm audit` | 0 critical, 2 high (dompurify and ws, inside Payload's /cms screens only) |
+
 ## 20. What could not be tested here
 
 | What | Why | What to do |

@@ -113,7 +113,7 @@ function ImportPanel({ empty }: { empty: boolean }) {
   return (
     <div className="panel">
       <h2>Import (GYA only)</h2>
-      <p className="help">Loads the website from the repository into the dashboard: the pages, header and footer, team, redirects, practice details and SEO defaults, then the 42 photographs into the Media Library. Safe to run again: anything already in the dashboard is kept. Reset puts every page back to how the repository has it.</p>
+      <p className="help">Loads the website from the repository into the dashboard: the pages, header and footer, team, redirects, practice details and SEO defaults, then the website's photographs into the Media Library. Safe to run again: anything already in the dashboard is kept. Reset puts every page back to how the repository has it.</p>
       <ImportButtons empty={empty} />
     </div>
   )

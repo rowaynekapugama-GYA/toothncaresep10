@@ -1,4 +1,4 @@
-import type { MigrateUpArgs, MigrateDownArgs } from '@payloadcms/db-postgres'
+import { sql, type MigrateUpArgs, type MigrateDownArgs } from '@payloadcms/db-postgres'
 import { RELEASE_2_7_0 } from '../src/sitekit/data/release-2-7-0'
 import { partToSectionDoc, sectionDocToPart, type SectionDoc } from '../src/sitekit/sync'
 import type { Part } from '../src/lib/parts'
@@ -71,7 +71,25 @@ async function swapSections(payload: Payload, req: Req, from: 'old' | 'new', to:
   }
 }
 
-export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
+/** The support team redirects go to the support team section on Our Team. */
+async function retargetRedirects(payload: Payload, req: Req): Promise<void> {
+  for (const r of data.redirects) {
+    const found = await payload.find({ collection: 'redirects', where: { from: { equals: r.from } }, limit: 1, depth: 0, req, overrideAccess: true })
+    const doc = found.docs[0] as unknown as { id: number | string; to: string } | undefined
+    if (doc && doc.to === r.old) await payload.update({ collection: 'redirects', id: doc.id, data: { to: r.new } as never, req, overrideAccess: true })
+  }
+}
+
+export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
+  // v2.12.10: on a brand new database there is nothing to change yet (Import website content brings the
+  // current pages, team and redirects). Without this, a new database could not be set up at all: the Team
+  // list below is read with today's columns, two of which a later migration adds.
+  const pages = (await db.execute(sql`SELECT count(*)::int AS "n" FROM "pages"`)) as unknown as { rows?: { n: number }[] }
+  if (!Number(pages.rows?.[0]?.n ?? 0)) {
+    await retargetRedirects(payload, req)
+    payload.logger.info('v2.7.0: a new, empty database. Nothing to do beyond the redirects.')
+    return
+  }
   const skipped: string[] = []
   await swapSections(payload, req, 'old', 'new', skipped)
 
@@ -101,11 +119,7 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
     added++
   }
 
-  for (const r of data.redirects) {
-    const found = await payload.find({ collection: 'redirects', where: { from: { equals: r.from } }, limit: 1, depth: 0, req, overrideAccess: true })
-    const doc = found.docs[0] as unknown as { id: number | string; to: string } | undefined
-    if (doc && doc.to === r.old) await payload.update({ collection: 'redirects', id: doc.id, data: { to: r.new } as never, req, overrideAccess: true })
-  }
+  await retargetRedirects(payload, req)
 
   payload.logger.info(`v2.7.0: Dr Rav and the support team added in the dashboard (${added} Team list entries).`)
   if (skipped.length) payload.logger.warn(`v2.7.0: changed in the dashboard, so left as it is: ${skipped.join('; ')}`)

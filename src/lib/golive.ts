@@ -231,7 +231,25 @@ const searchNewPatient = () => {
   return `{"u": "offers.html", "t": "New Patient Offer", "d": "${p.text} or no-gap first visit for new patients.", "k": "offer offers deal ${p.number} no gap new patient special"}`
 }
 
+/**
+ * v2.12.10: the home page's site search list was written for the first, static
+ * version of the site and names its pages as files ("dental-implants.html").
+ * Those addresses do not exist on this site, so every search result ended on the
+ * 404 page. Each entry now points at the page's own address ("/dental-implants").
+ * Done here, as the page is written, so it holds whether the page comes from the
+ * repository or from the dashboard.
+ */
+const SEARCH_FILE_ADDRESS = /("u":\s*")\/?([a-z0-9-]+)\.html?((?:#[A-Za-z0-9_-]*)?")/g
+export function cleanSearchAddresses(js: string): string {
+  if (!js || js.indexOf('.htm') < 0) return js
+  return js.replace(SEARCH_FILE_ADDRESS, (_m, a: string, name: string, z: string) => `${a}/${name === 'index' ? '' : name}${z}`)
+}
+
 export function applyGoLiveScript(js: string, today = todayInSydney()): string {
+  return cleanSearchAddresses(offerSearchEntry(js, today))
+}
+
+function offerSearchEntry(js: string, today: string): string {
   if (js && js.indexOf('{{site:newPatientPrice') >= 0) {
     const p = newPatientPrice()
     js = js.replace(/\{\{site:newPatientPriceNumber\}\}/g, p.number).replace(/\{\{site:newPatientPrice\}\}/g, p.text)

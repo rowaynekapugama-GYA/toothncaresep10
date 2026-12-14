@@ -50,7 +50,10 @@ export async function POST() {
     }
     const existing = await payload.find({
       collection: 'media',
-      where: { filename: { equals: filename } },
+      // v2.12.10: uploads are stored as WebP, so a JPG or PNG from the repository
+      // is in the library under its .webp name. Looking for both stops the share
+      // picture being copied in again each time Import pictures is pressed.
+      where: { filename: { in: [...new Set([filename, filename.replace(/\.[a-z0-9]+$/i, '.webp')])] } },
       limit: 1,
       depth: 0,
     })

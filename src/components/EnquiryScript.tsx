@@ -39,6 +39,25 @@ const SCRIPT = `
     data.consent = form.querySelector('[name="consent"]').checked;
     data.sourcePage = window.location.pathname;
 
+    // v2.12.10: the same checks the server makes, made here first, so a form sent
+    // empty or half filled always gets its messages and never a thank you.
+    var val = function (k) { return String(data[k] || '').trim(); };
+    var found = {};
+    if (val('name').length < 2) found.name = 'Please tell us your name.';
+    if (!val('email') && !val('phone')) found.email = 'Please leave either an email address or a phone number.';
+    else if (val('email') && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(val('email'))) found.email = 'That email address does not look right.';
+    if (val('phone') && val('phone').replace(/\\D/g, '').length < 8) found.phone = 'That phone number looks too short.';
+    if (val('message').length < 5) found.message = 'Please tell us a little about what you need.';
+    if (!data.consent) found.consent = 'Please tick the box so we know we can contact you.';
+    var keys = Object.keys(found);
+    if (keys.length) {
+      keys.forEach(function (key) { showError(key, found[key]); });
+      say('Please check the highlighted fields and try again.', 'bad');
+      var first = form.querySelector('[name="' + keys[0] + '"]');
+      if (first && first.focus) first.focus();
+      return;
+    }
+
     button.setAttribute('aria-busy', 'true');
     button.disabled = true;
     var label = button.textContent;

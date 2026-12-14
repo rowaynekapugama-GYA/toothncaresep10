@@ -33,7 +33,23 @@ export async function proxy(req: NextRequest) {
   }
   if (KNOWN.has(pathname)) return NextResponse.next()
   if (RESERVED.some((p) => pathname === p || pathname.startsWith(p + '/'))) return NextResponse.next()
-  if (/\.[a-z0-9]+$/i.test(pathname)) return NextResponse.next()
+
+  // v2.12.10: a page asked for as a file ("/dental-implants.html", "/index.htm")
+  // goes to the page itself in one step. Any other address that ends like a page
+  // file (.html, .htm, .php, .asp, .aspx) gets the practice's own 404 page below,
+  // not a blank one. Old addresses with their own redirect are answered before
+  // this runs (next.config.mjs), so nothing changes for them.
+  const asFile = /^(.*)\.html?$/i.exec(pathname)
+  if (asFile) {
+    const clean = asFile[1].replace(/\/index$/i, '') || '/'
+    if (KNOWN.has(clean)) {
+      const to = req.nextUrl.clone()
+      to.pathname = clean
+      return NextResponse.redirect(to, 308)
+    }
+  } else if (/\.[a-z0-9]+$/i.test(pathname) && !/\.(php|aspx?)$/i.test(pathname)) {
+    return NextResponse.next()
+  }
 
   // Fail open. The 404 page itself, our own fetch of it, and a missing or
   // empty list of known pages all go straight through. Next then renders the

@@ -671,6 +671,74 @@ again and hold nothing new.
 - [ ] After the push: dashboard > Media Library > **Import pictures into the Media Library**.
 - [ ] **Final approval from the clinic (Nish)**, before Friday 18 December 2026. Nothing goes live until then.
 
+### Final audit before the domain switch (v2.12.10, 14 Dec 2026)
+
+Every page of v2.12.9 was checked on a local production build, both as the staging preview and as the
+live domain: 58 pages (the 55 in the sitemap, Privacy Policy, Terms and the 404 page) at 1440 and 390 px,
+the twelve key pages at 1920, 1366, 1280, 1024, 768 and 360 as well, and every page again at 601, 700,
+768 and 820. The dashboard was set up from nothing on a new local database (first login, both Import
+buttons, an Admin and an Editor). No staging or production database was touched and no email was sent.
+The full report is in the GYA project: `tooth-n-care/pre-golive-full-audit-v2.12.10-2026-12-14.md`.
+
+Fixed in v2.12.10 (see CHANGELOG.md):
+
+- [x] **Blocker:** homepage search results led to the 404 page.
+- [x] Addresses ending in .html, .htm, .php and so on: the page, or the practice's own 404 page.
+- [x] Suburb pages and Areas We Serve: the Opening hours box cut off on tablets and small laptops.
+- [x] Enquiry form: an empty form sent straight away showed "Thank you".
+- [x] A brand new database could not be set up (one migration stopped).
+- [x] Import pictures added another copy of the share picture each time.
+- [x] The practice's "Dentist" structured data names the website and a picture on every page.
+- [x] `/version.txt` says which release and commit a deployment was built from.
+
+For Rowayne, before the switch:
+
+- [ ] Run `bash scripts/audit/check-staging.sh` after the push (read only). Expect "RESULT: PASS", release
+      2.12.10 and the pushed commit.
+- [ ] Run `scripts/audit/neon-row-counts.sql` in the Neon console (SELECT only) and compare with the
+      numbers at the top of that file.
+- [ ] **SmileOX intake address:** the form emails `reception@toothncare.com.au` and `rowayne@gyaclients.com`
+      only. If the practice's SmileOX intake address should get enquiries too, add it in Site Settings >
+      Who receives enquiries (or `MAIL_TO`). A made-up or placeholder address is never emailed.
+- [ ] **SMTP2GO:** `toothncare.com.au` verified as a sender domain, `SMTP2GO_API_KEY` and `MAIL_FROM`
+      (`website@toothncare.com.au`) set in Vercel, then one real test enquiry on staging: it should arrive
+      at both inboxes and show as "Emailed" under Enquiries.
+- [ ] **`PUBLISH_HOOK_URL`:** a Vercel deploy hook on `main`, added as an environment variable. Until then
+      "Publish website" answers "Publishing is not set up yet" and dashboard edits stay in the dashboard.
+- [ ] **DNS login** for Webpulse from Nish, and the TTLs lowered the day before.
+- [ ] **Share image:** still the sparkle close-up of the sign. Say if the corner photo should replace it.
+- [ ] Click once on staging: Book Online (`apac.dentalhub.online`, which passes on to
+      `booking.au.hsone.app`: check it opens Tooth n Care's own booking page), Get Directions, Facebook, Instagram and X. The SuperCare page linked from Fees & Payments is titled
+      "Tooth N Care Sydney" on their side: worth a word with SuperCare.
+- [ ] After the switch: `NEXT_PUBLIC_SERVER_URL=https://www.toothncare.com.au` and redeploy; run
+      `bash scripts/audit/check-staging.sh https://www.toothncare.com.au` (nothing may say noindex); sign
+      in at www.toothncare.com.au/admin; Publish website; one test enquiry; Search Console Domain property
+      and submit `https://www.toothncare.com.au/sitemap.xml`; practice logins; the rest of section 8.
+
+Looked at and left as they are (not blockers):
+
+- **Titles over 60 characters:** /nervous-patients (77), /faq (65), /envision-your-smile (64),
+  /veneers-and-laminates (61). **Descriptions over 160:** 15 pages, the longest /areas-we-serve (200).
+  Google shortens them; the wording is the SEO team's. The dashboard's SEO screen lists them under
+  "Worth a look".
+- **Wording to keep an eye on (approved copy, not changed):** "easy and stress-free" (menu, New Patients
+  Welcome), "better outcomes for you" (menu, Our Technology), "A few shades brighter, safely" and "a
+  modest, safe improvement" (Teeth Whitening), "Done well it is transformative" (Veneers), "Is CDBS
+  really free?" (FAQ). None is a banned word; say if the practice would rather soften any of them.
+- **Photos shown larger than they are on big screens:** the suburb banner (`img-3eb5e2ff15.webp`, 1086 px
+  wide), Preventative and General Dentistry banners (1000 px wide), and at 1920 px the Fees & Payments
+  and FAQ banners. They sit under a shade and look acceptable; sharper originals would be better.
+- **Speed (Lighthouse, phone, local build):** performance 86 to 93, accessibility 95, practices 96,
+  SEO 100. The largest item is the first picture or heading appearing at 2.8 to 3.9 seconds on a slow
+  phone connection (five style sheets and Google Fonts load first).
+- **`npm audit`:** 2 high, both inside Payload's own /cms screens (dompurify in its code editor, ws), not
+  on the public site. Update them with the Next.js security upgrade after go-live.
+- **Small things in the dashboard:** the enquiries download shows times in UTC (the screen shows Sydney
+  time); on a phone the Enquiries table scrolls sideways inside its box.
+- **Small things on the site:** the dots under the homepage team slider are small to tap on a phone (the
+  arrows and swiping work); the phone menu button keeps the label "Open menu" while the menu is open;
+  "Back to top" exists on the FAQ page only.
+
 ### Still needed from the practice
 
 1. **Dr Rav:** her qualifications (degree, university, year). Her profile page stays
@@ -693,8 +761,14 @@ again and hold nothing new.
 7a. **Dr Nav's diploma:** its full name (PGDipClinDent in his post-nominals; "Postgraduate
    Diploma in Aesthetic and Restorative Dentistry" in his bio).
 8. **Launch:** when they would like to go live, and who at the practice needs a
-   dashboard login.
-9. **Before and after photos** to replace the placeholders.
+   dashboard login (names and email addresses).
+9. **Before and after photos** to replace the placeholders (after launch is fine: until
+   then the "coming soon" panel shows on the preview only).
+10. **Approval of two preview-only items:** the "Before and after photos: coming soon" panel on
+    Envision Your Smile, and Dr Dimple's line ("Dr Dimple visits Tooth n Care regularly to see patients
+    for orthodontic treatment. Please call us to check when she's next in."). Both show on the staging
+    preview and are hidden on the live domain until approved.
+11. **Nish's final approval** of the whole site. The team breaks on Friday 18 December 2026.
 
 ## 8. After the switch
 

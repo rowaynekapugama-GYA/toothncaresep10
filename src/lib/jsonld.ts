@@ -1,5 +1,6 @@
 import { siteUrl } from '@/lib/urls'
 import { applyGoLiveText, offerState } from '@/lib/golive'
+import { DEFAULTS } from '@/site.config'
 
 /** Keys whose values are URLs and therefore have to be absolute. */
 const URL_KEYS = new Set([
@@ -52,6 +53,37 @@ function walk(node: unknown, key?: string): unknown {
   return node
 }
 
+/** The picture Google is shown for the practice: the site's share picture. */
+const PRACTICE_IMAGE = DEFAULTS.ogImage
+
+/**
+ * v2.12.10: the practice's own entry (a top-level "Dentist") names the website,
+ * a picture and a stable id on every page. Most pages carried the name, address,
+ * phone and hours but no "url" or "image", which Google asks for on a local
+ * business. Nothing is replaced: a value the page already has is kept.
+ */
+function withPracticeLinks(node: unknown): unknown {
+  const one = (n: unknown): unknown => {
+    if (!n || typeof n !== 'object' || Array.isArray(n)) return n
+    const o = n as Record<string, unknown>
+    const type = o['@type']
+    if (!(type === 'Dentist' || (Array.isArray(type) && type.includes('Dentist')))) return n
+    const site = siteUrl()
+    return {
+      ...o,
+      '@id': o['@id'] ?? `${site}/#dentist`,
+      url: o.url ?? site,
+      image: o.image ?? site + PRACTICE_IMAGE,
+    }
+  }
+  if (Array.isArray(node)) return node.map(one)
+  if (node && typeof node === 'object' && Array.isArray((node as Record<string, unknown>)['@graph'])) {
+    const g = node as Record<string, unknown>
+    return { ...g, '@graph': (g['@graph'] as unknown[]).map(one) }
+  }
+  return one(node)
+}
+
 /**
  * Point every URL in a structured data block at the live site and make the
  * relative ones absolute. Unparseable blocks are passed through untouched so a
@@ -59,7 +91,7 @@ function walk(node: unknown, key?: string): unknown {
  */
 export function rewriteJsonLd(block: string): string {
   try {
-    return JSON.stringify(walk(JSON.parse(block)))
+    return JSON.stringify(withPracticeLinks(walk(JSON.parse(block))))
   } catch {
     return block.replace(STAGING, siteUrl())
   }

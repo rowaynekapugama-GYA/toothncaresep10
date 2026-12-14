@@ -2,6 +2,64 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.12.10] - 2026-12-14
+
+The fixes from the final pre go-live audit of 14 Dec 2026 (every page at every width, every button and
+link, SEO for the live domain, and the dashboard on a brand new database). One blocker and five smaller
+faults, all in code, styles or structured data: no wording, offer, price or practitioner detail is
+changed, and there is no content update to run. Update to the existing repository, on top of v2.12.9
+(`83aa80b`).
+
+### Fixed
+
+- **Homepage search ("What brings you to us today?"): every result led to the 404 page.** The search list
+  named its pages as files (`dental-implants.html`), a leftover from the first, static version of the
+  site. Each result now goes to the page itself (`/dental-implants`). Fixed where the page is written
+  (`src/lib/golive.ts`), so it holds whether the homepage comes from the repository or the dashboard.
+  `npm run qa:golive` now fails if any search result is not a real page.
+- **Addresses ending in .html or .htm:** a page asked for as a file (`/dental-implants.html`,
+  `/index.html`) now goes to the page in one step (308). Any other address ending like a page file
+  (.html, .htm, .php, .asp, .aspx) gets the practice's own 404 page; before, it got a blank white page.
+  The 770 old addresses are untouched (their own redirects are answered first): 0 chains, 0 not found.
+- **Suburb pages and Areas We Serve on tablets and small laptops:** the "Opening hours" box beside "The
+  practice" ran off the right edge of the screen and was cut off, from 601 to about 800 px wide on every
+  suburb page and up to 1100 px on Lorn and Bolwarra. Tablets (601 to 900 px) now show the two boxes one
+  above the other, as phones do; from 901 to 1100 px they share the width and the long lines wrap.
+  Phones and wider screens are unchanged (`public/styles/mobile-fixes.css`).
+- **Enquiry form:** a form sent empty or half filled within three seconds of the page opening showed
+  "Thank you" and sent nothing (the quiet spam trap answered before the form was checked). The form now
+  makes the same checks in the browser first and shows its messages; the spam trap is unchanged.
+- **Dashboard, a brand new database:** `payload migrate` stopped at `20261111_110000_team_roster_and_headings`
+  on an empty database ("column photo_path does not exist"), so a first build against a new Neon branch
+  would fail. On an empty database that step now only adds its two redirects and moves on. Nothing changes
+  for a database that has already run it (staging and production).
+- **Dashboard, Import pictures:** each press added another copy of the share picture
+  (`img-b0fc5965f7.jpg` is stored as WebP, so it was never recognised as already there). It is now
+  recognised. Copies already in a Media Library are harmless and can be deleted there.
+
+### Added
+
+- **`/version.txt`:** the release and the commit the deployment was built from, in plain text, so staging
+  or the live site can be compared with the repository without signing in. Not indexed.
+- **Structured data:** the practice's own "Dentist" entry now names the website, a picture and a stable
+  id on every page (47 pages carried the name, address, phone and hours but no `url` or `image`).
+- **`scripts/audit/check-staging.sh`:** a read-only check of a deployed site (GET requests only, no
+  sign-in, nothing secret): release, robots.txt, the sitemap, every page's status, title, H1, canonical
+  and indexing, the sign-in page, ten old addresses and the search list, with a pass or fail summary.
+- **`scripts/audit/neon-row-counts.sql`:** row counts for the Neon console, SELECT only.
+
+### Changed
+
+- **Dashboard wording:** the Import help said "the 42 photographs"; it now says "the website's
+  photographs" (111 at this release).
+
+### Not changed, listed for the practice or for later (docs/GO-LIVE.md, "Final audit")
+
+- Titles over 60 characters (4 pages) and descriptions over 160 (15 pages): SEO wording, left as written.
+- "No SmileOX intake address": enquiries go to reception and rowayne@gyaclients.com only.
+- `npm audit`: 2 high (dompurify inside the /cms code editor, ws inside Payload). Neither is on the public
+  site. To go with the Next.js security upgrade after go-live.
+
 ## [2.12.9] - 2026-12-14
 
 Christine's own photos of 12 Dec 2026, now used as she sent them (SmileOX VA-1977, VA-1980, VA-1986), after

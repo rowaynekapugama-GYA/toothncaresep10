@@ -617,3 +617,16 @@ html:has(#mobileMenu.open) header{background:var(--menu-bg);-webkit-backdrop-fil
 @media(max-width:1023px){.p-hero.has-img .p-hero-bg img[src$="img-a9b88590a4.webp"]{object-position:60% 70%}}
 /* Our Clinic, "A few corners of the practice": the reception photo keeps the whole sign in view */
 .gal-slide img[src$="img-843d6ad7b8.webp"]{object-position:0% 50%}
+
+/* ---- v2.12.10: suburb pages and Areas We Serve, "The practice" and "Opening hours" side by side ----
+   On tablets and small laptops the first box would not go narrower than its longest line (the route),
+   so the Opening hours box beside it ran off the right edge of the screen and was cut off: from 601 to
+   about 800 px on every suburb page, and up to 1100 px on Lorn and Bolwarra, whose lines are the longest.
+   Tablets (601 to 900 px) now show the two boxes one above the other, as phones do. From 901 to 1100 px
+   they stay side by side, share the width evenly, and the long lines in "The practice" wrap between
+   words. Phones and wider screens are unchanged. */
+@media(min-width:601px) and (max-width:900px){.info-grid.cols-2:has(.loc-facts){grid-template-columns:1fr}}
+@media(min-width:601px) and (max-width:1100px){
+  .info-grid.cols-2:has(.loc-facts) > .info-card{min-width:0}
+  .info-grid.cols-2 .hours-grid.loc-facts dd{white-space:normal}
+}

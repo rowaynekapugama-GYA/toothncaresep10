@@ -72,5 +72,16 @@ ok('whitening price confirmed: on, mark removed in text', applyGoLiveText('ZOOM<
 ok('a class that only starts with offer (offer-tag) is left alone', applyGoLive('<span class="offer-tag">New Patients</span>') === '<span class="offer-tag">New Patients</span>')
 ok('verify notes always dropped', applyGoLive('A. <span class="verify">[VERIFY] check.</span>') === 'A.')
 
+// v2.12.10: every result in the home page search list leads to a real page (no "name.html")
+{
+  const known = new Set(JSON.parse(fs.readFileSync('content/known-paths.json', 'utf8')) as string[])
+  for (const day of ['2026-11-23', '2026-12-01']) {
+    const out = applyGoLiveScript(idx, day)
+    const addresses = [...out.matchAll(/"u":\s*"([^"]*)"/g)].map((m) => m[1])
+    const bad = addresses.filter((a) => !known.has(a.split('#')[0]))
+    ok(`search list (${day}): ${addresses.length} results, each a real page${bad.length ? ` - not found: ${bad.join(', ')}` : ''}`, addresses.length > 30 && bad.length === 0)
+  }
+}
+
 console.log(failed ? `\n${failed} go-live check${failed === 1 ? '' : 's'} failed` : '\ngo-live switches: all checks passed')
 process.exit(failed ? 1 : 0)
