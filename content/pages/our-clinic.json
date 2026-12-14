@@ -61,9 +61,9 @@
      "id": "image-1",
      "label": "Image",
      "type": "image",
-     "value": "/images/img-fd60f4158f.webp",
+     "value": "/images/img-a9b88590a4.webp",
      "width": "1152",
-     "height": "648"
+     "height": "864"
     },
     {
      "id": "image-description-alt-text-1",
@@ -243,9 +243,9 @@
      "id": "image-1",
      "label": "Image",
      "type": "image",
-     "value": "/images/img-510487387a.webp",
-     "width": "1152",
-     "height": "648"
+     "value": "/images/img-843d6ad7b8.webp",
+     "width": "1280",
+     "height": "720"
     },
     {
      "id": "image-description-alt-text-1",
@@ -341,15 +341,15 @@
      "id": "image-8",
      "label": "Image",
      "type": "image",
-     "value": "/images/img-1cc2c96e63.webp",
-     "width": "920",
-     "height": "600"
+     "value": "/images/img-01838e6aba.webp",
+     "width": "1280",
+     "height": "720"
     },
     {
      "id": "image-description-alt-text-8",
      "label": "Image description (alt text)",
      "type": "alt",
-     "value": "The illuminated tooth emblem on the reception wall"
+     "value": "A cushioned bench in the Tooth n Care waiting area, with the children's corner behind"
     },
     {
      "id": "button-text-1",

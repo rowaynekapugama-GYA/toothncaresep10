@@ -577,3 +577,43 @@ html:has(#mobileMenu.open) header{background:var(--menu-bg);-webkit-backdrop-fil
 .offer-strip .os-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:
   radial-gradient(55% 75% at 80% 22%,rgba(var(--photo-tint),.2) 0%,rgba(var(--photo-tint),0) 72%),
   linear-gradient(180deg,rgba(var(--photo-shade),.36) 0%,rgba(var(--photo-shade),.28) 50%,rgba(var(--photo-shade),.46) 100%)}
+
+/* ============ v2.12.9: Christine's own photos, used as she sent them (12 Dec 2026) ============ */
+/* Homepage "Location & Clinic Tour": IMG_3475, the corner shot she named first. Placed so the Tooth n Care
+   sign and the corner of the building stay in view, with the shade behind the words only. */
+.gk-card:has(> img[src$="img-49d13126f9.webp"]) > img{object-position:50% 40%}
+.gk-card:has(> img[src$="img-49d13126f9.webp"]){--photo-edge:.5;--photo-local:.72}
+@media(max-width:600px){.gk-card:has(> img[src$="img-49d13126f9.webp"]) > img{object-position:62% 50%}}
+/* small laptops, two narrower columns: the words sit higher in the box, so the photo moves up and the sign
+   clears the small label. Tablets, one wide box: the sign sits to the right of the words. */
+@media(min-width:901px) and (max-width:1240px){.gk-card:has(> img[src$="img-49d13126f9.webp"]) > img{object-position:50% 85%}
+  .gk-card:has(> img[src$="img-49d13126f9.webp"]){--photo-local:.8}}
+@media(min-width:721px) and (max-width:900px){.gk-card:has(> img[src$="img-49d13126f9.webp"]) > img{object-position:50% 32%}
+  .gk-card:has(> img[src$="img-49d13126f9.webp"]){--photo-local:.9;--photo-edge:.58}}
+@media(min-width:601px) and (max-width:720px){.gk-card:has(> img[src$="img-49d13126f9.webp"]) > img{object-position:50% 52%}}
+/* Contact, the band at the top: IMG_3486, the entrance with the ramp, rail and door. The old photo was
+   dimmed all over; here the shade stays behind the words and lifts towards the sides, so the way in can
+   be seen. Tied to this photo: another photo chosen in the dashboard gets the usual shade. */
+.final:has(> .final-bg[src$="img-09649775b2.webp"]) .final-bg{opacity:.9;object-position:60% 40%}
+.final:has(> .final-bg[src$="img-09649775b2.webp"])::before{background:radial-gradient(ellipse 32% 72% at 50% 48%,rgba(var(--photo-shade),.9) 0%,rgba(var(--photo-shade),.88) 68%,rgba(var(--photo-shade),.4) 100%)}
+@media(max-width:860px){
+  .final:has(> .final-bg[src$="img-09649775b2.webp"]) .final-bg{object-position:80% 40%}
+  .final:has(> .final-bg[src$="img-09649775b2.webp"])::before{background:radial-gradient(ellipse 95% 62% at 50% 40%,rgba(var(--photo-shade),.9) 0%,rgba(var(--photo-shade),.88) 72%,rgba(var(--photo-shade),.42) 100%)}
+}
+/* FAQ banner: her photo of the reception desk (03-image27). Laptops: the lit sign sits above the words and
+   the plants in the clear part. Phones and tablets: placed so the whole sign and the tooth logo show. */
+.p-hero.has-img .p-hero-bg img[src$="img-843d6ad7b8.webp"]{object-position:50% 50%}
+@media(min-width:1024px){
+  /* pinned by its top-left corner so the bottom of the sign always sits just above the small label,
+     whatever the width of the window (the photo is never shown smaller than 1365 px wide) */
+  .p-hero.has-img:has(.p-hero-bg img[src$="img-843d6ad7b8.webp"]){overflow:hidden}
+  .p-hero.has-img .p-hero-bg img[src$="img-843d6ad7b8.webp"]{--w:max(100vw,1365px);width:var(--w);max-width:none;height:auto;
+    min-height:calc(100% + .16875 * var(--w) - 112px);margin-top:calc(112px - .16875 * var(--w));object-position:0 0}
+}
+@media(max-width:1023px){.p-hero.has-img .p-hero-bg img[src$="img-843d6ad7b8.webp"]{object-position:0% 40%}}
+/* Our Clinic banner: her wider photo of the waiting area (18-image13), placed on the bench, the armchair
+   and the plants (the reception sign mirrored in the window glass is kept out of the banner). */
+.p-hero.has-img .p-hero-bg img[src$="img-a9b88590a4.webp"]{object-position:50% 64%}
+@media(max-width:1023px){.p-hero.has-img .p-hero-bg img[src$="img-a9b88590a4.webp"]{object-position:60% 70%}}
+/* Our Clinic, "A few corners of the practice": the reception photo keeps the whole sign in view */
+.gal-slide img[src$="img-843d6ad7b8.webp"]{object-position:0% 50%}

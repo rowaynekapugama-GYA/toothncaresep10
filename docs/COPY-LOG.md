@@ -5,6 +5,7 @@ whether the practice has approved it. Newest first.
 
 | Release | Where | Wording | Source | Status |
 | --- | --- | --- | --- | --- |
+| v2.12.9 (14 Dec 2026) | Our Clinic, "A few corners of the practice", last photo: description (alt text) | "A cushioned bench in the Tooth n Care waiting area, with the children's corner behind" | Describes Christine's photo 12-image24 (SmileOX VA-1977, 12 Dec 2026) | Done (description only) |
 | v2.12.8 (14 Dec 2026) | About Us, "A practice that belongs to its town": photo description (alt text) | "The Tooth n Care Dental Clinic sign on the side wall of the clinic in East Maitland" | Describes Christine's photo ("Photos", 12 Dec 2026, 9:17 AM) | Done (description only) |
 | v2.12.8 (14 Dec 2026) | Restorative Dentistry, "Come in if": photo description (alt text) | "A patient holding a model of a dental implant with a crown" | Describes the photo already on the homepage Dental Implants box | Done (description only) |
 | v2.12.8 (14 Dec 2026) | Feeling Nervous, "Just tell us you're anxious": photo description (alt text) | "The waiting room at Tooth n Care, with plants and a long upholstered bench" | The same description the photo already has on Our Clinic | Done (description only) |

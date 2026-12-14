@@ -2,6 +2,59 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.12.9] - 2026-12-14
+
+Christine's own photos of 12 Dec 2026, now used as she sent them (SmileOX VA-1977, VA-1980, VA-1986), after
+the Claude in Chrome check of 14 Dec 2026 found that v2.12.8 had used the frames beside them and older
+photos of the same rooms. A small photo round before the final review: nothing goes live until the clinic
+(Nish) approves. Update to the existing repository, on top of v2.12.8 (`92f3ca3`).
+
+### Changed
+
+- **Homepage "Location & Clinic Tour":** IMG_3475, the corner shot Christine named first (v2.12.8 used
+  IMG_3474, the frame beside it). Framed so the sign and the corner of the building stay in view at every
+  width, and so the sign clears the small label on small laptops.
+- **Contact, the band at the top:** IMG_3486, the entrance with the ramp, handrail and glass door, in place
+  of the old close-up of the sign. The shade stays behind the words and lifts towards the sides, so the way
+  in can be seen (tied to this photo).
+- **Feeling Nervous "Just tell us you're anxious" and the Our Clinic banner:** her wider photo of the
+  waiting area (18-image13), in place of the older, tighter photo of the same planters.
+- **Our Clinic "A few corners of the practice", first photo, and the FAQ banner:** her photo of the
+  reception desk and lit sign (03-image27), in place of older photos of the reception.
+- **Our Clinic "A few corners of the practice", last photo:** her close-up of the waiting bench and teal
+  cushion (12-image24), in place of the close-up of the tooth emblem (the emblem is in the first photo).
+- **Dashboard:** migration `20261214_110000_christine_photos_as_sent` (7 photos, 1 description), only where
+  a slot still holds the v2.12.8 photo and nothing was chosen in the dashboard. The five new photos are in
+  the Media Library list (`docs/build-notes/image-manifest.json`): run Import in the dashboard to add them.
+
+### Photos
+
+- New: `img-49d13126f9.webp` (IMG_3475, 1200 x 900, 104 KB), `img-09649775b2.webp` (IMG_3486, 1600 x 952,
+  131 KB), `img-843d6ad7b8.webp` (03-image27, 1280 x 720, 83 KB), `img-a9b88590a4.webp` (18-image13,
+  1152 x 864, 85 KB), `img-01838e6aba.webp` (12-image24, 1280 x 720, 104 KB).
+- From `tnc-v2.12.9-photos.zip`. Resized down or cropped only (IMG_3486 loses a strip of sky and road),
+  encoded once, nothing added or removed, no metadata (no EXIF, GPS or XMP). Never enlarged.
+- Checked at full size: no people. Reflections in the windows show buildings and parked cars with no
+  readable number plate.
+
+### Kept as they were (a new photo would be softer, or does not fit)
+
+- **About Us "We're here to care", New Patients "135 Lawes Street", the homepage banner and Offers box:**
+  the reception photos there are 1,176 to 1,920 px wide; 03-image27 is 1,280 px, so it would look softer.
+- **About Us banner:** 24-image22 (the hallway) is not used. At the banner crop the hand basin fills the
+  clear side of the photo and reads as a bathroom, with a bin liner in the open shelf under it. Cropped to
+  the sign and the corridor alone it is 640 px wide, softer than every hallway photo on the site.
+- **/contact alternatives** (image30, IMG_3477) and the **Location alternatives** (IMG_3474, IMG_3477,
+  IMG_3486) are in the previews only. IMG_3477 has a person visible through the right-hand window, so it
+  could only be used cropped.
+- The share image (`img-b0fc5965f7.jpg`, set in `src/site.config.ts`) is the same sparkle close-up of the
+  sign as the old Contact photo. Not changed: nobody asked, and it changes every link preview.
+
+### Not changed
+
+- The offer band, the team, the offers and the Saturday deposit wording, "Coming soon", the header, menus,
+  the tooth glow and the other banners.
+
 ## [2.12.8] - 2026-12-14
 
 Christine's emails of 11 and 12 Dec 2026 ("Names for dentists" 1:05 AM, "different photos" 1:19 AM, "Photos"

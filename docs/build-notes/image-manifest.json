@@ -846,5 +846,45 @@
   "from": "Christine's email \"Photos\", 12 Dec 2026 9:17 AM (side wall with the painted logo, 2016 x 1512), crop (60, 230)-(1350, 1198) and resize only, no metadata, for about / about-05-community image-1",
   "h": 750,
   "w": 1000
+ },
+ "49d13126f9": {
+  "alpha": false,
+  "bytes": 106528,
+  "file": "/images/img-49d13126f9.webp",
+  "from": "Christine's photos of 12 Dec 2026 (tnc-v2.12.9-photos.zip, from TNC.rar): IMG_3475.jpeg (2016 x 1512), SmileOX VA-1980, resize only, no metadata, for index / index-04-know-us image-3",
+  "h": 900,
+  "w": 1200
+ },
+ "09649775b2": {
+  "alpha": false,
+  "bytes": 134070,
+  "file": "/images/img-09649775b2.webp",
+  "from": "Christine's photos of 12 Dec 2026 (tnc-v2.12.9-photos.zip, from TNC.rar): IMG_3486.jpeg (2016 x 1512), SmileOX VA-1980, crop (0, 60)-(2016, 1260) and resize only, no metadata, for contact / contact-02-contact image-1",
+  "h": 952,
+  "w": 1600
+ },
+ "843d6ad7b8": {
+  "alpha": false,
+  "bytes": 84562,
+  "file": "/images/img-843d6ad7b8.webp",
+  "from": "Christine's photos of 12 Dec 2026 (tnc-v2.12.9-photos.zip, from TNC.rar): 03-image27.png (1280 x 720), SmileOX VA-1977, as sent, no metadata, for our-clinic / our-clinic-04-a-few-corners-of-the-practice image-1 and faq / faq-02-top image-1",
+  "h": 720,
+  "w": 1280
+ },
+ "a9b88590a4": {
+  "alpha": false,
+  "bytes": 87244,
+  "file": "/images/img-a9b88590a4.webp",
+  "from": "Christine's photos of 12 Dec 2026 (tnc-v2.12.9-photos.zip, from TNC.rar): 18-image13.jpeg (1152 x 864), SmileOX VA-1977, as sent, no metadata, for nervous-patients / nervous-patients-04-your-pace image-1 and our-clinic / our-clinic-02-top image-1",
+  "h": 864,
+  "w": 1152
+ },
+ "01838e6aba": {
+  "alpha": false,
+  "bytes": 106390,
+  "file": "/images/img-01838e6aba.webp",
+  "from": "Christine's photos of 12 Dec 2026 (tnc-v2.12.9-photos.zip, from TNC.rar): 12-image24.jpeg (1280 x 720), SmileOX VA-1977, as sent, no metadata, for our-clinic / our-clinic-04-a-few-corners-of-the-practice image-8",
+  "h": 720,
+  "w": 1280
  }
 }

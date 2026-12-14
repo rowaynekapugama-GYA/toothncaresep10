@@ -653,6 +653,24 @@ break from **Friday 18 December 2026**.
 - [x] Feeling Nervous: the waiting room photo without the open cupboard and the bin.
 - [ ] Before and after photos: after launch, as Christine said (11 Dec 2026). "Coming soon" stays preview only.
 
+### Christine's photos as sent (v2.12.9, 14 Dec 2026)
+
+A Claude in Chrome check of the three SmileOX groups against staging (14 Dec 2026) found 17 of 18 requests
+done on v2.12.8; what was left was her photos. SmileOX VA-1985 to VA-1987 (14 Dec) are her 12 Dec emails
+again and hold nothing new.
+
+- [x] Homepage "Location & Clinic Tour": IMG_3475 itself.
+- [x] Contact: the entrance (IMG_3486) in place of the old sign close-up.
+- [x] Feeling Nervous and the Our Clinic banner: her waiting area photo (18-image13).
+- [x] Our Clinic gallery (first photo) and the FAQ banner: her reception photo (03-image27).
+- [x] Our Clinic gallery (last photo): her bench close-up (12-image24).
+- [ ] **Not used: 24-image22** (the hallway with the mirror and basin). To use it, Christine would need to
+      send the original, or a shot of the sign and corridor without the basin.
+- [ ] **Share image:** `img-b0fc5965f7.jpg` is still the sparkle close-up of the sign. Swap it for the corner
+      photo if Rowayne or Christine would like the link previews to match.
+- [ ] After the push: dashboard > Media Library > **Import pictures into the Media Library**.
+- [ ] **Final approval from the clinic (Nish)**, before Friday 18 December 2026. Nothing goes live until then.
+
 ### Still needed from the practice
 
 1. **Dr Rav:** her qualifications (degree, university, year). Her profile page stays
