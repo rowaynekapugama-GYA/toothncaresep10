@@ -535,7 +535,7 @@
      "id": "image-1",
      "label": "Image",
      "type": "image",
-     "value": "/images/img-185b536179.webp",
+     "value": "/images/img-d2ab19ac7a.webp",
      "width": "1000",
      "height": "800"
     },
@@ -543,7 +543,7 @@
      "id": "image-description-alt-text-1",
      "label": "Image description (alt text)",
      "type": "alt",
-     "value": "Restorative dental treatment at Tooth n Care"
+     "value": "A patient holding a model of a dental implant with a crown"
     }
    ]
   },

@@ -356,7 +356,7 @@
      "id": "image-1",
      "label": "Image",
      "type": "image",
-     "value": "/images/img-185b536179.webp",
+     "value": "/images/img-de9fbaeeab.webp",
      "width": "1000",
      "height": "800"
     },
@@ -364,7 +364,7 @@
      "id": "image-description-alt-text-1",
      "label": "Image description (alt text)",
      "type": "alt",
-     "value": "A family visiting Tooth n Care in East Maitland"
+     "value": "The Tooth n Care Dental Clinic sign on the side wall of the clinic in East Maitland"
     }
    ]
   },

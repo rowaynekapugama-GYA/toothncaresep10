@@ -830,5 +830,21 @@
   "from": "Christine's email of 2 Dec 2026, image0.png: the same photograph as dr-dimple.webp, the full 1280 x 960 frame resized only, framed like Dr Nish, Dr Nav and Zoe",
   "h": 900,
   "w": 1200
+ },
+ "ed36074f9b": {
+  "alpha": false,
+  "bytes": 101714,
+  "file": "/images/img-ed36074f9b.webp",
+  "from": "Christine's email \"Photos\", 12 Dec 2026 9:17 AM (corner of the clinic, wide, 2016 x 1512), resize only, no metadata, for index / index-04-know-us image-3",
+  "h": 900,
+  "w": 1200
+ },
+ "de9fbaeeab": {
+  "alpha": false,
+  "bytes": 86136,
+  "file": "/images/img-de9fbaeeab.webp",
+  "from": "Christine's email \"Photos\", 12 Dec 2026 9:17 AM (side wall with the painted logo, 2016 x 1512), crop (60, 230)-(1350, 1198) and resize only, no metadata, for about / about-05-community image-1",
+  "h": 750,
+  "w": 1000
  }
 }

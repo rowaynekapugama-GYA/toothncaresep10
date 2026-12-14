@@ -2,6 +2,56 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.12.8] - 2026-12-14
+
+Christine's emails of 11 and 12 Dec 2026 ("Names for dentists" 1:05 AM, "different photos" 1:19 AM, "Photos"
+9:17 AM) and Rowayne's VA-1670 notes of 11 to 13 Dec 2026. The final review preview: nothing goes live until
+the clinic (Nish) approves. Update to the existing repository, on top of v2.12.7 (`3e8bd51`).
+
+### Changed
+
+- **Homepage "Who we are and how we care", laptops and desktops:** shown as on Christine's phone. The photo is
+  enlarged from its right-hand side so the display shelves and the plant in the wall niche fill the box (the
+  notices on the pillar are out of view), with a lighter shade behind the words. Phones unchanged. The photo
+  file is unchanged; the look is tied to it, so another photo chosen in the dashboard gets the usual look.
+- **Homepage "Location & Clinic Tour":** Christine's new photo of the corner of the clinic (12 Dec 2026),
+  framed so the Tooth n Care sign and the corner of the building are in view at every width, with the shade
+  behind the words only. It crops well on phones, so no separate phone photo is needed.
+- **New patient offer band:** the aqua shade Christine liked is back (a teal wash with a soft aqua glow over
+  the photo, and a deep teal fade behind the words), over the v2.12.5 layout she is happy with. The family's
+  faces stay in view on laptops (checked at 1280, 1366, 1440, 1536 and 1920 wide); phones keep their crop.
+  The "movement" she missed was the pinned photo of v2.12.4 and earlier: on laptops it stayed still while the
+  page scrolled past, so the band only ever showed the lower half of the family. Since v2.12.5 the photo
+  moves with the page on laptops, as on phones. It was not the laptop's "reduce motion" setting.
+- **The stock family photo** (`img-185b536179.webp`) is replaced everywhere it was used:
+  - About Us, "A practice that belongs to its town": the Tooth n Care Dental Clinic sign on the clinic's side
+    wall (Christine's photo of 12 Dec 2026, `img-de9fbaeeab.webp`);
+  - Restorative Dentistry, "Come in if": the patient holding a dental implant model (the homepage Dental
+    Implants photo, as Christine asked on 21 Nov 2026);
+  - the Restorative boxes on Services, Dentist in Maitland, Metford and Thornton and the Restorative result in
+    the homepage search: the homepage's Restorative photo.
+  The offer band's family photo (a different one) stays.
+- **Feeling Nervous, "Just tell us you're anxious":** the waiting room with the plants and the long bench, in
+  place of the photo with the open cupboard and the bin.
+- **Dashboard:** migration `20261214_100000_clinic_photos_final_review` (8 photos, 3 descriptions, 1 search
+  result), only where a slot still holds the v2.12.7 photo and nothing was chosen in the dashboard. The two
+  new photos are in the Media Library list (`docs/build-notes/image-manifest.json`): run Import in the
+  dashboard to add them.
+
+### Photos
+
+- New: `img-ed36074f9b.webp` (1200 x 900, 99 KB) and `img-de9fbaeeab.webp` (1000 x 750, 84 KB), from the
+  "Photos" email. Resized (and the wall photo cropped) only: nothing added or removed, no metadata (no EXIF or
+  location data). The originals are not in the repository.
+- Checked at full size: no people, no readable number plates. The building has "135" on it, matching the
+  address on the site.
+
+### Not changed
+
+- Before and after: no photos this round; "Coming soon" stays preview only.
+- Offers ($249, whitening, seniors, the Saturday deposit wording), the team, the header and menus, the tooth
+  glow and the other banners.
+
 ## [2.12.7] - 2026-12-11
 
 Christine's emails of 10 Dec 2026 (10:53 PM "Names for dentists", 11:17 PM "Dr Dimple") and Rowayne's

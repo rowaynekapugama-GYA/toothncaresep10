@@ -550,3 +550,30 @@ html:has(#mobileMenu.open) header{background:var(--menu-bg);-webkit-backdrop-fil
 .ba-soon h2{margin:14px auto 14px;max-width:20ch;font-size:clamp(26px,3.4vw,38px);font-weight:300;letter-spacing:-.01em}
 .ba-soon p{max-width:56ch;margin:0 auto;color:var(--grey)}
 [data-theme="light"] .ba-soon .ba-soon-card{background:rgba(15,156,147,.04)}
+
+/* ============ v2.12.8: the photos Christine asked about on 12 Dec 2026, final review ============ */
+/* Homepage "Who we are and how we care" box on laptops and desktops: shown like it is on her phone. The
+   phone shows the display shelves and the plant in the wall niche, clear and fairly bright; a laptop showed
+   the whole frame, darker, with the notices on the pillar. The photo is now enlarged from its right-hand side
+   so the shelves and plant fill the box, and the shade behind the words is lighter, as on the phone. The
+   photo file is unchanged. Tied to this photo: if another is chosen in the dashboard, the usual look applies. */
+@media(min-width:601px){
+  .gk-card:has(> img[src$="img-64aeb84e1c.webp"]) > img{transform:scale(1.7);transform-origin:100% 30%;filter:brightness(1.08)}
+  .gk-card:has(> img[src$="img-64aeb84e1c.webp"]){--photo-edge:.42;--photo-local:.72}
+  /* the lit niche sits behind the small label, so the soft patch behind the words reaches up to it (WCAG AA) */
+  .gk-card:has(> img[src$="img-64aeb84e1c.webp"]) .gk-copy::before{inset:-26% -16% -8% -12%}
+}
+/* Homepage "Location & Clinic Tour" box: Christine's new photo of the corner of the clinic (12 Dec 2026),
+   placed so the Tooth n Care sign and the corner of the building stay in view at every width, with the
+   shade behind the words only, as on her phone. */
+.gk-card:has(> img[src$="img-ed36074f9b.webp"]) > img{object-position:50% 62%}
+.gk-card:has(> img[src$="img-ed36074f9b.webp"]){--photo-edge:.5;--photo-local:.72}
+@media(max-width:600px){.gk-card:has(> img[src$="img-ed36074f9b.webp"]) > img{object-position:60% 50%}}
+/* Homepage new patient offer band: the aqua shade Christine liked before v2.12.5 is back, over the
+   v2.12.5 layout she is happy with (the family's faces in view; the photo moves with the page on
+   laptops, as on phones). A teal wash with a soft aqua glow sits over the photo, and the fade behind the
+   words is the same deep teal. The photo file and its placement are unchanged. */
+.offer-strip{--photo-fade:var(--photo-shade);background-color:#051416}
+.offer-strip .os-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(55% 75% at 80% 22%,rgba(var(--photo-tint),.2) 0%,rgba(var(--photo-tint),0) 72%),
+  linear-gradient(180deg,rgba(var(--photo-shade),.36) 0%,rgba(var(--photo-shade),.28) 50%,rgba(var(--photo-shade),.46) 100%)}

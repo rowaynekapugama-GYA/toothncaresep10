@@ -635,6 +635,24 @@ Details: `docs/qualifications-check-v2.12.4.md`.
       deposit in their booking system. The booking link and flow are unchanged.
 - [x] Seniors discount and whitening offer unchanged (no new details from the practice).
 
+### Final review: clinic photos and the offer band (v2.12.8, 14 Dec 2026)
+
+Christine (11 Dec 2026, 2:25 PM): "pretty happy with how it was all looking" and "ready to go once we have a
+final check over". Nish has been asked to look over everything (12 Dec 2026, 1:05 AM). The GYA web team is on
+break from **Friday 18 December 2026**.
+
+- [ ] **Final approval from the clinic (Nish)** of the preview as a whole. Nothing goes live until then.
+- [ ] **Target go-live:** before Friday 18 December 2026 (otherwise the new year).
+- [x] Homepage "Who we are and how we care": shown on laptops as on Christine's phone (the shelves and the
+      plant, lighter). Code only (`public/styles/mobile-fixes.css`), tied to that photo.
+- [x] Homepage "Location & Clinic Tour": Christine's corner photo of 12 Dec 2026 (`img-ed36074f9b.webp`).
+- [x] New patient offer band: the aqua shade back over the v2.12.5 layout; the faces in view on laptops.
+- [x] The stock family photo (`img-185b536179.webp`) is gone from About Us, Restorative Dentistry and the
+      Restorative boxes and search result. The offer band's family photo (`img-645aba0db7.webp`, a different
+      one) stays: Christine is happy with it.
+- [x] Feeling Nervous: the waiting room photo without the open cupboard and the bin.
+- [ ] Before and after photos: after launch, as Christine said (11 Dec 2026). "Coming soon" stays preview only.
+
 ### Still needed from the practice
 
 1. **Dr Rav:** her qualifications (degree, university, year). Her profile page stays
@@ -652,9 +670,8 @@ Details: `docs/qualifications-check-v2.12.4.md`.
 5. **Whitening:** the usual price, if they would like "half price" shown.
 6. **Seniors discount:** what the 5% applies to, and whether it can be combined
    with other offers.
-7. **Saturday deposit:** approve "A $50 deposit is required to book a Saturday
-   appointment." (and, if they want it said, whether it is refundable and whether
-   it comes off the bill).
+7. **Saturday deposit:** approve "A $50 deposit is required at the time of booking for Saturday
+   appointments." (v2.12.7), and set the deposit up in the booking system.
 7a. **Dr Nav's diploma:** its full name (PGDipClinDent in his post-nominals; "Postgraduate
    Diploma in Aesthetic and Restorative Dentistry" in his bio).
 8. **Launch:** when they would like to go live, and who at the practice needs a

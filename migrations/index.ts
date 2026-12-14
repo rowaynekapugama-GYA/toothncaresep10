@@ -26,6 +26,7 @@ import * as migration_20261209_100000_ahpra_qualifications from './20261209_1000
 import * as migration_20261210_100000_saturday_deposit_zoe from './20261210_100000_saturday_deposit_zoe';
 import * as migration_20261210_110000_offer_249_dr_nav from './20261210_110000_offer_249_dr_nav';
 import * as migration_20261211_100000_names_deposit_wording from './20261211_100000_names_deposit_wording';
+import * as migration_20261214_100000_clinic_photos_final_review from './20261214_100000_clinic_photos_final_review';
 
 export const migrations = [
   {
@@ -167,5 +168,10 @@ export const migrations = [
     up: migration_20261211_100000_names_deposit_wording.up,
     down: migration_20261211_100000_names_deposit_wording.down,
     name: '20261211_100000_names_deposit_wording',
+  },
+  {
+    up: migration_20261214_100000_clinic_photos_final_review.up,
+    down: migration_20261214_100000_clinic_photos_final_review.down,
+    name: '20261214_100000_clinic_photos_final_review',
   },
 ];
