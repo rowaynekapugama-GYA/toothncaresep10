@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { DEFAULTS } from '@/site.config'
 import { siteUrl } from '@/lib/urls'
 import Tracking from '@/components/Tracking'
+import { NOSCRIPT_CSS, RELOAD_GUARD, REVEAL_GUARD } from '@/lib/guards'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -25,6 +26,11 @@ export default function FrontendLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-AU">
       <body>
+        {/* v2.12.11: never a blank page. Reload once if a new version went live while this page was
+            open; show everything if the page's own script has not; and with scripts off, show it all. */}
+        <script dangerouslySetInnerHTML={{ __html: RELOAD_GUARD }} />
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_GUARD }} />
+        <noscript><style dangerouslySetInnerHTML={{ __html: NOSCRIPT_CSS }} /></noscript>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}

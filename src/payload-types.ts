@@ -1010,6 +1010,15 @@ export interface SiteSetting {
       }[]
     | null;
   /**
+   * Copied on every enquiry. An address that is also in the list above is sent the email once, as a main recipient. If this list is empty, MAIL_CC is used, then the built in address.
+   */
+  enquiryCc?:
+    | {
+        address: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Managed by GYA.
    */
   tracking?: {
@@ -1106,6 +1115,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   enquiryRecipients?:
+    | T
+    | {
+        address?: T;
+        id?: T;
+      };
+  enquiryCc?:
     | T
     | {
         address?: T;

@@ -1,6 +1,6 @@
 {
   "name": "toothncare-web",
-  "version": "2.12.10",
+  "version": "2.12.11",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,8 +13,9 @@
     "pull": "tsx scripts/pull-content.ts",
     "qa:banned": "node scripts/qa-banned.mjs",
     "qa:secrets": "node scripts/qa-secrets.mjs",
-    "qa": "npm run typecheck && npm run qa:banned && npm run qa:secrets && npm run qa:images && npm run qa:roles && npm run qa:editor && npm run qa:golive && npm run qa:built",
+    "qa": "npm run typecheck && npm run qa:banned && npm run qa:secrets && npm run qa:images && npm run qa:roles && npm run qa:editor && npm run qa:golive && npm run qa:enquiry && npm run qa:built",
     "qa:golive": "tsx scripts/qa-golive.ts",
+    "qa:enquiry": "tsx scripts/qa-enquiry.ts",
     "qa:built": "node scripts/check-after-build.mjs --require-build",
     "qa:parity": "node scripts/seo/check-url-parity.mjs",
     "qa:images": "node scripts/qa-images.mjs",

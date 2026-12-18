@@ -122,6 +122,20 @@ export const SiteSettings: GlobalConfig = {
               },
               fields: [{ name: 'address', type: 'email', label: 'Email address', required: true }],
             },
+            {
+              // v2.12.11: copied (CC) on every enquiry. GYA only, like the list above.
+              name: 'enquiryCc',
+              type: 'array',
+              access: { create: adminFieldOnly, update: adminFieldOnly },
+              label: 'Who is copied (CC) on enquiries',
+              labels: { singular: 'Address', plural: 'Addresses' },
+              admin: {
+                description:
+                  'Copied on every enquiry. An address that is also in the list above is sent the email once, as a main recipient. '
+                  + 'If this list is empty, MAIL_CC is used, then the built in address.',
+              },
+              fields: [{ name: 'address', type: 'email', label: 'Email address', required: true }],
+            },
           ],
         },
         {

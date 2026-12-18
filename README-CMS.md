@@ -55,6 +55,7 @@ copy of the list in `.env.example`.
 | `SMTP2GO_API_KEY` | Enquiry email. Without it the form saves the enquiry and tells the visitor to ring instead. | Yes |
 | `MAIL_FROM` | The from address. It has to be on a domain verified in SMTP2GO. Suggested: `website@toothncare.com.au` | Yes |
 | `MAIL_TO` | Comma separated fallback recipients. Site Settings takes priority; this is used only if that list is empty. Real addresses only: an address that looks like a placeholder is skipped. | Recommended |
+| `MAIL_CC` | Optional. Comma separated addresses copied (CC) on every enquiry. Site Settings takes priority; this is used only if that list is empty. An address that is also a main recipient is sent the email once, in To. Empty: `rowayne@gyaclients.com` is copied | No |
 | `ALLOW_FIRST_USER` | Set to `true` only while you create the first login, then delete it and redeploy. While it is not `true`, `/admin/create-first-user` answers 404 and nobody can register without an administrator. | One-off |
 
 ### What to set up in SMTP2GO

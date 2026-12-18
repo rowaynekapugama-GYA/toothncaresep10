@@ -9,6 +9,7 @@ import { rewriteJsonLd } from '@/lib/jsonld'
 import { siteTokens } from '@/lib/site'
 import { applyTokens } from '@/lib/tokens'
 import { OFFER_EXPIRY_SCRIPT, applyGoLiveScript, buildIsForLiveDomain, offerReport, sectionHidden } from '@/lib/golive'
+import { SEARCH_RESULTS_BOX, plainSearchList } from '@/lib/search-list'
 
 /** v2.12.1: the tooth glow (src/look.config.ts) is on for this build. Approved 9 Dec 2026, on everywhere since v2.12.5. */
 const toothGlowOn = (): boolean => LOOK.toothGlow === true || (LOOK.toothGlow === 'preview' && !buildIsForLiveDomain())
@@ -69,6 +70,12 @@ export default function PageBody({ page }: { page: Page }): ReactElement {
         glow = true
         const cls = `${section.attrs?.class ?? ''} tooth-glow`.trim()
         out.push(<RawPart key={section.key} part={{ ...section, attrs: { ...section.attrs, class: cls } }} tokens={tokens} />)
+        continue
+      }
+      if (SEARCH_RESULTS_BOX.test(section.template)) {
+        // v2.12.11: the search results as plain links too, for a browser that runs no script
+        const plain = plainSearchList(applyGoLiveScript(page.bodyScripts.find((b) => (b.inline ?? '').includes('var IX = '))?.inline ?? ''))
+        out.push(<RawPart key={section.key} part={{ ...section, template: section.template.replace(SEARCH_RESULTS_BOX, (box) => box + plain) }} tokens={tokens} />)
         continue
       }
       out.push(<RawPart key={section.key} part={section} tokens={tokens} />)

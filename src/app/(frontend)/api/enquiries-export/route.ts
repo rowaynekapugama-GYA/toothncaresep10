@@ -14,6 +14,7 @@ const COLUMNS = [
   ['sourcePage', 'Sent from'],
   ['message', 'Message'],
   ['emailStatus', 'Email status'],
+  ['emailError', 'Why it was not emailed'],
   ['followedUp', 'Followed up'],
 ] as const
 

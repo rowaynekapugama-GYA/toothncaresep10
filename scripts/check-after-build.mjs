@@ -46,10 +46,20 @@ try {
 // domain switch that is the preview address on Vercel: canonicals point there, and the pages are kept
 // out of Google on purpose. On the real domain every page must be indexable (v2.9.2).
 const LIVE = 'https://www.toothncare.com.au'
-const site = (process.env.NEXT_PUBLIC_SERVER_URL
+// v2.12.11: the same two rules as siteUrl(). A staging address left in NEXT_PUBLIC_SERVER_URL is
+// ignored once the practice's domain is attached to the production deployment, and the practice's
+// domain is always written with www.
+const hostOf = (u) => { try { return new URL(u).hostname } catch { return '' } }
+const PRACTICE_DOMAIN = /(^|\.)toothncare\.com\.au$/i
+const staleStaging = process.env.VERCEL_ENV === 'production'
+  && /\.vercel\.app$/i.test(hostOf(process.env.NEXT_PUBLIC_SERVER_URL || ''))
+  && PRACTICE_DOMAIN.test(process.env.VERCEL_PROJECT_PRODUCTION_URL || '')
+if (staleStaging) console.log('\n> NOTE: NEXT_PUBLIC_SERVER_URL still holds the staging address, but the practice\'s domain is attached to this project. This build uses https://www.toothncare.com.au for canonicals, the sitemap and robots.txt. Set NEXT_PUBLIC_SERVER_URL to https://www.toothncare.com.au in Vercel when convenient.\n')
+const rawSite = staleStaging ? LIVE : (process.env.NEXT_PUBLIC_SERVER_URL
   || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
   || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '')
   || LIVE).replace(/\/+$/, '')
+const site = PRACTICE_DOMAIN.test(hostOf(rawSite)) ? LIVE : rawSite
 const live = site === LIVE && process.env.VERCEL_ENV !== 'preview'
 // Offers switched off in src/golive.config.ts: their tell-tale words must not reach a public page.
 // (Read with a pattern so this check needs no TypeScript; the dates are Sydney dates.)

@@ -590,6 +590,55 @@ the GYA project.
 | Dashboard | Enquiries list, followed up, CSV; nine screens at 390 px | pass |
 | Dependencies | `npm audit` | 0 critical, 2 high (dompurify and ws, inside Payload's /cms screens only) |
 
+## 19b. Version 2.12.11: no blank pages, the live domain, the enquiry form, run on 18 December 2026
+
+Run on local production builds of v2.12.11: one built the way Vercel will build it on promote (production,
+the practice's domain attached, the staging address still in `NEXT_PUBLIC_SERVER_URL`), one built as a
+branch preview, and one built from a local test database with a stand-in for SMTP2GO that records what
+would be sent and sends nothing. The v2.12.9 build (what was live) was run beside them. No staging or
+production database was touched, no email was sent and no enquiry was submitted on the live site.
+
+**Browsers:** only Chromium is available here. "iPhone" below is Chromium set up as an iPhone 13 (size,
+touch, Safari's user agent) and "Facebook app" is the same with the Facebook in-app browser's user agent.
+That is not WebKit: the last check is the tap-through on a real iPhone, on the preview, before promote.
+
+| Area | What was checked | Result |
+| --- | --- | --- |
+| The fault | v2.12.9: first search result for "extraction", desktop, iPhone, Facebook app | links to `tooth-extraction.html`: status 404, 0 words on screen (the blank page Christine saw), in all three |
+| Search, scripts on | all 37 results, typed and then clicked or tapped, desktop, iPhone, Facebook app; arrow down and Enter | 37 of 37 in each: plain `<a href>`, status 200, the right page, content on screen; no script errors |
+| Search, scripts off | the 37 plain links in the page, each tapped, desktop, iPhone, Facebook app | 37 of 37 in each: status 200, readable page |
+| Scripts off | home, Dental Implants, FAQ, Contact, full page | every section visible, FAQ answers open |
+| Previous build | a page opened on v2.12.9, then v2.12.11 put on the same address, then an old search result tapped; and a link on a second old page | `dental-implants.html` > 308 > 200 `/dental-implants`, content on screen, in all three; the second page's link opens normally |
+| Odd addresses | 20 addresses (the six Christine could have tapped, `/index.html`, `.htm`, `.php`, `.asp`, `.xyz`, made-up, capitals, trailing slash), three profiles, scripts on and off | none blank. Known pages asked for as files: one 308 to the page. Everything else: status 404, the practice's own page, with Home, Contact and phone links |
+| Not-found page | made-up address and `/index.php` with scripts off | heading, text and links are in the HTML itself |
+| A code file missing | every script and style file of the site refused on the first load, then served | one automatic reload, then the page works |
+| A code file missing | refused on every load | one reload, no second one; the page's words and pictures stay on screen |
+| Fade-in script blocked | `IntersectionObserver` taken away (an in-app browser that blocks it), home, Dental Implants, Contact, three profiles | sections hidden at first (25, 26, 10), all shown at 2.5 seconds |
+| Normal visits | all 58 pages at 1440 and 390, and 24 visits one at a time with a scroll | the safety net fired on 0 pages, 0 reloads |
+| Error screens | a throwaway copy with test pages that fail: a page, a "missing code file" error, the layout, a dashboard screen; desktop and iPhone | each shows its screen (Try again, Home, Contact, phone; the dashboard one links to the dashboard and the website); the missing-file case reloads once first |
+| Promote build | canonicals, robots.txt, sitemap, meta robots, the three preview-only items | all on `https://www.toothncare.com.au`; no noindex; deposit sentence, "coming soon" panel and Dr Dimple's visiting line absent |
+| Branch preview build | the same | preview address, `noindex, nofollow`, robots.txt closed; the three items shown |
+| `check-staging.sh` | against the promote build as the live domain; against v2.12.9 | 25 passed, 0 failed; v2.12.9: 5 failed (no `/version.txt`, search list, `.html`, plain links, blank `.php` page) |
+| `check-addresses.sh` | the default list against both builds | v2.12.11: 21 addresses, none blank. v2.12.9: 7 addresses blank |
+| 770 old addresses | against the promote build | 1 same address, 769 one redirect, 0 chains, 0 not found |
+| Enquiry, stand-in says sent | `succeeded 1, failed 0` | visitor: "Thank you..."; Enquiries: Emailed |
+| Enquiry, stand-in says part failed | `succeeded 1, failed 1` | visitor: "please call us on 02 4933 4667"; Enquiries: Email failed, "SMTP2GO answered 200: succeeded 1, failed 1: (who): request (id)"; one log line |
+| Enquiry, other failures | `succeeded 0`; 400 sender not verified; 401 bad key; a 502 page; SMTP2GO unreachable; no key set | the same message to the visitor, the enquiry saved with the reason, one log line each; with no key SMTP2GO is not contacted |
+| Enquiry, in a browser | the Contact form on an iPhone-sized screen, no key and stand-in | no key: the "please call" message, what was typed stays in the form; accepted: "Thank you", form cleared |
+| Logs | the four server logs searched for the key, the visitor's email, phone and message | 0 found |
+| To and CC | Site Settings To reception and Rowayne (as now) | To both, no CC (Rowayne is not sent it twice) |
+| To and CC | `MAIL_CC` with a new address, reception again in capitals and a broken one | CC the new address only |
+| To and CC | in the dashboard: Rowayne taken out of To, CC set to Rowayne and "Reception@..." again, saved, site rebuilt from the database | To reception, CC Rowayne |
+| Dashboard | Enquiries: open a failed one; CSV | reason shown in red under the message; column "Why it was not emailed" |
+| Dashboard | practice sign-in: Site Settings, and a direct attempt to set CC | the panel is not shown; the attempt changes nothing |
+| Migration | `20261218_100000_enquiry_cc` on the test database and on an empty one; down and up again | adds one empty table, nothing else; 31 migrations on an empty database |
+| Code checks | `tsc`, `npm run qa` (em dashes 0, editor parity 59 of 59, 37 search results each a real page, enquiry rules), secrets scan | all pass |
+| Builds | without a database, as a branch preview, and from the test database | all pass, check after build 0 problems |
+| Pixel check | every page against v2.12.10 at 1440 and 390 | 58 of 58 identical at 1440; 57 of 58 at 390, the other a one pixel button edge that also differs between two shots of the same build |
+
+Not possible from here: WebKit itself; the live domain's response headers and exact status codes (only the
+pages' contents could be read); the number of enquiries saved since go-live (needs a sign-in).
+
 ## 20. What could not be tested here
 
 | What | Why | What to do |

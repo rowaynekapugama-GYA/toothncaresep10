@@ -28,6 +28,9 @@ export default async function SettingsPage() {
         enquiryRecipients: isAdmin
           ? ((g.enquiryRecipients as { address?: string }[] | undefined)?.map((r) => str(r.address)).filter(Boolean) ?? [])
           : [],
+        enquiryCc: isAdmin
+          ? ((g.enquiryCc as { address?: string }[] | undefined)?.map((r) => str(r.address)).filter(Boolean) ?? [])
+          : [],
         tracking: isAdmin ? { ga4: str(g.tracking?.ga4), metaPixel: str(g.tracking?.metaPixel) } : { ga4: '', metaPixel: '' },
         seo: {
           defaultTitle: str(seo.defaultTitle), defaultDescription: str(seo.defaultDescription),

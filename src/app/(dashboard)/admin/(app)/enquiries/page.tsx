@@ -11,7 +11,7 @@ export default async function Enquiries() {
   const rows = res.docs.map((d) => ({
     id: d.id, createdAt: String(d.createdAt), name: String(d.name || ''), phone: String(d.phone || ''), email: String(d.email || ''),
     preferred: String(d.preferredContact || ''), message: String(d.message || ''), page: String(d.sourcePage || ''),
-    emailStatus: String(d.emailStatus || 'sent'), followedUp: !!d.followedUp, notes: String(d.notes || ''),
+    emailStatus: String(d.emailStatus || 'sent'), emailError: String(d.emailError || ''), followedUp: !!d.followedUp, notes: String(d.notes || ''),
   }))
   return (
     <>

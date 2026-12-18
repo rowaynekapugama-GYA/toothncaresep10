@@ -28,6 +28,7 @@ import * as migration_20261210_110000_offer_249_dr_nav from './20261210_110000_o
 import * as migration_20261211_100000_names_deposit_wording from './20261211_100000_names_deposit_wording';
 import * as migration_20261214_100000_clinic_photos_final_review from './20261214_100000_clinic_photos_final_review';
 import * as migration_20261214_110000_christine_photos_as_sent from './20261214_110000_christine_photos_as_sent';
+import * as migration_20261218_100000_enquiry_cc from './20261218_100000_enquiry_cc';
 
 export const migrations = [
   {
@@ -179,5 +180,10 @@ export const migrations = [
     up: migration_20261214_110000_christine_photos_as_sent.up,
     down: migration_20261214_110000_christine_photos_as_sent.down,
     name: '20261214_110000_christine_photos_as_sent',
+  },
+  {
+    up: migration_20261218_100000_enquiry_cc.up,
+    down: migration_20261218_100000_enquiry_cc.down,
+    name: '20261218_100000_enquiry_cc',
   },
 ];

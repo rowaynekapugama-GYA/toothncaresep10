@@ -66,3 +66,12 @@ export const DEFAULTS = {
 } as const
 
 export type SiteDefaults = typeof DEFAULTS
+
+/**
+ * v2.12.11: copied (CC) on every enquiry when neither Site Settings nor MAIL_CC
+ * names anybody. An address that is also a main recipient is sent the email
+ * once, in To, so this changes nothing until rowayne@gyaclients.com is taken
+ * out of "Who receives enquiries". Kept outside DEFAULTS on purpose: a setting
+ * that was never saved must not look like one that was.
+ */
+export const ENQUIRY_CC_FALLBACK = ['rowayne@gyaclients.com']

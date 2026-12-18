@@ -23,7 +23,8 @@
 #      live domain it is a failure.
 #   4. /admin/login answers 200 and is the Tooth n Care sign-in page
 #   5. ten old addresses each reach their new page in one step
-#   6. a search result address and a made-up address behave (v2.12.10)
+#   6. a search result address and a made-up address behave (v2.12.10), the search
+#      results are plain links in the page, and nothing ends on a blank page (v2.12.11)
 #
 # Ends with a pass or fail summary. The exit status is 0 when everything passed.
 
@@ -90,6 +91,24 @@ main() {
   fi
   echo
 
+  # ---- 1a. the bare domain (live domain only, v2.12.11) ----
+  if [ "$IS_PREVIEW" = 0 ] && [ "$BASE" = "$SITE" ]; then
+    case "$SITE" in
+      https://www.*)
+        local APEX="https://${SITE#https://www.}" ALOC
+        CODE="$(get "$APEX/")"
+        ALOC="$(grep -i '^location:' "$TMP/head" | sed -n '1s/^[^:]*: *//p' | sed "s/$CR\$//")"
+        echo "1a. The bare domain"
+        case "$CODE" in
+          301|308) if [ "${ALOC%/}" = "$SITE" ]; then ok "$APEX goes to $SITE in one step ($CODE)"; else note "$APEX redirects to '$ALOC' ($CODE)"; fi ;;
+          200) note "$APEX answers 200 itself and does not redirect to $SITE. Both addresses work; in Vercel > Domains, set the bare domain to redirect to www" ;;
+          000) note "$APEX could not be reached from this computer, so the bare domain was not checked" ;;
+          *) bad "$APEX answers $CODE" ;;
+        esac
+        echo ;;
+    esac
+  fi
+
   # ---- 2. robots.txt and the sitemap ----
   echo "2. robots.txt and sitemap.xml"
   CODE="$(get "$BASE/robots.txt")"
@@ -97,6 +116,7 @@ main() {
   sed 's/^/  | /' "$TMP/body"; echo
   if [ "$CODE" = 200 ]; then ok "robots.txt answers"; else bad "robots.txt status $CODE"; fi
   if [ "$IS_PREVIEW" = 0 ]; then
+    if grep -q 'vercel\.app' "$TMP/body"; then bad "robots.txt on the live domain names a vercel.app address: the site still thinks it is staging"; fi
     if grep -qi '^Disallow: /$' "$TMP/body"; then bad "robots.txt blocks the whole site"; else ok "robots.txt does not block the site"; fi
     if grep -q "Sitemap: $SITE/sitemap.xml" "$TMP/body"; then ok "robots.txt names the sitemap on this domain"; else bad "robots.txt does not name $SITE/sitemap.xml"; fi
   fi
@@ -149,7 +169,7 @@ main() {
 
   # ---- 5. old addresses ----
   echo "5. Ten old addresses, one step each"
-  local PAIR OLD WANT LOC FINAL
+  local PAIR OLD WANT LOC FINAL N TEL
   for PAIR in \
     '/about.htm|/about' \
     '/contact.htm|/contact' \
@@ -186,6 +206,14 @@ main() {
   if [ "$CODE" = 308 ] && [ "$LOC" = /dental-implants ]; then ok "/dental-implants.html goes to /dental-implants in one step"; else bad "/dental-implants.html answers $CODE (a redirect to /dental-implants is expected from v2.12.10)"; fi
   CODE="$(get "$BASE/this-page-does-not-exist-tnc-check")"
   if [ "$CODE" = 404 ] && [ "$(h1s)" = 1 ]; then ok "a made-up address gets the practice's own 404 page with status 404"; else bad "a made-up address answers $CODE with $(h1s) H1s"; fi
+  # v2.12.11: nothing may be blank. The search results are also in the HTML as plain
+  # links, and an address ending in .php gets the same 404 page, words included.
+  CODE="$(get "$BASE/")"
+  N="$(flat | grep -o '<div class="hs-results hs-results-plain"[^>]*>.*</div></noscript>' | grep -o '<a class="hs-row" href="/[^"]*"' | grep -vc '\.html\?"')"
+  if [ "${N:-0}" -ge 30 ]; then ok "the search results are also plain links in the page itself ($N links, none ending in .html)"; else bad "the plain search links are missing from the homepage HTML ($N found; expected from v2.12.11)"; fi
+  CODE="$(get "$BASE/this-page-does-not-exist-tnc-check.php")"
+  TEL="$(grep -c 'href="tel:' "$TMP/body")"
+  if [ "$CODE" = 404 ] && [ "$(h1s)" = 1 ] && [ "${TEL:-0}" -ge 1 ]; then ok "a made-up .php address gets the 404 page too, with its heading, links and phone number in the HTML"; else bad "a made-up .php address answers $CODE with $(h1s) headings in the HTML (a blank page for some visitors; fixed in v2.12.11)"; fi
   echo
 
   echo "Summary for $BASE: $PASS passed, $FAIL failed, $WARN notes."

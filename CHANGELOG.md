@@ -2,6 +2,83 @@
 
 All notable changes to the Tooth n Care website.
 
+## [2.12.11] - 2026-12-18
+
+A follow-up to Christine's email of 17 Dec 2026 (the homepage search opened a blank page on the live
+domain), and three things that no longer fitted once the domain was pointed at the site. Code only: no
+wording, design or photo is changed, and there is no content update to run. Update to the existing
+repository, on top of v2.12.10 (`2b7b17f`), which had not been pushed: the two go up together.
+
+What Christine saw is the search fault fixed in v2.12.10 (each result linked to `<page>.html`, which
+answered "not found" with an empty white page). v2.12.11 makes sure no address can end on a blank page
+again, whatever the cause.
+
+### Fixed
+
+- **The live domain still called itself staging.** `NEXT_PUBLIC_SERVER_URL` still holds the staging
+  address, so on toothncare.com.au every canonical tag, robots.txt and all 55 sitemap entries named
+  `toothncaresep10.vercel.app` (an address that tells Google not to index it). From this release a
+  production deployment that has the practice's domain attached uses `https://www.toothncare.com.au`
+  for all of them, whatever that variable says (`src/lib/urls.ts`, and the same rule in
+  `scripts/check-after-build.mjs` and `src/payload.config.ts`). The build log prints a note when it does.
+  Branch previews are unchanged: preview address, noindex, robots.txt closed.
+- **Three items the practice has not approved yet were showing on the live domain** for the same reason
+  (the site thought it was a preview): the Saturday deposit sentence (Fees & Payments, FAQ), the "Before
+  and after photos: coming soon" panel (Envision Your Smile) and Dr Dimple's visiting line (Our Team).
+  They are hidden on the live domain again, as designed, until each is switched on
+  (docs/GO-LIVE.md, "The live domain, 18 Dec 2026"). They still show on branch previews.
+- **No page can be blank.**
+  - The not-found page now has its words in the HTML itself (heading, links to Home and Contact, the
+    phone number). Before, an address the site did not know could answer with an empty page that only
+    filled in once its scripts had run, and with nothing at all for the practice's own layout.
+  - Any address that is not a real file of the site (a picture, a style sheet, robots.txt and so on)
+    gets the practice's own 404 page: `/index.php`, `/home.asp`, `/anything.xyz`. In v2.12.10 only
+    .html, .htm, .php, .asp and .aspx did.
+  - New error screens (`error.tsx` for the website and for the dashboard, `global-error.tsx` for
+    everything else): "This page didn't load properly", with Try again, Home, Contact and the phone
+    number, instead of a white page if a page ever fails.
+  - If a file of the site's code fails to load (a new release went live while the page was open, or a
+    poor connection), the page reloads itself once. It never reloads twice within 30 seconds.
+  - The sections of each page fade in as they scroll into view, which needs the site's own script. If
+    that script has shown nothing after 2.5 seconds while a section is on screen (some in-app browsers),
+    everything is shown without the fade. With scripts switched off, everything is visible from the start
+    and every FAQ answer is open.
+- **Homepage search with scripts switched off:** the 37 results are also written into the page as plain
+  links, so a browser that runs no script still gets every result as an ordinary link. With scripts on,
+  the results were already plain links (fixed to the right addresses in v2.12.10).
+- **Enquiry form: a send only counts as sent when SMTP2GO says so.** A send now counts only when
+  SMTP2GO answers 200 with `succeeded` at least 1 and `failed` 0. Before, `succeeded` above zero was
+  enough and `failed` was not looked at, so a send that only part worked showed "Thank you". When a send
+  fails, SMTP2GO's own error code and message are saved on the enquiry (Enquiries, open the row, and a
+  new column in the CSV), one line goes to the Vercel log (the reason only: no key, nothing the visitor
+  typed), and the visitor is asked to call 02 4933 4667. The enquiry is saved either way, as before.
+
+### Added
+
+- **Copies of enquiries (CC):** `MAIL_CC` in Vercel, and "Copied (CC)" under Site Settings > Who receives
+  enquiries (GYA only). Site Settings first, then `MAIL_CC`, then the built in copy address
+  (rowayne@gyaclients.com). An address that is in both lists is emailed once, as a main recipient, and
+  capitals do not matter. Nothing changes until Rowayne's address is taken out of the main list: today
+  both addresses are main recipients. One new, empty table (`site_settings_enquiry_cc`), added by a
+  migration that changes nothing else.
+- **`scripts/audit/check-addresses.sh`:** for a list of addresses (by default the ones search engines
+  listed on 18 Dec 2026, the six results Christine saw, `/index.php` and a made-up address) it prints
+  where each one lands as an iPhone, as the Facebook app and as a desktop browser, and marks any that
+  end on a blank page. GET requests only.
+- **`scripts/audit/check-staging.sh`:** on the live domain it now also checks the bare domain (it should
+  redirect to www), fails if robots.txt names a vercel.app address, and checks that the search results
+  are plain links in the page and that a made-up `.php` address gets the 404 page with its words in
+  the HTML.
+- **`npm run qa:enquiry`:** the rules for "sent" and for To and CC, checked on every `npm run qa`.
+
+### For Rowayne (nothing here was changed by this release)
+
+- Vercel: set `NEXT_PUBLIC_SERVER_URL` to `https://www.toothncare.com.au` when convenient (the site no
+  longer depends on it), and set the bare domain to redirect to www under Domains.
+- `toothncare.vercel.app`, the first static version of the site, is public, can be indexed, and shows
+  the old $199 offer and the deposit wording. Worth taking down or protecting.
+- Skew Protection, SMTP2GO and the SmileOX intake address: docs/GO-LIVE.md, "The live domain, 18 Dec 2026".
+
 ## [2.12.10] - 2026-12-14
 
 The fixes from the final pre go-live audit of 14 Dec 2026 (every page at every width, every button and

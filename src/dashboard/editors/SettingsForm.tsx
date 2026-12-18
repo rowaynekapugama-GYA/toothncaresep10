@@ -23,6 +23,8 @@ export type SettingsState = {
   mapEmbed: string
   socials: { facebook: string; instagram: string; twitter: string }
   enquiryRecipients: string[]
+  /** v2.12.11: copied (CC) on every enquiry, GYA only */
+  enquiryCc: string[]
   tracking: { ga4: string; metaPixel: string }
   seo: { defaultTitle: string; defaultDescription: string; defaultOgImage: string; defaultOgImageMedia: number | string | null; noindexSite: boolean }
 }
@@ -55,7 +57,7 @@ export function SettingsForm({ initial, isAdmin, contactPageHref }: { initial: S
     if (!s.practiceName.trim()) { toast('Please fill in the practice name.', 'bad'); return }
     if (!s.phone.trim()) { toast('Please fill in the phone number.', 'bad'); return }
     if (s.email && !EMAIL.test(s.email.trim())) { toast('The email address does not look right.', 'bad'); return }
-    const bad = s.enquiryRecipients.filter((e) => e.trim() && !EMAIL.test(e.trim()))
+    const bad = [...s.enquiryRecipients, ...s.enquiryCc].filter((e) => e.trim() && !EMAIL.test(e.trim()))
     if (bad.length) { toast(`This enquiry address does not look right: ${bad[0]}`, 'bad'); return }
     setBusy(true)
     try {
@@ -72,6 +74,7 @@ export function SettingsForm({ initial, isAdmin, contactPageHref }: { initial: S
       if (isAdmin) {
         settings.mapEmbed = s.mapEmbed.trim()
         settings.enquiryRecipients = s.enquiryRecipients.map((a) => a.trim()).filter(Boolean).map((address) => ({ address }))
+        settings.enquiryCc = s.enquiryCc.map((a) => a.trim()).filter(Boolean).map((address) => ({ address }))
         settings.tracking = { ga4: s.tracking.ga4.trim(), metaPixel: s.tracking.metaPixel.trim() }
       }
       await api('/api/globals/site-settings?depth=0', { method: 'POST', body: settings })
@@ -153,6 +156,16 @@ export function SettingsForm({ initial, isAdmin, contactPageHref }: { initial: S
                 </div>
               ))}
               <button className="btn small" onClick={() => set({ enquiryRecipients: [...s.enquiryRecipients, ''] })}>{Icon.plus()} Add an address</button>
+              <p className="help" style={{ margin: '18px 0 8px' }}><b>Copied (CC).</b> These get a copy of every enquiry. An address that is also in the list above is sent the email once, as a main recipient. Empty means the website's built in copy address is used.</p>
+              {s.enquiryCc.map((r, i) => (
+                <div key={i} style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
+                  <input className="input" aria-label={`Copy address ${i + 1}`} value={r}
+                    onChange={(e) => set({ enquiryCc: s.enquiryCc.map((x, n) => (n === i ? e.target.value : x)) })} />
+                  <button className="btn small danger" onClick={() => set({ enquiryCc: s.enquiryCc.filter((_x, n) => n !== i) })}>{Icon.trash()} Remove</button>
+                </div>
+              ))}
+              <button className="btn small" onClick={() => set({ enquiryCc: [...s.enquiryCc, ''] })}>{Icon.plus()} Add a copy address</button>
+              <p className="help" style={{ marginTop: 14 }}>Changes here reach the website the next time it is published.</p>
             </Panel>
             <Panel id="tracking" title="Tracking (GYA only)" intro="Leave empty to switch tracking off. Nothing runs on preview deployments.">
               <div className="grid-2">

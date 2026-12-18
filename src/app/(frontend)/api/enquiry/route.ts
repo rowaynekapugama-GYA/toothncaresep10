@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
-import { DEFAULTS } from '@/site.config'
+import { DEFAULTS, ENQUIRY_CC_FALLBACK } from '@/site.config'
 import { getSettings, siteTokens } from '@/lib/site'
+import { readSendResult, splitRecipients, type Smtp2goAnswer } from '@/lib/enquiry-send'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -39,20 +40,32 @@ const escapeHtml = (v: string) =>
 const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i
 const NOT_REAL = /placeholder|smileox-intake(?=@)|\btbc\b|xxx|@example\.|\.invalid$|\.test$/i
 
+// Only real addresses: a placeholder left in a setting is never emailed.
+const cleanList = (list: unknown[]): string[] =>
+  list.map((v) => String(v ?? '').trim()).filter((v) => EMAIL.test(v) && !NOT_REAL.test(v))
+
 /**
  * Site Settings first, then the environment, then the addresses compiled into
  * the site. A missing setting can never silently drop a lead.
  */
 function recipients(): string[] {
-  const fromSettings = (getSettings().enquiryRecipients as unknown as string[] | undefined) ?? []
-  // Only real addresses: a placeholder left in a setting is never emailed.
-  const clean = (list: string[]) =>
-    list.map((s) => String(s).trim()).filter((s) => EMAIL.test(s) && !NOT_REAL.test(s))
-  const settings = clean(fromSettings)
+  const settings = cleanList((getSettings().enquiryRecipients as unknown as string[] | undefined) ?? [])
   if (settings.length) return settings
-  const fromEnv = clean((process.env.MAIL_TO || '').split(','))
+  const fromEnv = cleanList((process.env.MAIL_TO || '').split(','))
   if (fromEnv.length) return fromEnv
   return [...DEFAULTS.enquiryRecipients]
+}
+
+/**
+ * v2.12.11: copies (CC). Site Settings first (GYA only), then MAIL_CC, then the
+ * address compiled into the site. Empty is fine: then nobody is copied.
+ */
+function copies(): string[] {
+  const settings = cleanList((getSettings().enquiryCc as unknown as string[] | undefined) ?? [])
+  if (settings.length) return settings
+  const fromEnv = cleanList((process.env.MAIL_CC || '').split(','))
+  if (fromEnv.length) return fromEnv
+  return [...ENQUIRY_CC_FALLBACK]
 }
 
 export async function POST(req: Request) {
@@ -94,7 +107,7 @@ export async function POST(req: Request) {
 
   const apiKey = process.env.SMTP2GO_API_KEY
   const from = process.env.MAIL_FROM || 'website@toothncare.com.au'
-  const to = recipients()
+  const { to, cc } = splitRecipients(recipients(), copies())
 
   const subject = `Website enquiry from ${name}`
   const lines = [
@@ -115,6 +128,8 @@ export async function POST(req: Request) {
   let emailError = ''
 
   if (!apiKey) {
+    // No key: the email is switched off. The enquiry is still saved below, and the
+    // visitor is asked to call, because nobody at the practice is emailed.
     emailStatus = 'failed'
     emailError = 'SMTP2GO_API_KEY is not set'
   } else {
@@ -126,6 +141,7 @@ export async function POST(req: Request) {
           api_key: apiKey,
           sender: `${DEFAULTS.practiceName} Website <${from}>`,
           to,
+          ...(cc.length ? { cc } : {}),
           subject,
           text_body: textBody,
           html_body: htmlBody,
@@ -134,16 +150,20 @@ export async function POST(req: Request) {
             : undefined,
         }),
       })
-      const json = (await res.json()) as { data?: { succeeded?: number; error?: string } }
-      if (!res.ok || !json?.data?.succeeded) {
+      const json = (await res.json().catch(() => null)) as Smtp2goAnswer | null
+      const result = readSendResult(res.status, json, apiKey)
+      if (!result.sent) {
         emailStatus = 'failed'
-        emailError = json?.data?.error || `SMTP2GO responded ${res.status}`
+        emailError = result.reason
       }
     } catch (err) {
       emailStatus = 'failed'
-      emailError = err instanceof Error ? err.message : 'Network error'
+      emailError = `SMTP2GO could not be reached: ${err instanceof Error ? err.message : 'network error'}`.slice(0, 600)
     }
   }
+  // One line for the Vercel log when an enquiry was not emailed: the reason only,
+  // never the key and never anything the visitor typed.
+  if (emailStatus === 'failed') console.error(`enquiry email not sent: ${emailError}`)
 
   // Whatever happened above, record the enquiry, so a mail outage
   // never loses a lead. A database problem must not fail the request either.

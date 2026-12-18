@@ -18,17 +18,28 @@ import { SiteStatus } from './sitekit/globals/SiteStatus'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
+const staleStaging = process.env.VERCEL_ENV === 'production'
+  && /^https?:\/\/[^/]*\.vercel\.app\/?$/i.test(process.env.NEXT_PUBLIC_SERVER_URL || '')
+  && /(^|\.)toothncare\.com\.au$/i.test(process.env.VERCEL_PROJECT_PRODUCTION_URL || '')
+
 const origins = [
   process.env.NEXT_PUBLIC_SERVER_URL,
   process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`,
   process.env.VERCEL_BRANCH_URL && `https://${process.env.VERCEL_BRANCH_URL}`,
   process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`,
+  // v2.12.11: the practice's domain in both forms, so signing in to the dashboard works on
+  // www.toothncare.com.au and on the bare domain whatever the Vercel variables say
+  'https://www.toothncare.com.au',
+  'https://toothncare.com.au',
   'http://localhost:3000',
   'http://localhost:3100',
 ].filter(Boolean) as string[]
 
 export default buildConfig({
-  serverURL: process.env.NEXT_PUBLIC_SERVER_URL || undefined,
+  // v2.12.11: a staging address left in NEXT_PUBLIC_SERVER_URL after the practice's domain was
+  // attached is not used (the same rule as staleStagingAddress() in src/lib/urls.ts), so the
+  // dashboard talks to the address it was opened on
+  serverURL: staleStaging ? undefined : process.env.NEXT_PUBLIC_SERVER_URL || undefined,
   // The practice uses the GYA dashboard at /admin (src/app/(dashboard)). Payload's
   // own screens move to /cms and only GYA administrators can open them.
   routes: { admin: '/cms', api: '/api' },

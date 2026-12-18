@@ -12,6 +12,11 @@ the DNS host or Vercel: this is the plan for the switch.
   Ask the practice when they would like to go live (section 7g).
 - This is a status update only: nothing here asks for the site to be published
   or for logins to be created.
+- **18 Dec 2026: the domain is live on the new site.** `www.toothncare.com.au`
+  and `toothncare.com.au` both serve the Vercel project (v2.12.9 at the time of
+  writing). What that changed, and what is still open, is in "The live domain,
+  18 Dec 2026 (v2.12.11)" below. Sections 1 to 5 are kept as the record of the
+  plan.
 
 ## 0. Where v2.9.0 leaves things (20 November 2026)
 
@@ -202,6 +207,9 @@ dashboard (**Enquiries**) and emails it through SMTP2GO.
    SmileOx intake address there once the practice sends the real one. Until
    then no SmileOx address is used anywhere (v2.9.0 took the placeholder out,
    and the form never emails an address that looks like a placeholder).
+   From v2.12.11 there is also a "Copied (CC)" list in the same place, and
+   `MAIL_CC` in Vercel (used only when that list is empty). An address in
+   both lists is emailed once, as a main recipient.
 4. Send a test enquiry and check it arrives at both addresses and under
    **Enquiries**. (The "[VERIFY] form endpoint not yet connected" note under
    the form was removed in v2.8.1: the form is connected, and every enquiry is
@@ -738,6 +746,85 @@ Looked at and left as they are (not blockers):
 - **Small things on the site:** the dots under the homepage team slider are small to tap on a phone (the
   arrows and swiping work); the phone menu button keeps the label "Open menu" while the menu is open;
   "Back to top" exists on the FAQ page only.
+
+### The live domain, 18 Dec 2026 (v2.12.11)
+
+Christine wrote on 17 Dec 2026 (9:41 pm): the new website came up, but a result picked from the homepage
+search "just goes to a blank page". Checked on 18 Dec from outside, read only:
+
+- **The cause** is the search fault found in the audit of 14 Dec and fixed in v2.12.10, which had not been
+  pushed. On v2.12.9 each search result links to `<page>.html`, for example
+  `https://www.toothncare.com.au/tooth-extraction.html`. That address answers "not found" (404) with a page
+  that has nothing in it, so the visitor sees white. It is the same in every browser and on staging, and it
+  has nothing to do with the timing of the deployment.
+- **The domain:** `www.toothncare.com.au` and `toothncare.com.au` both answer with the new site. GitHub
+  `main` and `cms` are at `83aa80b` (v2.12.9).
+- **The site still called itself staging.** `NEXT_PUBLIC_SERVER_URL` still holds
+  `https://toothncaresep10.vercel.app`, so the live pages carried canonical tags, a robots.txt and a
+  sitemap that all named the staging address, which is served with "noindex". Left alone, Google is told
+  that the real pages live on an address it may not index.
+- For the same reason **three items the practice has not approved were on show on the live domain**: the
+  Saturday deposit sentence (Fees & Payments, FAQ), the "Before and after photos: coming soon" panel
+  (Envision Your Smile) and Dr Dimple's visiting line (Our Team).
+
+Fixed in v2.12.11 (see CHANGELOG.md):
+
+- [x] A production deployment with the practice's domain attached uses `https://www.toothncare.com.au` for
+      canonicals, the sitemap, robots.txt and structured data, even while the variable holds the staging
+      address. Branch previews keep the preview address, noindex and a closed robots.txt.
+- [x] With that, the three unapproved items are hidden on the live domain again. To switch one on once the
+      practice approves it: the deposit, `OFFERS.deposit` in `src/golive.config.ts` (set
+      `ongoing: true`); the "coming soon" panel, `LOOK.beforeAfterComingSoon: true` in `src/look.config.ts`;
+      Dr Dimple's line, `DR_DIMPLE.visitingNoteApproved: true` in `src/team.config.ts`.
+- [x] No address ends on a blank page: the 404 page has its words in the HTML; any address that is not a
+      real file gets it; error screens; one automatic reload when a file of the site's code is missing;
+      sections show themselves if the fade-in script has not; the search results are also plain links.
+- [x] The enquiry form counts a send only when SMTP2GO answers 200 with `succeeded` at least 1 and `failed`
+      0, and saves SMTP2GO's reason on the enquiry when it does not.
+- [x] `MAIL_CC` and a "Copied (CC)" list in Site Settings.
+
+For Rowayne (none of this was changed by the release; all of it is a setting in Vercel, SMTP2GO or the
+dashboard):
+
+- [ ] **Promote:** v2.12.11 goes to the branch `preview/v2.12.11` first. Tap through the preview on an
+      iPhone (the steps are printed by the update script), then run the script's `promote` step.
+- [ ] **After promote:** `bash scripts/audit/check-staging.sh https://www.toothncare.com.au` (expect
+      "RESULT: PASS", release 2.12.11, canonicals on www, nothing saying noindex) and
+      `bash scripts/audit/check-addresses.sh` (expect "none ends on a blank page").
+- [ ] **`NEXT_PUBLIC_SERVER_URL`:** set it to `https://www.toothncare.com.au` (Production) when convenient
+      and redeploy. The site no longer depends on it, but the variable should say what is true.
+- [ ] **The bare domain:** in Vercel > Domains, set `toothncare.com.au` to redirect to
+      `www.toothncare.com.au` (308). Today both answer with the pages themselves. The canonical tags
+      already name www, so this is tidiness, not a fault.
+- [ ] **`toothncare.vercel.app`:** the first, static version of the site is still public and can be
+      indexed. It links to `.html` pages and shows "$199" and "A $50 deposit applies". Take the project
+      down, or switch on Vercel Authentication for it.
+- [ ] **Skew Protection (Vercel > Project Settings > Advanced):** it keeps a page that was opened before a
+      new release talking to the release it came from, for the site's code files, dashboard navigation
+      and saves. It would **not** have prevented Christine's blank page (that was a plain link to an
+      address that does not exist, and Vercel's own notes say it does not cover whole-page loads). It is
+      worth having for the dashboard, where somebody may be editing while a release goes out. Pro plan
+      or above; on by default for projects created after 19 Nov 2024; a redeploy is needed after
+      switching it on. Rowayne decides.
+- [ ] **SMTP2GO** (the key was added and removed on 17 Dec after two test enquiries, 4:36 and 5:02 pm,
+      showed as sent and did not arrive):
+      1. disable or rotate that key in SMTP2GO, since it has been in a Vercel variable and in a browser;
+      2. look at **Activity** in SMTP2GO for those two sends: delivered, bounced, or rejected because the
+         sender is not verified;
+      3. verify `toothncare.com.au` as a sender domain **in the same SMTP2GO account as the key** (three
+         CNAME records at the DNS host; section 6);
+      4. then add the new key as `SMTP2GO_API_KEY` (Production), redeploy, and send one test enquiry. From
+         v2.12.11 a send that SMTP2GO does not accept shows as "Email failed" under Enquiries with
+         SMTP2GO's own reason, and the visitor is asked to call.
+      Until a key is set, every enquiry is saved under **Enquiries** and the visitor sees "Sorry, we could
+      not send that just now. Please call us on 02 4933 4667 and we will help straight away." Somebody
+      needs to look at Enquiries in the meantime.
+- [ ] **To reception, CC Rowayne:** in Site Settings > Who receives enquiries, take
+      `rowayne@gyaclients.com` out of the main list. He is then copied (CC) through the built in copy
+      address, or add addresses under "Copied (CC)". Publish website afterwards.
+- [ ] **SmileOX intake address:** still not supplied. Add it under Who receives enquiries when it arrives.
+- [ ] **Enquiries since go-live:** the number could not be read from outside (it needs a sign-in). Look at
+      Dashboard > Enquiries; any marked "Email failed" was never emailed to the practice.
 
 ### Still needed from the practice
 

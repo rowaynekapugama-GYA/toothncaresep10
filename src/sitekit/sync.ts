@@ -236,6 +236,7 @@ export function orderedPage(page: Page): Record<string, unknown> {
 export function settingsFileFromGlobal(raw: Record<string, unknown>): Record<string, unknown> {
   const settings = JSON.parse(JSON.stringify(raw, (_k, v) => (v === null ? undefined : v))) as Record<string, unknown>
   const recipients = (settings.enquiryRecipients as { address?: string }[] | undefined) ?? []
+  const copied = (settings.enquiryCc as { address?: string }[] | undefined) ?? []
   const logo = mediaUrl(settings.logo as never)
   return {
     practiceName: settings.practiceName,
@@ -257,6 +258,8 @@ export function settingsFileFromGlobal(raw: Record<string, unknown>): Record<str
     directionsUrl: settings.directionsUrl,
     socials: settings.socials,
     enquiryRecipients: recipients.map((r) => r.address).filter(Boolean),
+    // v2.12.11: left out while empty, so a file written before this release reads the same
+    ...(copied.length ? { enquiryCc: copied.map((r) => r.address).filter(Boolean) } : {}),
     tracking: settings.tracking,
     features: settings.features,
     healthFunds: ((settings.healthFunds as Record<string, unknown>[] | undefined) ?? []).map((f) => ({

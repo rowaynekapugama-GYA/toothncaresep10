@@ -13,6 +13,11 @@ const NOT_FOUND_HEADER = 'x-tnc-not-found'
 
 const RESERVED = ['/_next', '/api', '/admin', '/cms', '/images', '/styles', '/fonts', '/media']
 
+/** Endings of the files the site really serves. Anything else is treated as a page. */
+const ASSET = /\.(?:css|js|mjs|map|json|xml|txt|ico|png|jpe?g|gif|webp|avif|svg|woff2?|ttf|otf|eot|mp4|webm|mp3|pdf|webmanifest)$/i
+/** Google's ownership file, should one ever be added to public/ (the plan is to verify by DNS). */
+const VERIFICATION_FILE = /^\/google[0-9a-f]{16}\.html$/i
+
 export const config = {
   matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
 }
@@ -35,10 +40,8 @@ export async function proxy(req: NextRequest) {
   if (RESERVED.some((p) => pathname === p || pathname.startsWith(p + '/'))) return NextResponse.next()
 
   // v2.12.10: a page asked for as a file ("/dental-implants.html", "/index.htm")
-  // goes to the page itself in one step. Any other address that ends like a page
-  // file (.html, .htm, .php, .asp, .aspx) gets the practice's own 404 page below,
-  // not a blank one. Old addresses with their own redirect are answered before
-  // this runs (next.config.mjs), so nothing changes for them.
+  // goes to the page itself in one step. Old addresses with their own redirect are
+  // answered before this runs (next.config.mjs), so nothing changes for them.
   const asFile = /^(.*)\.html?$/i.exec(pathname)
   if (asFile) {
     const clean = asFile[1].replace(/\/index$/i, '') || '/'
@@ -47,7 +50,14 @@ export async function proxy(req: NextRequest) {
       to.pathname = clean
       return NextResponse.redirect(to, 308)
     }
-  } else if (/\.[a-z0-9]+$/i.test(pathname) && !/\.(php|aspx?)$/i.test(pathname)) {
+    // a search engine's ownership file placed in public/ is a real file, not a page
+    if (VERIFICATION_FILE.test(pathname)) return NextResponse.next()
+  } else if (ASSET.test(pathname)) {
+    // v2.12.11: only an address that ends like a real file of the site (a picture,
+    // a style sheet, a script, robots.txt and so on) goes straight through. Any
+    // other ending (.php, .asp, .xyz ...) is a page somebody is looking for, and
+    // gets the practice's own 404 page below. Before this, such an address reached
+    // a part of Next.js that answers with an empty page.
     return NextResponse.next()
   }
 

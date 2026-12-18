@@ -8,7 +8,7 @@ import { Icon } from '../ui/icons'
 
 export type Enquiry = {
   id: number | string; createdAt: string; name: string; phone: string; email: string; preferred: string
-  message: string; page: string; emailStatus: string; followedUp: boolean; notes?: string
+  message: string; page: string; emailStatus: string; emailError?: string; followedUp: boolean; notes?: string
 }
 
 const STATUS: Record<string, [string, string]> = {
@@ -61,6 +61,9 @@ export function EnquiriesTable({ initial }: { initial: Enquiry[] }) {
                 {open === String(r.id) ? (
                   <tr><td colSpan={7} style={{ background: '#fafbfc' }}>
                     <p style={{ whiteSpace: 'pre-wrap' }}><b>Message:</b> {r.message || '(no message)'}</p>
+                    {r.emailStatus !== 'sent' ? (
+                      <p className="help" style={{ color: '#b42318' }}><b>This enquiry was not emailed to the practice.</b> Please contact this person from here.{r.emailError ? ` Reason: ${r.emailError}` : ''}</p>
+                    ) : null}
                     <div className="field"><label>Notes for the team</label>
                       <textarea className="textarea" defaultValue={r.notes || ''} onBlur={(e) => { if (e.target.value !== (r.notes || '')) note(r, e.target.value) }} /></div>
                   </td></tr>
